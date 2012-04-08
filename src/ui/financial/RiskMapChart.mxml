@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				getRiskMapByYearResult.token = financeUtil.getRiskMapByYear(stockID.text, "2004");
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var roe:ArrayList = new ArrayList();
+				var nav:ArrayList = new ArrayList(); 
+				var averagePrice:ArrayList = new ArrayList();
+				var maxPrice:ArrayList = new ArrayList();
+				var minPrice:ArrayList = new ArrayList();
+				var pbr:ArrayList = new ArrayList();
+				var maxPbr:ArrayList = new ArrayList();
+				var minPbr:ArrayList = new ArrayList();
+				var kn:ArrayList = new ArrayList();
+				var maxKn:ArrayList = new ArrayList();
+				var minKn:ArrayList = new ArrayList();
+				var reinvestment:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						roe.addItem("ROE");
+						nav.addItem("NAV");
+						averagePrice.addItem("年度平均收盤價");
+						maxPrice.addItem("年度最高成交價");
+						minPrice.addItem("年度最低成交價");
+						pbr.addItem("PBR");
+						maxPbr.addItem("最高PBR");
+						minPbr.addItem("最低PBR");
+						kn.addItem("外部ROE");
+						maxKn.addItem("MAX外部ROE");
+						minKn.addItem("MIN外部ROE");
+						reinvestment.addItem("盈餘再投資率");
+						year.addItem("期別");
+					}
+					roe.addItem(listData.getItemAt(i).roe);
+					nav.addItem(listData.getItemAt(i).nav);
+					averagePrice.addItem(listData.getItemAt(i).averagePrice);
+					maxPrice.addItem(listData.getItemAt(i).maxPrice);
+					minPrice.addItem(listData.getItemAt(i).minPrice);
+					pbr.addItem(listData.getItemAt(i).pbr);
+					maxPbr.addItem(listData.getItemAt(i).maxPbr);
+					minPbr.addItem(listData.getItemAt(i).minPbr);
+					kn.addItem(listData.getItemAt(i).kn);
+					maxKn.addItem(listData.getItemAt(i).maxKn);
+					minKn.addItem(listData.getItemAt(i).minKn);
+					reinvestment.addItem(listData.getItemAt(i).reinvestmentRate);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(roe));
+				tableData.addItem(new TableWrapper(nav));   
+				tableData.addItem(new TableWrapper(averagePrice));   
+				tableData.addItem(new TableWrapper(maxPrice));   
+				tableData.addItem(new TableWrapper(minPrice));   
+				tableData.addItem(new TableWrapper(pbr));   
+				tableData.addItem(new TableWrapper(maxPbr));   
+				tableData.addItem(new TableWrapper(minPbr));   
+				tableData.addItem(new TableWrapper(kn));   
+				tableData.addItem(new TableWrapper(maxKn)); 
+				tableData.addItem(new TableWrapper(minKn));
+				tableData.addItem(new TableWrapper(reinvestment));
+			}
+			
+
+			protected function getRiskMapByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getRiskMapByYearResult" result="getRiskMapByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="投資風險地圖">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
+				<s:TextInput id="stockID" maxChars="4" width="65" text="2002"/>
+				<mx:Spacer height="50"/>
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+			</mx:FormItem>
+		</mx:VBox>
+		<mx:VBox>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200" height="400">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="c" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="d" headerText="" itemRenderer="org.bear.util.PriceLabel"/>
+					<mx:DataGridColumn dataField="e" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="f" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="g" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="h" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="i" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="300">
+				<s:p>選股原則：</s:p>
+				<s:p>1. 外部ROE在20%以上</s:p>
+				<s:p>2. 股價淨值比在1.5以下或是股價淨值比低於平均數一段距離後；或是外部ROE高於平均數後，然後等待累計營收成長率開始逐月成長時，買進。</s:p>
+			</s:TextArea>
+			
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
+

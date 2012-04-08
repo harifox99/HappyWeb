@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import valueObjects.LongTermRevenueWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var maxIndex:Number = 0;
+			[Bindable]
+			private var minIndex:Number = 0;
+			[Bindable]
+			private var maxRevenue:Number = 0;
+			[Bindable]
+			private var minRevenue:Number = 0;
+			protected function threeAverageBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.threeAverageBox.selected == true)
+					this.threeAverageChart.visible = true;
+				else
+					this.threeAverageChart.visible = false;
+			}
+
+			protected function differenceBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				/*
+				if (this.differenceBox.selected == true)
+					this.differenceChart.visible = true;
+				else
+					this.differenceChart.visible = false;*/
+			}
+
+			protected function twelveAverageBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.twelveAverageBox.selected == true)
+					this.twelveAverageChart.visible = true;
+				else
+					this.twelveAverageChart.visible = false;
+			}
+
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				var startDate:Date;
+				var endDate:Date;
+				startDate = DateField.stringToDate(this.start.text, "DD/MM/YYYY"); 
+				endDate = DateField.stringToDate(this.end.text, "DD/MM/YYYY");
+				findLongTermByDateResult.token = buildRevenueData.findLongTermByDate(stockID.text, this.start.selectedDate, this.end.selectedDate);
+			}
+
+			protected function findLongTermByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.setIndexRange();
+			}
+			
+			protected function setIndexRange():void
+			{
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					var wrapper:LongTermRevenueWrapper = listData.getItemAt(i) as LongTermRevenueWrapper;
+					if (maxIndex < new Number(wrapper.highIndex))
+						maxIndex = new Number(wrapper.highIndex);
+					if (minIndex > new Number(wrapper.lowIndex))
+						minIndex = new Number(wrapper.lowIndex);
+					if (maxRevenue < wrapper.threeAverage)
+						maxRevenue = wrapper.threeAverage;
+					if (minRevenue > wrapper.threeAverage)
+						minRevenue = wrapper.threeAverage;
+				}
+				stockIndex.maximum = maxIndex * 1.2;
+				stockIndex.minimum = minIndex * 0.75;
+				this.threeAverageAxis.maximum = maxRevenue * 1.2;
+				this.threeAverageAxis.minimum = minRevenue * 0.8;
+				this.twelveAverageAxis.maximum = maxRevenue * 1.2;
+				this.twelveAverageAxis.minimum = minRevenue * 0.8;
+			}
+
+		]]>
+	</fx:Script>
+
+	<fx:Declarations>
+		<s:CallResponder id="findLongTermByDateResult" result="findLongTermByDateResult_resultHandler(event)"/>
+		<services:BuildRevenueData id="buildRevenueData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="營業收入增加率指標">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入股票代碼" direction="horizontal">
+				<s:TextInput id="stockID"/>
+				<mx:CheckBox id="threeAverageBox" label="3個月平均營收" selected="true" click="threeAverageBox_clickHandler(event)"/>
+				<mx:CheckBox id="twelveAverageBox" label="12個月平均營收" selected="true" click="twelveAverageBox_clickHandler(event)"/>
+				<mx:CheckBox id="differenceBox" label="長短期差額" selected="true" click="differenceBox_clickHandler(event)" enabled="false"/>
+			</mx:FormItem>
+			<mx:HRule width="100%"/>
+			<mx:ColumnChart id="revenueAverageChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="yearMonth"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{stockIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{threeAverageAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="threeAverageChart"
+								   xField="yearMonth"
+								   yField="threeAverage"
+								   displayName="3個月平均營收">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="threeAverageAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="twelveAverageChart"
+								   xField="yearMonth"
+								   yField="twelveAverage"
+								   displayName="12個月平均營收">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="twelveAverageAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:CandlestickSeries id="stockIndexChart"   
+										  displayName="個股指數"
+										  openField="openIndex" highField="highIndex" 
+										  lowField="lowIndex" closeField="closeIndex">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="stockIndex" minimum="10" maximum="800"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>					
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{revenueAverageChart}"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="200">
+				<s:content>
+					<s:p>1.	三個月的平均營收均往上，而且12月的平均營收也是向上的趨勢，就表示營收動能不錯，當然如果兩者的長短期差額越來越大，就表示營成長動能很強</s:p>
+					<s:p>2.	三個月的平均營收往上，而且12月的平均營收也往上，但兩者的長短期差額越來越小，就表示營收動能仍然存在，但是已經趨緩</s:p>
+					<s:p>3.	三個月的平均營收往上，12個月的平均營收仍然向下，這個時候表是短期營收動能不錯，但仍未改變長期的營收動能。這個時候如果長短期差額是正的而且持 續增加當中，就表是短期動能變佳，而且拉動長期動能。應該是營收的轉機已經在確定當中。但是如果長短期差額仍然為負數，雖然在縮小當中，顯示營收已有轉機 但尚未確定</s:p>
+					<s:p>4.	三個月營收向下突破12月營收，如果12月營收趨勢仍然向上，表示長期趨勢仍然向上成長，但是短期營收動能有退步，只要很快在2、3個月內回覆到12 月營收上，基本上視為季節性的波動，並不看淡其營收動能。但是如果三個月營收向下突破12月營收，而且連續四個月都無法回到12月營收線上。或者12月營收由上升趨勢轉為下降趨勢，此時就是公司營收反轉的開始，以獵豹的個性一定會看淡其未來的發展</s:p>
+					<s:p>5.	三個月的平均營收往下，而且12月的平均營收也是向下的趨勢，就表示營收動能衰退趨勢不變，當然如果兩者的長短期差額越來越大，就表示營成長動能仍然 面臨很大的挑戰。但是，三個月的平均營收往下，而且12月的平均營收也往下，但兩者的長短期差額越來越小，就表示營收動能仍然趨向負面，但是已經趨緩</s:p>
+					<s:p>6.	當3個月與12個月平均線同處於上升軌道，且3個月平均線的上升仰角度高於12個月上升仰角度時，代表該公司營運不僅處於成長期，且短期營運動能持續轉強中。此時，風險承受能力強者，無論3個月平均線是否位於12個月平均線之下，均應買進股票，或繼續持有已買進的股票。較穩健的投資人則在3個月平均線由下方向上穿越12個月平均線時，才進行積極的買進動作</s:p>					
+					<s:p>7.	當12個月平均線處於上升軌道，但3個月平均線卻從高峰反轉而下，代表該公司短期營運動能初步轉弱，應先局部賣出該公司股票，觀察3個月平均線下滑是否為短期現象，等到出現步驟6的情況，再重新加碼買進該公司的股票</s:p>					
+					<s:p>8.	當3個月平均線從高峰反轉而下，且跌破12個月平均線，若12個月平均線上升仰角度開始轉為下降，或趨勢也出現與3個月平均線同樣的下滑情況，則應斷然出清股票，等到出現步驟6的情況，再重新買進該公司的股票</s:p>
+				</s:content>
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300">
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="交易賺錢時的正面結局與負面結局" width="100%">
+		<s:TextArea id="award" width="100%">
+			<s:content>
+				<s:p>
+					1. 把勝利的交易記在帳本或記錄本中
+				</s:p>
+				<s:p>
+					2. 要稱讚自己，告訴自己做得很好
+				</s:p>
+				<s:p>
+					3. 告訴別人你做了筆好買賣，讓他們來稱讚你
+				</s:p>
+				<s:p>
+					4. 大肆慶祝一番，開個PARTY或大吃一頓
+				</s:p>
+				<s:p>
+					5. 買東西慰勞自己，買部車或換音響
+				</s:p>
+				<s:p>
+					6. 馬上叫你的營業員開張支票給你，金額是獲利的四分之一
+				</s:p>
+				<s:p>
+					7. 把部分利得存到儲蓄帳戶
+				</s:p>
+				<s:p>
+					8. 想辦法取得我的營業員的認同
+				</s:p>
+				<s:p>
+					9. 把勝利果實放在天邊，暗爽幾天
+				</s:p>
+				<s:p>
+					10. 不要客氣，盡量臭屁（編按：我覺得要低調）
+				</s:p>
+			</s:content>
+		</s:TextArea>
+		<s:TextArea width="100%">
+			<s:content>
+				<s:p>
+					1. 不要把交易歸諸於運氣
+				</s:p>
+				<s:p>
+					2. 不要拒絕任何讚美
+				</s:p>
+				<s:p>
+					3. 不要以任何方式、形式，貶低自己的利得
+				</s:p>
+				<s:p>
+					4. 不要讓任何人貶低自己的成就
+				</s:p>
+				<s:p>
+					5. 不要對任何人感到愧疚
+				</s:p>
+				<s:p>
+					6. 不要對那些輸家感到抱歉
+				</s:p>
+				<s:p>
+					7. 不要煩惱賺錢要繳多少稅
+				</s:p>
+				<s:p>
+					8. 別因為這次勝利，而對下次交易感到焦慮
+				</s:p>
+				<s:p>
+					9. 不要因為自己做的對，而感到不好意思
+				</s:p>
+				<s:p>
+					10. 心裡不要有任何負面的幻想
+				</s:p>
+			</s:content>
+		</s:TextArea>
+	</mx:Panel>
+</s:Group>

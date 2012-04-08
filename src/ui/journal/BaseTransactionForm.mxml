@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" xmlns:services="services.*"
+		 creationComplete="creationCompleteHandler(event)">
+	<fx:Metadata>
+		[Event(name="lastPageEvent",type="flash.events.Event")]
+	</fx:Metadata>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.containers.TitleWindow;
+			import mx.controls.*;
+			import mx.events.CalendarLayoutChangeEvent;
+			import mx.events.FlexEvent;
+			import mx.managers.PopUpManager;
+			import mx.rpc.events.ResultEvent;
+			
+			import valueObjects.JournalEntity;	
+			public var transactionID:String;
+			public var serialNo:int;
+			//交易方法
+			[Bindable]
+			public var approachList:ArrayCollection;
+			//交易原因
+			[Bindable]
+			public var reasonList:ArrayCollection;
+			[Bindable]
+			public var journalEntity:JournalEntity;
+			private var myTitleWindow:TitleWindow = new TitleWindow();
+			[Bindable]
+			public var title:String;
+			[Bindable]
+			public var investmentText:String;
+			public var isNew:Boolean = true;
+			protected function buyDate_changeHandler(event:CalendarLayoutChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+			}
+
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				journalEntity = new JournalEntity();
+				journalEntity.date = this.firstDate.text;
+				journalEntity.investment = investment.text;
+				journalEntity.serialNo = 1;
+				journalEntity.category = category.selectedIndex;
+				for (var i:int = 0; i < this.signal.length; i++)
+				{
+					if (this.signal[i].selected == true)
+						journalEntity.signal = journalEntity.signal + i + ",";
+				}				
+				journalEntity.comment = comment.text;
+				journalEntity.status = "N";
+				journalEntity.transactionID = "";
+				insertJournalDataResult.token = updateJournalData.insertJournalData(journalEntity);
+				
+			}
+
+			protected function getAppoachListResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				approachList = event.result as ArrayCollection;
+			}
+			
+			protected function getReasonListResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				reasonList = event.result as ArrayCollection;
+			}
+
+			public function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub				
+				getAppoachListResult.token = getJournalMetaData.getAppoachList();
+				getReasonListResult.token = getJournalMetaData.getReasonList();
+				if (this.isNew == true)
+					lastPage.visible = false;
+				else
+				{}
+			}
+			
+			private function comboFunction(obj:Object):String
+			{
+				return obj.name;
+			}
+			private function addCheckBox():void
+			{
+				for (var i:int; i < reasonList.length; i++)
+				{
+					var checkbox:CheckBox = new CheckBox();
+					addChild(checkbox);
+				}
+			}
+
+			protected function insertJournalDataResult_resultHandler(event:ResultEvent):void
+			{				
+				// TODO Auto-generated method stub
+				var message:String = event.result as String;				
+				myTitleWindow.title = message;
+				myTitleWindow.x = 600;		
+				myTitleWindow.y = 400;		
+				myTitleWindow.width= 100;
+				myTitleWindow.height= 80;
+				// Call the method to add the Button control to the 
+				// TitleWindow container.
+				populateWindow();
+				PopUpManager.addPopUp(myTitleWindow, this, true);
+
+			}
+			private function populateWindow():void 
+			{
+				var button:Button = new Button();
+				button.label="close";
+				button.addEventListener(MouseEvent.CLICK, closeTitleWindow);
+				myTitleWindow.addChild(button);   
+			}
+			private function closeTitleWindow(event:MouseEvent):void 
+			{
+				PopUpManager.removePopUp(event.currentTarget.parent);
+			}
+
+			protected function lastPageHandler(event:MouseEvent):void
+			{
+				var lastPageEvent:Event = new Event("lastPageEvent");
+				this.dispatchEvent(lastPageEvent);
+			}
+			private function signal_creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.isNew == false)
+				{
+					var signal:Array = journalEntity.signal.split(",");
+					for (var i:int; i < signal.length - 1; i++)
+					{
+						this.signal[signal[i]].selected = true;
+					}
+					category.selectedIndex = journalEntity.category;
+				}
+			}
+			public function setSignalData():void
+			{
+				var signal:Array = journalEntity.signal.split(",");				
+				if (this.signal != null)
+				{
+					for (var i:int = 0; i < this.signal.length; i++)
+					{
+						this.signal[i].selected = false;
+					}
+					for (i = 0; i < signal.length - 1; i++)
+					{
+						this.signal[signal[i]].selected = true;
+					}
+				}
+			}
+
+			protected function close_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				closeJournalDataResult.token = updateJournalData.closeJournalData(this.journalEntity.transactionID, this.journalEntity.serialNo);
+			}
+
+
+			protected function closeJournalDataResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				insertJournalDataResult_resultHandler(event);
+				//refresh();
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<services:GetJournalMetaData id="getJournalMetaData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getAppoachListResult" result="getAppoachListResult_resultHandler(event)"/>
+		<s:CallResponder id="getReasonListResult" result="getReasonListResult_resultHandler(event)"/>
+		<services:UpdateJournalData id="updateJournalData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="insertJournalDataResult" result="insertJournalDataResult_resultHandler(event)"/>
+		<s:CallResponder id="closeJournalDataResult" result="closeJournalDataResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel width="100%" title="{this.title}">
+		<mx:FormItem label="初次交易日期">
+			<mx:DateField id="firstDate" yearNavigationEnabled="true" text="{this.journalEntity.date}"/>
+		</mx:FormItem>
+		<mx:FormItem label="商品名稱">
+			<mx:TextInput id="investment" text="{this.journalEntity.investment}"/>
+		</mx:FormItem>
+		<mx:FormItem label="交易商品">
+			<s:ComboBox id="category" dataProvider="{this.approachList}" labelFunction="comboFunction" width="100" selectedIndex="{this.journalEntity.category}"/>
+		</mx:FormItem>
+		<mx:FormItem label="交易法則">
+			<mx:Repeater id="checkBoxRepeater" dataProvider="{reasonList}" >
+				<mx:CheckBox id="signal" creationComplete="signal_creationCompleteHandler(event)"
+							 label="{checkBoxRepeater.currentItem.name}"
+							 data="{checkBoxRepeater.currentItem.id}"/>
+			</mx:Repeater>
+		</mx:FormItem>
+		<mx:FormItem label="補充資訊">
+			<mx:TextArea id="comment" width="800" height="200" text="{this.journalEntity.comment}"/>
+		</mx:FormItem>
+		<mx:FormItem label="儲存日誌">
+			<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+		</mx:FormItem>
+		<mx:FormItem label="回上一頁">
+			<mx:Button id="lastPage" label="送出" click="lastPageHandler(event)"/>
+		</mx:FormItem>
+		<mx:FormItem label="結束日誌">
+			<mx:Button id="close" label="送出" click="close_clickHandler(event)"/>
+		</mx:FormItem>
+	</mx:Panel>
+</mx:Module>

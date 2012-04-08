@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" 
+		 xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.events.CalendarLayoutChangeEvent;
+			import mx.rpc.events.ResultEvent;
+			import valueObjects.RevenueIncreaseWrapper;
+			import org.hamcrest.mxml.object.Null;
+			private const MAX_VALVE:Number = -1000; 
+			private const MIN_VALVE:Number = 1000; 
+			[Bindable]
+			private var entity:RevenueIncreaseWrapper;	
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var maxIndex:Number;
+			[Bindable]
+			private var minIndex:Number;
+			[Bindable]
+			private var minYoYRevenue:Number = MIN_VALVE;
+			[Bindable]
+			private var maxYoYRevenue:Number = MAX_VALVE;
+			[Bindable]
+			private var minMoMRevenue:Number = MIN_VALVE;
+			[Bindable]
+			private var maxMoMRevenue:Number = MAX_VALVE;
+			[Bindable]
+			private var minAccumulation:Number = MIN_VALVE;
+			[Bindable]
+			private var maxAccumulation:Number = MAX_VALVE;
+			[Bindable]
+			private var minTurnoverRatio:Number = MIN_VALVE;
+			[Bindable]
+			private var maxTurnoverRatio:Number = MAX_VALVE;
+			[Bindable]
+			private var minAccumulationYear:Number = MIN_VALVE;
+			[Bindable]
+			private var maxAccumulationYear:Number = MAX_VALVE;
+			[Bindable]
+			private var yoyArray:Array = new Array();
+			[Bindable]
+			private var momArray:Array = new Array();
+			[Bindable]
+			private var accumulationArray:Array = new Array();
+			[Bindable]
+			private var turnoverRatioArray:Array = new Array();
+			[Bindable]
+			private var accumulationYearArray:Array = new Array();
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				var startDate:Date;
+				var endDate:Date;
+				startDate = DateField.stringToDate(this.start.text, "DD/MM/YYYY"); 
+				endDate = DateField.stringToDate(this.end.text, "DD/MM/YYYY");
+				findListByDateResult.token = buildRevenueData.findListByDate(stockID.text, this.start.selectedDate, this.end.selectedDate);
+			}			
+
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.setIndexRange();
+			}
+			protected function start_changeHandler(event:CalendarLayoutChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+			}
+			
+			
+			protected function end_changeHandler(event:CalendarLayoutChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+			}
+			
+			protected function setIndexRange():void
+			{
+				maxIndex = 0;
+				minIndex = MIN_VALVE;
+				minYoYRevenue = MIN_VALVE;
+				maxYoYRevenue = MAX_VALVE;
+				minMoMRevenue = MIN_VALVE;
+				maxMoMRevenue = MAX_VALVE;
+				minAccumulation = MIN_VALVE;
+				maxAccumulation = MAX_VALVE;
+				minTurnoverRatio = MIN_VALVE;
+				maxTurnoverRatio = MAX_VALVE;
+				minAccumulationYear = MIN_VALVE;
+				maxAccumulationYear = MAX_VALVE;
+				for (var i:int = 1; i < listData.length; i++)
+				{
+					var wrapper:RevenueIncreaseWrapper = listData.getItemAt(i) as RevenueIncreaseWrapper;
+					//尋找指數最高點與最低點
+					if (maxIndex < new Number(wrapper.highIndex))
+						maxIndex = new Number(wrapper.highIndex);
+					if (minIndex > new Number(wrapper.lowIndex))
+						minIndex = new Number(wrapper.lowIndex);
+					//尋找營收YoY最高比率與最低比率
+					if (maxYoYRevenue < new Number(wrapper.yoyRevenue))
+						maxYoYRevenue = new Number(wrapper.yoyRevenue);
+					if (minYoYRevenue > new Number(wrapper.yoyRevenue))
+						minYoYRevenue = new Number(wrapper.yoyRevenue);
+					//尋找累積營收最高比率與最低比率
+					if (maxAccumulation < new Number(wrapper.accumulation))
+						maxAccumulation = new Number(wrapper.accumulation);
+					if (minAccumulation > new Number(wrapper.accumulation))
+						minAccumulation = new Number(wrapper.accumulation);
+					//尋找年度累積營收最高比率與最低比率
+					if (maxAccumulation < new Number(wrapper.accumulationOneYear))
+						maxAccumulation = new Number(wrapper.accumulationOneYear);
+					if (minAccumulation > new Number(wrapper.accumulationOneYear))
+						minAccumulation = new Number(wrapper.accumulationOneYear);
+					//尋找營收MoM最高比率與最低比率
+					if (maxMoMRevenue < new Number(wrapper.momRevenue))
+						maxMoMRevenue = new Number(wrapper.momRevenue);
+					if (minMoMRevenue > new Number(wrapper.momRevenue))
+						minMoMRevenue = new Number(wrapper.momRevenue);
+					//尋找週轉率最高比率與最低比率
+					if (maxTurnoverRatio < new Number(wrapper.turnoverRatio))
+						maxTurnoverRatio = new Number(wrapper.turnoverRatio);
+					if (minTurnoverRatio > new Number(wrapper.turnoverRatio))
+						minTurnoverRatio = new Number(wrapper.turnoverRatio);
+					//儲存所有最高與最低比率
+					yoyArray[0] = maxYoYRevenue;
+					yoyArray[1] = minYoYRevenue;
+					momArray[0] = maxMoMRevenue;
+					momArray[1] = minMoMRevenue;
+					accumulationArray[0] = maxAccumulation;
+					accumulationArray[1] = minAccumulation;
+					accumulationYearArray[0] = maxAccumulation;
+					accumulationYearArray[1] = minAccumulation;
+					turnoverRatioArray[0] = maxTurnoverRatio;
+					turnoverRatioArray[1] = minTurnoverRatio;
+				}
+				//設定圖形Y軸（股價指數）最大與最小範圍
+				stockIndex.maximum = maxIndex * 1.2;
+				stockIndex.minimum = minIndex * 0.75;
+				//設定圖形副Y軸（營收比率）最大與最小範圍
+				this.computeRange();
+			}
+
+
+			protected function yoy_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.yoyBox.selected == true)
+				{
+					this.yoy.visible = true;
+					maxYoYRevenue = yoyArray[0];
+					minYoYRevenue = yoyArray[1];
+				}
+				else
+				{
+					this.yoy.visible = false;
+					maxYoYRevenue = MAX_VALVE;
+					minYoYRevenue= MIN_VALVE;
+				}
+				this.computeRange();
+			}
+
+			protected function mom_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.momBox.selected == true)
+				{
+					this.mom.visible = true;
+					maxMoMRevenue = momArray[0];
+					minMoMRevenue = momArray[1];
+				}
+				else
+				{
+					this.mom.visible = false;
+					maxMoMRevenue = MAX_VALVE;
+					minMoMRevenue = MIN_VALVE;
+				}
+				this.computeRange();
+			}
+
+			protected function accumulation_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.accumulationBox.selected == true)
+				{
+					this.accumulationYoY.visible = true;
+					maxAccumulation = accumulationArray[0];
+					minAccumulation = accumulationArray[1];
+				}
+				else
+				{
+					this.accumulationYoY.visible = false;
+					maxAccumulation = MAX_VALVE;
+					minAccumulation = MIN_VALVE;
+				}
+				this.computeRange();
+			}
+			protected function accumulationYearBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.accumulationYearBox.selected == true)
+				{
+					this.accumulationYear.visible = true;
+					maxAccumulationYear = accumulationYearArray[0];
+					minAccumulationYear = accumulationYearArray[1];
+				}
+				else
+				{
+					this.accumulationYear.visible = false;
+					maxAccumulationYear = MAX_VALVE;
+					minAccumulationYear = MIN_VALVE;
+				}
+				this.computeRange();
+			}
+			
+			protected function turnoverRatioBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.turnoverRatioBox.selected == true)
+				{
+					this.turnoverRatioChart.visible = true;
+					maxTurnoverRatio = turnoverRatioArray[0];
+					minTurnoverRatio = turnoverRatioArray[1];
+				}
+				else
+				{
+					this.turnoverRatioChart.visible = false;
+					maxTurnoverRatio = MAX_VALVE;
+					minTurnoverRatio = MIN_VALVE;
+				}
+				this.computeRange();
+			}
+			
+			protected function computeRange():void
+			{
+				//找出所有比率數字之中最高的值，用來設定Y軸副座標最大值
+				revenueAxis.maximum = MAX_VALVE;
+				if (revenueAxis.maximum < this.maxTurnoverRatio)
+					revenueAxis.maximum = this.maxTurnoverRatio;
+				if (revenueAxis.maximum < this.maxAccumulation)
+					revenueAxis.maximum = this.maxAccumulation;
+				if (revenueAxis.maximum < this.maxMoMRevenue)
+					revenueAxis.maximum = this.maxMoMRevenue;
+				if (revenueAxis.maximum < this.maxYoYRevenue)
+					revenueAxis.maximum = this.maxYoYRevenue;
+				if (revenueAxis.maximum < this.maxAccumulationYear)
+					revenueAxis.maximum = this.maxAccumulationYear;
+				//擴大最大值範圍
+				revenueAxis.maximum *= 1.2;
+				/***********************************/
+				//找出所有比率數字之中最低的值，用來設定Y軸副座標最小值
+				revenueAxis.minimum = MIN_VALVE;
+				if (revenueAxis.minimum > this.minTurnoverRatio)
+					revenueAxis.minimum = this.minTurnoverRatio;
+				if (revenueAxis.minimum > this.minAccumulation)
+					revenueAxis.minimum = this.minAccumulation;
+				if (revenueAxis.minimum > this.minMoMRevenue)
+					revenueAxis.minimum = this.minMoMRevenue;
+				if (revenueAxis.minimum > this.minYoYRevenue)
+					revenueAxis.minimum = this.minYoYRevenue;
+				if (revenueAxis.minimum > this.minAccumulationYear)
+					revenueAxis.minimum = this.minAccumulationYear;
+				//擴大最小值範圍
+				revenueAxis.minimum = revenueAxis.minimum - Math.abs(revenueAxis.minimum * 0.2);
+				this.updateChart();
+				
+			}
+			
+			protected function updateChart():void
+			{
+				this.momAxis.maximum = revenueAxis.maximum;
+				this.momAxis.minimum = revenueAxis.minimum;
+				this.accumulationAxis.maximum = revenueAxis.maximum;
+				this.accumulationAxis.minimum = revenueAxis.minimum;
+				this.turnoverRatioAxis.maximum = revenueAxis.maximum;
+				this.turnoverRatioAxis.minimum = revenueAxis.minimum;
+				this.accumulationOneYearAxis.maximum = revenueAxis.maximum;
+				this.accumulationOneYearAxis.minimum = revenueAxis.minimum;
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildRevenueData id="buildRevenueData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="營業收入增加率指標">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true" change="start_changeHandler(event)"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true" change="end_changeHandler(event)"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入股票代碼" direction="horizontal">
+				<s:TextInput id="stockID"/>
+				<mx:CheckBox id="yoyBox" label="營業收入YoY" click="yoy_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="momBox" label="營業收入MoM" click="mom_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="accumulationBox" label="累計營收" click="accumulation_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="turnoverRatioBox" label="週轉率" click="turnoverRatioBox_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="accumulationYearBox" label="年度累計營收" click="accumulationYearBox_clickHandler(event)" selected="true"/>
+			</mx:FormItem>
+			<mx:HRule width="100%"/>
+			<mx:ColumnChart id="revenueIncreaseChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="yearMonth"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{stockIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{revenueAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="yoy"
+								   xField="yearMonth"
+								   yField="yoyRevenue"
+								   displayName="營業收入YoY(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="revenueAxis" maximum="-100" minimum="100"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:ColumnSeries id="accumulationYoY"
+								   xField="yearMonth"
+								   yField="accumulation"
+								   displayName="累積營業收入YoY(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="accumulationAxis"/>
+						</mx:verticalAxis>
+					</mx:ColumnSeries>
+					
+					<mx:LineSeries id="accumulationYear"
+								   xField="yearMonth"
+								   yField="accumulationOneYear"
+								   displayName="年度累積營業收入">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="accumulationOneYearAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="mom"
+								   xField="yearMonth"
+								   yField="momRevenue"
+								   displayName="營業收入MoM(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="momAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="turnoverRatioChart"
+								   xField="yearMonth"
+								   yField="turnoverRatio"
+								   displayName="週轉率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="turnoverRatioAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					
+					<mx:CandlestickSeries id="stockIndexChart"   
+										  displayName="個股指數"
+										  openField="openIndex" highField="highIndex" 
+										  lowField="lowIndex" closeField="closeIndex">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="stockIndex" minimum="10" maximum="800"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>	
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{revenueIncreaseChart}"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="200">
+				<s:content>
+					<s:p>1.	營收成長率由負數變正數而且逐漸進步，表示該公司的營收已見轉機</s:p>
+					<s:p>2.	營收成長率為正數且持續大幅進步，表示該公司的營收前景樂觀</s:p>
+					<s:p>3.	營收成長為正數但縮小，例如由兩位數的成長率縮為個位數的成長率，表示該公司的營收成長趨緩</s:p>
+					<s:p>4.	營收成長由正轉負且逐漸退步表示該公司營收前景惡化</s:p>
+					<s:p>5.	營收成長為負數而且持續退步，表示該公司的營收惡化中並不樂觀</s:p>
+					<s:p>6.	營收成長率為負數但持續縮小，表是該公司可能正由谷底回升中</s:p>
+				</s:content>
+				
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

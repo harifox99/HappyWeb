@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import org.bear.entity.TableWrapper;
+			import valueObjects.*;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				//if (this.year.text == "" || this.season.text == "")
+				if (this.season.enabled == false)
+				{
+					getEarningPowerByYearResult.token = financeUtil.getEarningPowerByYear(stockID.text, year.text);
+				}
+				else
+				{
+					getEarningPowerBySeasonResult.token = financeUtil.getEarningPowerBySeason(stockID.text, year.text, season.text);
+					//getEarningPowerByYearResult.token = financeUtil.getEarningPowerByYear(stockID.text, year.text);
+				}
+			}
+			//查詢季資料
+			protected function getEarningPowerBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			//查詢年資料
+			protected function getEarningPowerByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+			protected function seasonRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = true;
+			}
+
+			protected function yearRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = false;
+			}
+			//Rotate Datagrid
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var grossProfit:ArrayList = new ArrayList();
+				var operatingProfit:ArrayList = new ArrayList(); 
+				var incomeBeforeTax:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						grossProfit.addItem("毛利率");
+						operatingProfit.addItem("營業利益率");
+						incomeBeforeTax.addItem("稅前淨利率");
+						year.addItem("期別");
+					}
+					grossProfit.addItem(listData.getItemAt(i).grossProfitRatio);
+					operatingProfit.addItem(listData.getItemAt(i).operatingProfitRatio);
+					incomeBeforeTax.addItem(listData.getItemAt(i).incomeBeforeTaxRatio);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(grossProfit));
+				tableData.addItem(new TableWrapper(operatingProfit));   
+				tableData.addItem(new TableWrapper(incomeBeforeTax));   
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="getEarningPowerBySeasonResult" result="getEarningPowerBySeasonResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getEarningPowerByYearResult" result="getEarningPowerByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="獲利能力分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
+				<s:TextInput id="year" maxChars="4" width="65" text="2002"/>
+				<mx:Label text=" ~ "/>
+				<s:TextInput id="season" maxChars="2" width="65" text="01"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入股票代碼"/>
+				<s:TextInput id="stockID" maxChars="6" width="65" text="2002"/>
+				<mx:Spacer width="30"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="yearRadio"
+								label="年資料" click="yearRadio_clickHandler(event)"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="seasonRadio"
+								label="季資料" selected="true" click="seasonRadio_clickHandler(event)"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+			</mx:FormItem>
+
+			<mx:Spacer height="10"/>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText=""/>     
+					<mx:DataGridColumn dataField="c" headerText=""/>  
+					<mx:DataGridColumn dataField="d" headerText=""/>     
+					<mx:DataGridColumn dataField="e" headerText=""/>     
+					<mx:DataGridColumn dataField="f" headerText=""/>  
+					<mx:DataGridColumn dataField="g" headerText=""/>     
+					<mx:DataGridColumn dataField="h" headerText=""/>     
+					<mx:DataGridColumn dataField="i" headerText=""/>  
+				</mx:columns>   
+			</mx:DataGrid>
+			<mx:ColumnChart id="earningPowerChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="year"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="right" axis="{grossProfitAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="grossProfitChart"
+								   xField="year"
+								   yField="grossProfitRatio"
+								   displayName="毛利率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="grossProfitAxis" minimum="-40" maximum="60"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="operatingProfitChart"
+								   xField="year"
+								   yField="operatingProfitRatio"
+								   displayName="營業利益率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="operatingProfitAxis" minimum="-40" maximum="60"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="incomeBeforeTaxChart"
+								   xField="year"
+								   yField="incomeBeforeTaxRatio"
+								   displayName="稅前淨利率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="incomeBeforeTaxAxis" minimum="-40" maximum="60"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>			
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{earningPowerChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="200">
+				<s:content>
+					<s:p>1.	毛利率越高越好，最好是持續進步</s:p>
+					<s:p>2.	毛利率如果降低，必須要做薄利多銷的檢測</s:p>
+					<s:p>3.	毛利率的觀察，先看年度毛利率的趨勢，在看最近4-8季的走勢</s:p>
+					<s:p>4.	景氣循環股的毛利率分析，要看其長 期間的平均數與高點極低點，看出目前毛利率所在的位置及景氣循環的趨勢</s:p>
+					<s:p>5.	所以，當稅前淨利與營業利益率有很大的差異時就必須分析營業外收支的內容，看他是否是經常性的項目，也就是說到底是要以營業利益率為主要的獲利分析依據，還是要以稅前純益率為主要的獲利分析依據，要看營業外收支的內涵。如果營業外收支都是經常性的項目，那就應該以稅前淨利率為主。如果營業外收支都是非經常性的項目就是要以營業利益率為主</s:p>
+				</s:content>
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			public var index:ArrayCollection;
+			[Bindable]
+			public var min:String;
+			[Bindable]
+			public var max:String; 
+			[Bindable]
+			public var title:String;
+			[Bindable]
+			public var field1:String; 
+			[Bindable]
+			public var field2:String;
+			[Bindable]
+			public var name1:String; 
+			[Bindable]
+			public var name2:String;
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="{this.title}">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Spacer height="50"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:ColumnChart id="commonChart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="date"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{axis1}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="chart1"
+									 xField="date"
+									 yField="{this.field1}"
+									 displayName="{this.name1}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis1" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="chart2"
+								   xField="date"
+								   yField="{this.field2}"
+								   displayName="{this.name2}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis2" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:CandlestickSeries id="spIndexChart"   
+										  displayName="SP500"
+										  openField="spOpen" highField="spHigh" 
+										  lowField="spLow" closeField="spClose">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="spIndex" minimum="600" maximum="1600"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>					
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{commonChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200" height="100"/>
+		</mx:VBox>
+	</mx:Panel>
+</mx:Module>

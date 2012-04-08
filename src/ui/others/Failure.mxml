@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300">
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="虧損的處理原則" width="100%">
+		<s:Label text="無失誤但虧損的行為結局"/>
+		<s:TextArea width="100%" height="300">
+			<s:content>
+				<s:p>
+					1. 接受失敗，然後忘了它
+				</s:p>
+				<s:p>
+					2. 載入記錄本中，不要擅自塗改
+				</s:p>				
+				<s:p>
+					3. 切忌試圖博取任何人的關心和同情
+				</s:p>
+				<s:p>
+					4. 不要可憐自己
+				</s:p>
+				<s:p>
+					5. 不要覺得自己受到懲罰
+				</s:p>
+				<s:p>
+					6. 不要跟任何人談到這次虧損
+				</s:p>
+				<s:p>
+					7. 不要接收營業員的嘲笑與責備 
+				</s:p>
+				<s:p>
+					8. 不要因為虧損而懲罰或憎恨自己
+				</s:p>
+				<s:p>
+					9. 不要責備自己的交易系統
+				</s:p>
+				<s:p>
+					10. 別想以安慰自己為藉口，趁機去大吃大喝，把妹妹
+				</s:p>
+				<s:p>
+					11. 萬一所愛的人苛責你，也不要接受
+				</s:p>
+				<s:p>
+					12. 不要因此就改變你的交易方法
+				</s:p>
+				<s:p>
+					13. 不要害怕下一次交易
+				</s:p>
+				<s:p>
+					14. 一切如常作業，不要因此讓研究行情落後了
+				</s:p>
+			</s:content>
+		</s:TextArea>
+		<s:Label text="因失誤但虧損的行為結局"/>
+		<s:TextArea width="100%">
+			<s:content>
+				<s:p>
+					1. 盡可能把所犯的錯誤界定出來
+				</s:p>
+				<s:p>
+					2. 把失誤載入專門記載錯誤的小本子
+				</s:p>				
+				<s:p>
+					3. 把錯誤歸檔，標記適當的類別
+				</s:p>
+				<s:p>
+					4. 檢討錯誤，確認自己真的錯了
+				</s:p>
+				<s:p>
+					5. 解除開始至結束的狀況（第八章）
+				</s:p>
+				<s:p>
+					6. 如果旁人可以辨認出這個錯誤，請營業員幫忙看著
+				</s:p>
+				<s:p>
+					7. 看看是否能發明一套辦法，在犯錯前先提醒你
+				</s:p>
+			</s:content>
+		</s:TextArea>
+	</mx:Panel>
+</s:Group>

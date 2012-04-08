@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:comp="ui.*"
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import mx.collections.ArrayCollection;
+			[Bindable]
+			private var index:ArrayCollection;
+			[Bindable]
+			private var min:String = "75";
+			[Bindable]
+			private var max:String = "105";
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildAmericanMacroData.findListByDate(generalChart.start.selectedDate, generalChart.end.selectedDate);
+			}			
+
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+				generalChart.index = index;
+				generalChart.textArea.text = "工業生產指數是很穩定的經濟指標，但偶而月與月之間會有小幅波動，不像非農就業人口那麼穩定，\n" + 
+											 "所以在判斷景氣衰退的時候，是用非農就業人口的數據；但是在景氣復甦時，工業生產指數會比較敏感！";
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<commom:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="工業生產指數"  
+					  field1="indpro" title="工業生產指數" width="100%" height="100%"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
+</mx:Module>

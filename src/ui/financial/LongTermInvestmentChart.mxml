@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<s:CallResponder id="getLongTermInvestmentBySeasonResult" result="getLongTermInvestmentBySeasonResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getLongTermInvestmentByYearResult" result="getLongTermInvestmentByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var rightMax:Number = 0;
+			[Bindable]
+			private var rightMin:Number = 100;
+			[Bindable]
+			private var leftMax:Number = 0;
+			[Bindable]
+			private var leftMin:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				rightMax = 0;
+				leftMin = 100;
+				leftMax = 0;
+				rightMin = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getLongTermInvestmentByYearResult.token = financeUtil.getLongTermInvestmentByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getLongTermInvestmentBySeasonResult.token = financeUtil.getLongTermInvestmentBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var longTermInvestment:ArrayList = new ArrayList();
+				var longTermCapitalRatio:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						longTermInvestment.addItem("長期投資佔總資產比率");
+						longTermCapitalRatio.addItem("長期資金佔固定資產比率");
+						year.addItem("期別");
+					}
+					//計算Y軸範圍
+					if (listData.getItemAt(i).longTermTotalAssetRatio > rightMax)
+						rightMax = listData.getItemAt(i).longTermTotalAssetRatio;
+					if (listData.getItemAt(i).longTermTotalAssetRatio < rightMin)
+						rightMin = listData.getItemAt(i).longTermTotalAssetRatio;
+					if (listData.getItemAt(i).longTermCapitalRatio > leftMax)
+						leftMax = listData.getItemAt(i).longTermCapitalRatio;
+					if (listData.getItemAt(i).longTermCapitalRatio < leftMin)
+						leftMin = listData.getItemAt(i).longTermCapitalRatio;			
+					longTermInvestment.addItem(listData.getItemAt(i).longTermTotalAssetRatio);
+					longTermCapitalRatio.addItem(listData.getItemAt(i).longTermCapitalRatio);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(longTermInvestment));
+				tableData.addItem(new TableWrapper(longTermCapitalRatio));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				commonChart.setLeftAxis3(leftMax, leftMin);
+				commonChart.textAreaString = 
+				"先看長期投資占資產比率（至少低於20%，最好低於10%），再看長期投資收益率，再看會計師查核率，再看現金收益率，必要時再看合併報表；\n" +
+				"長期資金佔固定資產比率用來觀察公司是否可能有出現「以短支長」的財務結構危機，如果小 於100%，則有以短支長，財務結構不健全的可能。";
+				commonChart.setTextArea();
+			}
+
+			protected function getLongTermInvestmentBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+
+			protected function getLongTermInvestmentByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.rightMin}" max="{this.rightMax}" title="長期投資能力分析"
+					  name1="長期投資佔總資產比率(%)" name3="長期資金佔固定資產比率(%)"
+					  field1="longTermTotalAssetRatio" field3="longTermCapitalRatio"/> 
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
+	
+</s:Group>
+

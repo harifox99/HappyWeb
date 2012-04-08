@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import org.bear.entity.TableWrapper;
+			import valueObjects.*;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				if (this.season.enabled == false)
+				{
+					getNonOperatingAnalysisByYearResult.token = financeUtil.getNonOperatingAnalysisByYear(stockID.text, year.text);
+				}
+				else
+				{
+					getNonOperatingAnalysisBySeasonResult.token = financeUtil.getNonOperatingAnalysisBySeason(stockID.text, year.text, season.text);
+				}
+			}			
+			protected function getNonOperatingAnalysisByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+			protected function getNonOperatingAnalysisBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			protected function seasonRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = true;
+			}
+			
+			protected function yearRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = false;
+			}
+			//Rotate Datagrid
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var nonOperatingRevenue:ArrayList = new ArrayList();
+				var nonOperatingExpense:ArrayList = new ArrayList(); 
+				var nonOperatingTotal:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						nonOperatingRevenue.addItem("營業外收入占稅前盈餘比率");
+						nonOperatingExpense.addItem("營業外支出占稅前盈餘比率");
+						nonOperatingTotal.addItem("營業外收支占稅前盈餘比率");
+						year.addItem("期別");
+					}
+					nonOperatingRevenue.addItem(listData.getItemAt(i).nonOperatingRevenue);
+					nonOperatingExpense.addItem(listData.getItemAt(i).nonOperatingExpense);
+					nonOperatingTotal.addItem(listData.getItemAt(i).nonOperatingTotal);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(nonOperatingRevenue));
+				tableData.addItem(new TableWrapper(nonOperatingExpense));   
+				tableData.addItem(new TableWrapper(nonOperatingTotal));   
+				
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="getNonOperatingAnalysisByYearResult" result="getNonOperatingAnalysisByYearResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getNonOperatingAnalysisBySeasonResult" result="getNonOperatingAnalysisBySeasonResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="營業外收支穩定度分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
+				<s:TextInput id="year" maxChars="4" width="65" text="2002"/>
+				<mx:Label text=" ~ "/>
+				<s:TextInput id="season" maxChars="2" width="65" text="01"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入股票代碼"/>
+				<s:TextInput id="stockID" maxChars="6" width="65" text="2002"/>
+				<mx:Spacer width="30"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="yearRadio"
+								label="年資料" click="yearRadio_clickHandler(event)"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="seasonRadio"
+								label="季資料" selected="true" click="seasonRadio_clickHandler(event)"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+			</mx:FormItem>
+			
+			<mx:Spacer height="10"/>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText="" width="200"/>     
+					<mx:DataGridColumn dataField="b" headerText=""/>     
+					<mx:DataGridColumn dataField="c" headerText=""/>  
+					<mx:DataGridColumn dataField="d" headerText=""/>     
+					<mx:DataGridColumn dataField="e" headerText=""/>     
+					<mx:DataGridColumn dataField="f" headerText=""/>  
+					<mx:DataGridColumn dataField="g" headerText=""/>     
+					<mx:DataGridColumn dataField="h" headerText=""/>     
+					<mx:DataGridColumn dataField="i" headerText=""/>  
+				</mx:columns>   
+			</mx:DataGrid>
+			<mx:ColumnChart id="nonOperatingAnalysisChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="year"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="right" axis="{nonOperatingRevenueAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="nonOperatingRevenueChart"
+								   xField="year"
+								   yField="nonOperatingRevenue"
+								   displayName="營業外收入占稅前盈餘比率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="nonOperatingRevenueAxis" minimum="-30" maximum="70"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="nonOperatingExpenseChart"
+								   xField="year"
+								   yField="nonOperatingExpense"
+								   displayName="營業外支出占稅前盈餘比率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="nonOperatingExpenseAxis" minimum="-30" maximum="70"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="nonOperatingTotalChart"
+								   xField="year"
+								   yField="nonOperatingTotal"
+								   displayName="營業外收支占稅前盈餘比率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="nonOperatingTotalAxis" minimum="-30" maximum="70"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>			
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{nonOperatingAnalysisChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="200">
+				<s:content>
+					<s:p>一、觀察營業外收入占稅前盈餘的比率，如果這個比率很穩定，例如多年來鴻海的營業外收入一直占稅前盈餘的60%左右，就可以看成是經常性盈餘。但也未必要維持一定的比率，只要是持續的上升或持續的下跌，都可以看成是經常性的項目。唯有上下起伏很大，才將視之為非經常性的項目</s:p>
+					<s:p>二、業外收入可以分為利息收入及利息支出、兌換盈餘及兌換損失、處分投資利得與損失、投資收益與損失、處分固定資產利得與損失。其中，我們通常認為處分投資利得與損失及處分固定資產利得與損失不是經常性的盈餘，所以將之剔除。但實際上，最好還是觀察這家公司的投資項目與固定資產項目。如同前面所說的，有些公司可能將這些投資項目與不動產的取得當作養小雞，等小雞長大後就出售獲利，這個時候這兩個項目就是經常性的項目；不過這也很難判斷，像聯電經常處分聯發科、聯詠的股票，到底這些處分投資利得是經常性或非經常性？這就相當耐人尋味了</s:p>
+					<s:p>總結：</s:p>
+					<s:p>1.	營業利益通常是經常性的項目</s:p>
+					<s:p>2.	營業外支出通常必須經過分析，才能辨別其到底是經常性還是非經常性項目</s:p>
+					<s:p>3.	通常處分投資損益與處分資產損益被視為是非經常性的項目</s:p>
+					<s:p>4.	也可以用比率的趨勢來作分析，如果營業外收入占稅前盈餘比率、營業外支出占稅前盈餘比率，與營業外收支占稅前盈餘比率為穩定、穩定向上或穩定向下的趨勢，可以視為是經常性的項目，亦即以稅前淨利率當作獲利能力的指標，或者以稅前淨利來評價</s:p>
+					<s:p>5.	如果上下波動劇烈，可能就是非經常性的項目，那就以營業利益當作獲利能力的指標，或者是評價的標準</s:p>
+					<s:p>6.	但是我們建議最好要看財務報表的內容，當營業外收支不穩定時必須勤練財務報表，才能穩穩盯住獵物，不被上下波動所傷</s:p>
+					<s:p>7.	另外可參考投資魔法書P.272-P.289之現金流量表邏輯分析</s:p>
+				</s:content>
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

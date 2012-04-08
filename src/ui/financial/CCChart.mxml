@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getCCCBySeasonResult" result="getCCCBySeasonResult_resultHandler(event)"/>
+		<s:CallResponder id="getCCCByYearResult" result="getCCCByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				max = 0;
+				min = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getCCCByYearResult.token = financeUtil.getCCCByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getCCCBySeasonResult.token = financeUtil.getCCCBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var ccc:ArrayList = new ArrayList();
+				var inventoryDays:ArrayList = new ArrayList(); 
+				var averageCollctionPeriod:ArrayList = new ArrayList();
+				var averageAccountsPayableDays:ArrayList = new ArrayList();
+				var inventoryTurnover:ArrayList = new ArrayList(); 
+				var receivableTurnover:ArrayList = new ArrayList();
+				var accountsPayableTurnover:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						ccc.addItem("現金轉換循環");
+						inventoryDays.addItem("平均存貨天數");
+						averageCollctionPeriod.addItem("平均應收帳款收現天數");
+						averageAccountsPayableDays.addItem("平均應付帳款付款天數");
+						inventoryTurnover.addItem("存貨週轉率");
+						receivableTurnover.addItem("應收帳款週轉率");
+						accountsPayableTurnover.addItem("應付帳款週轉率");
+						year.addItem("期別");
+					}
+					if (listData.getItemAt(i).ccc > max)
+						max = listData.getItemAt(i).ccc;
+					if (listData.getItemAt(i).inventoryDays > max)
+						max = listData.getItemAt(i).inventoryDays;
+					if (listData.getItemAt(i).averageCollctionPeriod > max)
+						max = listData.getItemAt(i).averageCollctionPeriod;
+					if (listData.getItemAt(i).averageAccountsPayableDays > max)
+						max = listData.getItemAt(i).averageAccountsPayableDays;
+					if (listData.getItemAt(i).ccc < min)
+						min = listData.getItemAt(i).ccc;
+					if (listData.getItemAt(i).inventoryDays < min)
+						min = listData.getItemAt(i).inventoryDays;
+					if (listData.getItemAt(i).averageCollctionPeriod < min)
+						min = listData.getItemAt(i).averageCollctionPeriod;
+					if (listData.getItemAt(i).averageAccountsPayableDays > max)
+						max = listData.getItemAt(i).averageAccountsPayableDays;
+					ccc.addItem(listData.getItemAt(i).ccc);
+					inventoryDays.addItem(listData.getItemAt(i).inventoryDays);
+					averageCollctionPeriod.addItem(listData.getItemAt(i).averageCollctionPeriod);
+					averageAccountsPayableDays.addItem(listData.getItemAt(i).averageAccountsPayableDays);
+					inventoryTurnover.addItem(listData.getItemAt(i).inventoryTurnover);
+					receivableTurnover.addItem(listData.getItemAt(i).receivableTurnover);
+					accountsPayableTurnover.addItem(listData.getItemAt(i).accountsPayableTurnover);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(ccc));
+				tableData.addItem(new TableWrapper(inventoryDays));   
+				tableData.addItem(new TableWrapper(averageCollctionPeriod));
+				tableData.addItem(new TableWrapper(averageAccountsPayableDays));
+				tableData.addItem(new TableWrapper(inventoryTurnover));   
+				tableData.addItem(new TableWrapper(receivableTurnover));
+				tableData.addItem(new TableWrapper(accountsPayableTurnover));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				//commonChart.setLeftAxis4(4, 0);
+				commonChart.textAreaString = "";
+				commonChart.setTextArea();
+			}
+			
+			protected function getCCCBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			
+			
+			protected function getCCCByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="現金轉換循環"
+					  name1="現金轉換循環" name2="平均存貨天數" name3="平均應收帳款收現天數" name4="平均應付帳款付款天數"
+					  field1="ccc" field2="inventoryDays" field3="averageCollctionPeriod" field4="averageAccountsPayableDays"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
+	<s:TextArea>
+		<s:p>
+			1. 當應收帳款收現天數越低時，表示其變現品質很實在，產生呆帳的機率很低，也不會發生很大的現金折扣
+		</s:p>
+		<s:p>
+			2. 應收帳款收現天數變長，表示債信控管不良；議價或競爭能力變差；下游產業轉淡
+		</s:p>
+		<s:p>
+			3. 存貨週轉率快，表示存貨可以很快賣掉；反之，則表示不容易出貨
+		</s:p>
+		<s:p>
+			4. 要算存貨管理或是變現能力，用存貨銷售天數較好；要看賺取營收的能力或是盈餘品質，用存貨指標較好
+		</s:p>
+		<s:p>
+			5. 存貨週轉率變低表示：存貨控管出問題；市場需求轉弱；產品競爭能力變差
+		</s:p>
+		<s:p>
+			6. 存貨週轉率越低越好，如果變高，表示付款日數變短，除非是景氣火熱，否則表示本身議價能力下降
+		</s:p>
+		<s:p>
+			7. CCC有三個項目，當CCC越短，表示平均銷貨日數變短，存貨變現品質佳，公司競爭力變強；
+		</s:p>
+		<s:p>
+			平均收款日數變短，表示收款能力強，呆帳發生的機率較低，且公司議價能力進步；
+		</s:p>
+		<s:p>
+			應付帳款天數變長，表示公司付款壓力減輕，所以CCC越短，表示公司經營能力不錯。
+		</s:p>
+		<s:p>
+			另外可參考投資魔法書P.309-P.313之現金轉換循環分析。
+		</s:p>
+	</s:TextArea>
+</s:Group>
+

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx"
+		 creationComplete="creationCompleteHandler(event)" xmlns:services="services.*">
+	<fx:Declarations>
+		<s:CallResponder id="findJournalListResult" result="findJournalListResult_resultHandler(event)"/>
+		<services:UpdateJournalData id="updateJournalData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Metadata>
+		[Event(name="detailEntity",type="org.bear.util.JournalStateChangeEvent")]
+	</fx:Metadata>
+	<fx:Script>
+		<![CDATA[
+			import org.bear.util.JournalStateChangeEvent;
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.events.*;
+			import flash.events.DataEvent;
+			import mx.rpc.events.ResultEvent;
+			
+			import valueObjects.JournalEntity;
+			[Bindable]
+			public var listData:ArrayCollection;
+			[Bindable]
+			public var title:String;
+			[Bindable]
+			public var status:String;
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				findJournalListResult.token = updateJournalData.findJournalList(status);
+			}
+
+			protected function findJournalListResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				listData = event.result as ArrayCollection;
+			}
+			public function itemClickHandler(event:Event):void
+			{
+				var entity:JournalEntity = event.currentTarget.selectedItem as JournalEntity;
+				var journalEvent:JournalStateChangeEvent = new JournalStateChangeEvent("detailEntity", entity);
+				this.dispatchEvent(journalEvent);
+			}
+			
+
+		]]>
+	</fx:Script>
+	<mx:Panel title="{this.title}">
+		<mx:DataGrid dataProvider="{this.listData}" width="1200" height="600" itemClick="itemClickHandler(event)">
+			<mx:columns>
+				<mx:DataGridColumn dataField="transactionID" headerText="日誌代碼"/>
+				<mx:DataGridColumn dataField="serialNo" headerText="交易次數" width="100"/>
+				<mx:DataGridColumn dataField="date" headerText="交易日期"/>
+				<mx:DataGridColumn dataField="investment" headerText="投資標的"/>
+			</mx:columns>
+		</mx:DataGrid>
+	</mx:Panel>	
+</mx:Module>

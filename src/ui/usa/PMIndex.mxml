@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			private var index:ArrayCollection;
+			[Bindable]
+			private var min:String = "22";
+			[Bindable]
+			private var max:String = "72";
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildPmIndex.findListByDate(this.start.selectedDate, this.end.selectedDate);
+			}
+			
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+				textArea.text = "指數大於50表示擴張，小於50表示衰退！\n" +
+								"ISM製造業指數中，新訂單和供應商交貨速度是領先指標，生產和雇用狀況是同時指標，存貨則是落後指標，\n" +
+								"所以組合而成的ISM製造業指數會起起伏伏！ISM指數是以百分比來表示，以50%作為製造業景氣強弱的分界線，\n" + 
+								"並以41.1%作為整體景氣強弱的分界點線。當指數大於50%時，被認為是景氣擴張的訊號。";
+
+			}
+			
+
+			protected function newOrders_clickHandler(event:MouseEvent):void
+			{
+				if (this.newOrders.selected == true)
+					this.newOrdersChart.visible = true;
+				else
+					this.newOrdersChart.visible = false;
+			}
+			protected function production_clickHandler(event:MouseEvent):void
+			{
+				if (this.production.selected == true)
+					this.productionChart.visible = true;
+				else
+					this.productionChart.visible = false;
+			}
+			protected function employment_clickHandler(event:MouseEvent):void
+			{
+				if (this.employment.selected == true)
+					this.employmentChart.visible = true;
+				else
+					this.employmentChart.visible = false;
+			}
+			protected function deliveries_clickHandler(event:MouseEvent):void
+			{
+				if (this.deliveries.selected == true)
+					this.deliveriesChart.visible = true;
+				else
+					this.deliveriesChart.visible = false;
+			}
+
+
+			protected function inventories_clickHandler(event:MouseEvent):void
+			{
+				if (this.inventories.selected == true)
+					this.inventoriesChart.visible = true;
+				else
+					this.inventoriesChart.visible = false;
+			}
+
+
+			protected function pmi_clickHandler(event:MouseEvent):void
+			{
+				if (this.pmi.selected == true)
+					this.pmiChart.visible = true;
+				else
+					this.pmiChart.visible = false;
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildPmIndex id="buildPmIndex" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="PMI採購經理人指數">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event); send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請選擇指標" direction="horizontal">
+				<mx:CheckBox id="newOrders" label="新訂單" click="newOrders_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="production" label="生產" click="production_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="employment" label="雇用員工" click="employment_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="deliveries" label="供應商交貨速度" click="deliveries_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="inventories" label="存貨" click="inventories_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="pmi" label="PMI Index" click="pmi_clickHandler(event)" selected="true"/>
+			</mx:FormItem>
+			<mx:ColumnChart id="nfpIndexChart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="date"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{newOrdersAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="newOrdersChart"
+									 xField="date"
+									 yField="newOrders"
+									 displayName="新訂單">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="newOrdersAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="productionChart"
+								   xField="date"
+								   yField="production"
+								   displayName="生產">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="productionAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="employmentChart"
+								   xField="date"
+								   yField="employment"
+								   displayName="雇用員工">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="employmentAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="deliveriesChart"
+								   xField="date"
+								   yField="deliveries"
+								   displayName="供應商交貨速度">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="deliveriesAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="inventoriesChart"
+								   xField="date"
+								   yField="inventories"
+								   displayName="存貨">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="inventoriesAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="pmiChart"
+								   xField="date"
+								   yField="pmi"
+								   displayName="PMI Index">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="pmiAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:CandlestickSeries id="spIndexChart"   
+										  displayName="SP500"
+										  openField="spOpen" highField="spHigh" 
+										  lowField="spLow" closeField="spClose">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="spIndex" minimum="600" maximum="1600"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>					
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{nfpIndexChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200"/>
+		</mx:VBox>
+	</mx:Panel>
+</mx:Module>
+

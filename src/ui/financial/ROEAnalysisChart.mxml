@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getROEAnalysisBySeasonResult" result="getROEAnalysisBySeasonResult_resultHandler(event)"/>
+		<s:CallResponder id="getROEAnalysisByYearResult" result="getROEAnalysisByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				max = 0;
+				min = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getROEAnalysisByYearResult.token = financeUtil.getROEAnalysisByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getROEAnalysisBySeasonResult.token = financeUtil.getROEAnalysisBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var roe:ArrayList = new ArrayList();
+				var netProfitMargin:ArrayList = new ArrayList(); 
+				var totalAssetTurnover:ArrayList = new ArrayList();
+				var equityMultiplier:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						roe.addItem("ROE");
+						netProfitMargin.addItem("純益率");
+						totalAssetTurnover.addItem("總資產週轉率");
+						equityMultiplier.addItem("權益乘數");
+						year.addItem("期別");
+					}
+					if (listData.getItemAt(i).roe > max)
+						max = listData.getItemAt(i).roe;
+					if (listData.getItemAt(i).netProfitMargin > max)
+						max = listData.getItemAt(i).netProfitMargin;
+					if (listData.getItemAt(i).totalAssetTurnover > max)
+						max = listData.getItemAt(i).totalAssetTurnover;
+					if (listData.getItemAt(i).equityMultiplier > max)
+						max = listData.getItemAt(i).equityMultiplier;
+					if (listData.getItemAt(i).roe < min)
+						min = listData.getItemAt(i).roe;
+					if (listData.getItemAt(i).netProfitMargin < min)
+						min = listData.getItemAt(i).netProfitMargin;
+					if (listData.getItemAt(i).totalAssetTurnover < min)
+						min = listData.getItemAt(i).totalAssetTurnover;
+					if (listData.getItemAt(i).equityMultiplier > max)
+						max = listData.getItemAt(i).equityMultiplier;
+					roe.addItem(listData.getItemAt(i).roe);
+					netProfitMargin.addItem(listData.getItemAt(i).netProfitMargin);
+					totalAssetTurnover.addItem(listData.getItemAt(i).totalAssetTurnover);
+					equityMultiplier.addItem(listData.getItemAt(i).equityMultiplier);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(roe));
+				tableData.addItem(new TableWrapper(netProfitMargin));   
+				tableData.addItem(new TableWrapper(totalAssetTurnover));
+				tableData.addItem(new TableWrapper(equityMultiplier));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				commonChart.setLeftAxis4(4, 0);
+				commonChart.textAreaString = 
+				"如果純益率及資產週轉率佳，那是最美滿的；不然就是純益率佳，資產週轉率差，像TSMC就是以價制量\n" +
+				"因為價高所以純益率佳，因為價高所以銷售額不高，因此資產週轉率差；\n" +
+				"像鴻海就是薄利多銷，因為薄利所以純益率不高，因為多銷所以營業收入不錯，資產週轉率超高！\n" +
+				"其他詳細資料可以參考投資魔法書P.324-P.329";
+				commonChart.setTextArea();
+			}
+			
+			protected function getROEAnalysisBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			
+			
+			protected function getROEAnalysisByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="ROE細部分析"
+					  name1="ROE" name2="純益率(%)" name3="總資產週轉率(%)" name4="權益乘數"
+					  field1="roe" field2="netProfitMargin" field3="totalAssetTurnover" field4="equityMultiplier"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
+</s:Group>

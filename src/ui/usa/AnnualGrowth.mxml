@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" 
+		   width="400" height="300" xmlns:services="services.*" creationComplete="creationCompleteHandler(event)">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.controls.CheckBox;
+			import mx.events.FlexEvent;
+			import mx.rpc.events.ResultEvent;
+			
+			import valueObjects.AmericanMacroPantherEntity;
+			[Bindable]
+			public var index:ArrayCollection;
+			[Bindable]
+			public var min:Number;
+			[Bindable]
+			public var max:Number; 
+			[Bindable]
+			public var title:String;
+			public var dataArray:Array;
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildAmericanMacroData.findListByDate(this.start.selectedDate, this.end.selectedDate);
+			}
+			
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+			}
+
+			protected function checkboxClickHandler(event:MouseEvent, item:CheckBox):void
+			{
+				// TODO Auto-generated method stub
+				if (item.id == "indproRate")
+				{
+					if (this.indproRate.selected == true)				
+						this.indproRateChart.visible = true;						
+					else
+						this.indproRateChart.visible = false;
+				}
+				else if (item.id == "dgOrder")
+				{
+					if (this.dgOrder.selected == true)					
+						this.dgOrderChart.visible = true;
+					else
+						this.dgOrderChart.visible = false;
+				}
+				/*
+				else if (item.id == "tcuRate")
+				{
+					if (this.tcuRate.selected == true)					
+						this.tcuRateChart.visible = true;
+					else
+						this.tcuRateChart.visible = false;
+				}*/
+				else if (item.id == "unrate")
+				{
+					if (this.unrate.selected == true)					
+						this.unrateChart.visible = true;
+					else
+						this.unrateChart.visible = false;
+				}
+				else if (item.id == "houst")
+				{
+					if (this.houst.selected == true)					
+						this.houstChart.visible = true;
+					else
+						this.houstChart.visible = false;
+				}
+				else if (item.id == "cpi")
+				{
+					if (this.cpi.selected == true)					
+						this.cpiChart.visible = true;
+					else
+						this.cpiChart.visible = false;
+				}
+				else if (item.id == "permitnsa")
+				{
+					if (this.permitnsa.selected == true)					
+						this.permitnsaChart.visible = true;
+					else
+						this.permitnsaChart.visible = false;
+				}				
+				else if (item.id == "neworder")
+				{
+					if (this.neworder.selected == true)					
+						this.neworderChart.visible = true;
+					else
+						this.neworderChart.visible = false;
+				}
+				else if (item.id == "rsafs")
+				{
+					if (this.rsafs.selected == true)					
+						this.rsafsChart.visible = true;
+					else
+						this.rsafsChart.visible = false;
+				}
+				if (index != null)
+					this.setRange(item.id);
+			}
+
+
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				indproRateChart.visible = false;
+				dgOrderChart.visible = false;
+				tcuRateChart.visible = false;
+				unrateChart.visible = false;
+				houstChart.visible = false;
+				cpiChart.visible = false;
+				permitnsaChart.visible = false;
+				neworderChart.visible = false;
+				rsafsChart.visible = false;
+			}
+			private function setRange(itemId:String):void
+			{
+				dataArray = new Array();
+				for (var i:int = 0; i < index.length; i++)
+				{
+					var americanMacroEntity:AmericanMacroPantherEntity = index.getItemAt(i) as AmericanMacroPantherEntity;
+					if (indproRate.selected == true)					
+						dataArray.push(americanMacroEntity.indproRate);
+					if (dgOrder.selected == true)					
+						dataArray.push(americanMacroEntity.dgOrder);
+					/*
+					if (tcuRate.selected == true)					
+						dataArray.push(americanMacroEntity.tcuRate);*/		
+					if (unrate.selected == true)					
+						dataArray.push(americanMacroEntity.unrate);
+					if (houst.selected == true)					
+						dataArray.push(americanMacroEntity.houst);
+					if (cpi.selected == true)					
+						dataArray.push(americanMacroEntity.cpi);
+					if (permitnsa.selected == true)
+						dataArray.push(americanMacroEntity.permitnsa);
+					if (neworder.selected == true)
+						dataArray.push(americanMacroEntity.neworder);
+					if (rsafs.selected == true)
+						dataArray.push(americanMacroEntity.rsafs);
+				}
+				min = 100;
+				max = -100;
+				for (var j:int = 0; j < dataArray.length; j++)
+				{					
+					if (dataArray[j] > max)
+						max = dataArray[j];
+					else if (dataArray[j] < min)
+						min = dataArray[j];
+				}
+			}
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>		
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="{this.title}">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event); send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請選擇指標" direction="horizontal">
+				<mx:CheckBox id="indproRate" label="工業生產指數年增率" click="checkboxClickHandler(event, indproRate)"/>
+				<mx:CheckBox id="dgOrder" label="耐久財訂單年增率" click="checkboxClickHandler(event, dgOrder)"/>
+				<!--
+				<mx:CheckBox id="tcuRate" label="產能利用年增率" click="checkboxClickHandler(event, tcuRate)"/>
+				-->
+				<mx:CheckBox id="unrate" label="失業率" click="checkboxClickHandler(event, unrate)"/>
+				<mx:CheckBox id="houst" label="新屋開工數年增率" click="checkboxClickHandler(event, houst)"/>
+				<mx:CheckBox id="cpi" label="CPI" click="checkboxClickHandler(event, cpi)"/>
+				<mx:CheckBox id="permitnsa" label="建築許可年增率" click="checkboxClickHandler(event, permitnsa)"/>
+				<mx:CheckBox id="neworder" label="非國防資本財年增率" click="checkboxClickHandler(event, neworder)"/>
+				<mx:CheckBox id="rsafs" label="零售銷售" click="checkboxClickHandler(event, rsafs)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:ColumnChart id="annualGrowthChart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="date"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{indproRateAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="indproRateChart"
+								   xField="date"
+								   yField="indproRate"
+								   displayName="工業生產指數年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="indproRateAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="dgOrderChart"
+								   xField="date"
+								   yField="dgOrder"
+								   displayName="耐久財訂單年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="dgOrderAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="tcuRateChart"
+								   xField="date"
+								   yField="tcuRate"
+								   displayName="產能利用年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="tcuRateAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="unrateChart"
+								   xField="date"
+								   yField="unrate"
+								   displayName="失業率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="unrateAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="houstChart"
+								   xField="date"
+								   yField="houst"
+								   displayName="新屋開工數年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="hoistAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="cpiChart"
+								   xField="date"
+								   yField="cpi"
+								   displayName="CPI">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="cpiAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="permitnsaChart"
+								   xField="date"
+								   yField="permitnsa"
+								   displayName="建築許可年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="permitnsaAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="neworderChart"
+								   xField="date"
+								   yField="neworder"
+								   displayName="非國防資本財年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="neworderAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="rsafsChart"
+								   xField="date"
+								   yField="rsafs"
+								   displayName="零售銷售">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="rsafsAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:CandlestickSeries id="spIndexChart"   
+										  displayName="SP500"
+										  openField="spOpen" highField="spHigh" 
+										  lowField="spLow" closeField="spClose">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="spIndex" minimum="400" maximum="1600"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>					
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{annualGrowthChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200" height="100"/>
+		</mx:VBox>
+	</mx:Panel>
+</mx:Module>

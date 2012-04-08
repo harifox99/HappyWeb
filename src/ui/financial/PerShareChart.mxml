@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<s:CallResponder id="getPerShareBySeasonResult" result="getPerShareBySeasonResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getPerShareByYearResult" result="getPerShareByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				max = 0;
+				min = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getPerShareByYearResult.token = financeUtil.getPerShareByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getPerShareBySeasonResult.token = financeUtil.getPerShareBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			protected function getPerShareBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+			protected function getPerShareByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var revenue:ArrayList = new ArrayList();
+				var income:ArrayList = new ArrayList(); 
+				var eps:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						revenue.addItem("每股營收");
+						income.addItem("每股營業利益");
+						eps.addItem("每股盈餘");
+						year.addItem("期別");
+					}
+					//計算Y軸範圍
+					if (listData.getItemAt(i).revenuePerShare > max)
+						max = listData.getItemAt(i).revenuePerShare;
+					if (listData.getItemAt(i).incomePerShare > max)
+						max = listData.getItemAt(i).incomePerShare;
+					if (listData.getItemAt(i).eps > max)
+						max = listData.getItemAt(i).eps;
+					if (listData.getItemAt(i).revenuePerShare < min)
+						min = listData.getItemAt(i).revenuePerShare;
+					if (listData.getItemAt(i).incomePerShare < min)
+						min = listData.getItemAt(i).incomePerShare;
+					if (listData.getItemAt(i).eps < min)
+						min = listData.getItemAt(i).eps;												
+
+					revenue.addItem(listData.getItemAt(i).revenuePerShare);
+					income.addItem(listData.getItemAt(i).incomePerShare);
+					eps.addItem(listData.getItemAt(i).eps);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(revenue));
+				tableData.addItem(new TableWrapper(income));   
+				tableData.addItem(new TableWrapper(eps));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				commonChart.textAreaString = 
+				"1. 每股營收是一個不錯的標的，是因為每個月都會公佈營收的數字，而且每股營收的估計相對於每股盈餘容易\n" +
+				"2. 股價營收比如果太高，可能是內部人士知道了未來的營收走勢預先進場卡位所致\n" +
+				"3. 股價營收比等於1是合理的水準，如果低於0.75就是相當合理的水準，不過還要搭配其他財務數字配合解讀\n" +
+				"4. 每股盈餘的解讀主要來自於兩部分，一個是經常性盈餘的評估，另一個是盈餘成長率的估計\n" +
+				"5. 經常性的盈餘可以乘以本益比用來評估股價，非經常性盈餘因為只能發生一次，所以在評估股價時只能乘以一倍\n" +
+				"6. 如果無法判斷每股盈餘是否為經常性的盈餘，那可以改用每股營業利益做為片段經常性盈餘的基準\n" +
+				"7. 每股盈餘的成長率相當重要，一般而言，每股盈餘的成長率越高，本益比越高\n" +
+				"8. 股價與未來每股盈餘計算的本益比越低越好，與歷史每股盈餘計算的本益比則無實質的關係\n" +
+				"9. 景氣循環股應該用過去一個循環或者10年的平均本益比做為評價基礎，而不能用目前的每股盈餘做為評價基礎\n" + 
+				"10.景氣循環股應該在本益比高時進場，本益比低時出場";
+				commonChart.setTextArea();
+			}
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="每股營收盈餘分析"
+						  name1="每股營收" name2="每股營業利益" name3="每股盈餘" 
+						  field1="revenuePerShare" field2="incomePerShare" field3="eps"/> 
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
+</s:Group>

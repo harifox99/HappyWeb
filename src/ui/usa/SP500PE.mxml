@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			private var index:ArrayCollection;
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildAmericanMacroData.findListByDate(this.start.selectedDate, this.end.selectedDate);
+			}
+			
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="SP500本益比">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event); send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:ColumnChart id="sp500Chart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="date"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{yieldAxis}"/>
+					<mx:AxisRenderer placement="right" axis="{peAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="peChart"
+								   xField="date"
+								   yField="sp500"
+								   displayName="SP500本益比">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="peAxis" minimum="8" maximum="45"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="yieldChart"
+								   xField="date"
+								   yField="gs10"
+								   displayName="美國十年期公債殖利率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="yieldAxis" minimum="1" maximum="10"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>			
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{sp500Chart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200"/>
+		</mx:VBox>
+	</mx:Panel>
+</mx:Module>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import valueObjects.PeterLynchWrapper;
+			[Bindable]
+			private var listData:PeterLynchWrapper;
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				getPeterLynchAnalysisResult.token = peterLynchAnalysis.getPeterLynchAnalysis(stockID.text);
+			}
+			
+			protected function getPeterLynchAnalysisResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var wrapper:PeterLynchWrapper = event.result as PeterLynchWrapper;
+				listData = wrapper;
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="getPeterLynchAnalysisResult" result="getPeterLynchAnalysisResult_resultHandler(event)"/>
+		<services:PeterLynchAnalysis id="peterLynchAnalysis" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="PeterLynch分析法">
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
+				<s:TextInput id="stockID" maxChars="4" width="65" text="2002"/>
+				<mx:Spacer height="50"/>
+				<mx:Button id="button" click="button_clickHandler(event); button_clickHandler(event)" label="送出"/>
+			</mx:FormItem>
+		</mx:VBox>
+		<mx:VBox>
+			<mx:DataGrid dataProvider="{this.listData}" width="1200" height="100">
+				<mx:columns>					
+					<mx:DataGridColumn dataField="per" headerText="本益比"/>
+					<mx:DataGridColumn dataField="pbr" headerText="股價淨值比"/>
+					<mx:DataGridColumn dataField="price" headerText="收盤股價"/>
+					<mx:DataGridColumn dataField="cashDiv" headerText="平均現金股利"/>
+					<mx:DataGridColumn dataField="earningsGrowthRate" headerText="盈餘成長率(%)"/>
+					<mx:DataGridColumn dataField="grahamResult" headerText="葛拉漢評價法"/>
+					<mx:DataGridColumn dataField="peterLynchResult" headerText="PeterLynch評價法"/>
+				</mx:columns>
+			</mx:DataGrid>
+			<s:TextArea width="1200" height="300">
+				<s:p>1. PeterLynch其評價值必須超過2</s:p>
+				<s:p>2. 葛拉漢其評價值必須小於22.5</s:p>				
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

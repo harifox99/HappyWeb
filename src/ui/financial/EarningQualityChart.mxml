@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				if (this.season.enabled == false)
+				{
+					getEarningQualityByYearResult.token = financeUtil.getEarningQualityByYear(this.stockID.text, this.year.text);
+				}
+				else
+				{
+					getEarningQualityBySeasonResult.token = financeUtil.getEarningQualityBySeason(this.stockID.text, this.year.text, this.season.text);
+				}
+			}
+
+			protected function getEarningQualityBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+
+			protected function getEarningQualityByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			protected function seasonRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = true;
+			}
+			
+			protected function yearRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = false;
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var inventoryIndex:ArrayList = new ArrayList();
+				var inventoryRatio:ArrayList = new ArrayList(); 
+				var receivableIndex:ArrayList = new ArrayList();
+				var receivableRatio:ArrayList = new ArrayList();
+				var grossProfitIndex:ArrayList = new ArrayList();
+				var grossProfitRatio:ArrayList = new ArrayList();
+				var operatingExpensesIndex:ArrayList = new ArrayList();
+				var operatingExpensesRatio:ArrayList = new ArrayList();
+				var accountsPayableIndex:ArrayList = new ArrayList();
+				var accountsPayableRatio:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						inventoryIndex.addItem("存貨指標");
+						inventoryRatio.addItem("存貨增加率");
+						receivableIndex.addItem("應收帳款指標");
+						receivableRatio.addItem("應收帳款增加率");
+						grossProfitIndex.addItem("銷貨毛利指標");
+						grossProfitRatio.addItem("銷貨毛利增加率");
+						operatingExpensesIndex.addItem("營業費用指標");
+						operatingExpensesRatio.addItem("營業費用增加率");
+						accountsPayableIndex.addItem("應付帳款指標");
+						accountsPayableRatio.addItem("應付帳款增加率");
+						year.addItem("期別");
+					}
+					inventoryIndex.addItem(listData.getItemAt(i).inventoryIndex);
+					inventoryRatio.addItem(listData.getItemAt(i).inventoryRatio);
+					receivableIndex.addItem(listData.getItemAt(i).receivableIndex);
+					receivableRatio.addItem(listData.getItemAt(i).receivableRatio);
+					grossProfitIndex.addItem(listData.getItemAt(i).grossProfitIndex);
+					grossProfitRatio.addItem(listData.getItemAt(i).grossProfitRatio);
+					operatingExpensesIndex.addItem(listData.getItemAt(i).operatingExpensesIndex);
+					operatingExpensesRatio.addItem(listData.getItemAt(i).operatingExpensesRatio);
+					accountsPayableIndex.addItem(listData.getItemAt(i).accountsPayableIndex);
+					accountsPayableRatio.addItem(listData.getItemAt(i).accountsPayableRatio);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(inventoryIndex));
+				tableData.addItem(new TableWrapper(inventoryRatio));   
+				tableData.addItem(new TableWrapper(receivableIndex));   
+				tableData.addItem(new TableWrapper(receivableRatio));   
+				tableData.addItem(new TableWrapper(grossProfitIndex));   
+				tableData.addItem(new TableWrapper(grossProfitRatio));   
+				tableData.addItem(new TableWrapper(operatingExpensesIndex));   
+				tableData.addItem(new TableWrapper(operatingExpensesRatio));   
+				tableData.addItem(new TableWrapper(accountsPayableIndex));   
+				tableData.addItem(new TableWrapper(accountsPayableRatio)); 
+			}
+
+		]]>
+	</fx:Script>
+
+	<fx:Declarations>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getEarningQualityBySeasonResult" result="getEarningQualityBySeasonResult_resultHandler(event)"/>
+		<s:CallResponder id="getEarningQualityByYearResult" result="getEarningQualityByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="盈餘品質分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
+				<s:TextInput id="year" maxChars="4" width="65" text="2002"/>
+				<mx:Label text=" ~ "/>
+				<s:TextInput id="season" maxChars="2" width="65" text="02"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入股票代碼"/>
+				<s:TextInput id="stockID" maxChars="6" width="65" text="2002"/>
+				<mx:Spacer width="30"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="yearRadio"
+								label="年資料" click="yearRadio_clickHandler(event)"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="seasonRadio"
+								label="季資料" click="seasonRadio_clickHandler(event)" selected="true"/>
+				<mx:Spacer height="50"/>
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+			</mx:FormItem>
+		</mx:VBox>
+		<mx:VBox>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200" height="400">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="c" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="d" headerText="" itemRenderer="org.bear.util.PriceLabel"/>
+					<mx:DataGridColumn dataField="e" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="f" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="g" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="h" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="i" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea width="1200" height="300">
+				<s:p>一、如果存貨指標為正數，也就是企業的存貨去化不良，代表企業：</s:p>
+				<s:p>1. 資金積壓過多，會週轉不靈；2. 可能產生很大的存貨跌價損失；3. 未來的銷售量或生產量會趨緩或退步</s:p>
+				<s:p>二、如果只有銷貨卻收不回貨款，就可能變成應收帳款增加，直到倒帳為止，所以應收帳款指標為正數：</s:p>
+				<s:p>1. 應收帳款催收轉惡；2. 產品競爭力下降，必須延長收款期方能交貨；3. 下游產業需求轉弱</s:p>
+				<s:p>三、如果一家公司的銷貨收入減緩，但是銷貨毛利反而進步，我們就要給他拍拍手，表示公司的競爭力及獲利能力都大幅提高；</s:p>
+				<s:p>若營業毛利指標為正數，表示：1. 本業景氣轉差；2. 成本增加失控；3. 企業競爭力下降</s:p>
+				<s:p>若營業毛利指標為負數，表示：1. 本業獲利好轉；2. 景氣轉佳；3. 企業競爭力加強</s:p>
+				<s:p>若營業毛利指標為正數，但ROE及總資產週轉率也都是正數，可能是低價搶奪市場、薄利多銷，不應負面視之</s:p>
+				<s:p>四、一般而言，如果公司的營收增加，營業費用的增加率應該不會等幅度增加，因而，營業費用指標在營收增加時應該是負數，</s:p>
+				<s:p>也就是對盈餘品質有正面的評價。如果營業費用的增加率大於營收增加率，那真的是揮霍無度，對盈餘品質一定是負向解讀</s:p>
+				<s:p>五、以應付帳款指標來說，如果應付帳款增加，要搭配毛利率來看。因為如果應付帳款增加，毛利提高，這表示公司的議價能力真的不錯！</s:p>
+				<s:p>反之，如果應付帳款增加，毛利大幅降低，表示供應商已經把倒帳風險灌到進貨價格中，所以毛利率降低</s:p>
+				<s:p>六、另外可參考投資魔法書P.292-P.298之盈餘品質分析</s:p>
+			</s:TextArea>
+			
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

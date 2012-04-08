@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<s:CallResponder id="getfinancialStructureAnalysisBySeasonResult" result="getfinancialStructureAnalysisBySeasonResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getfinancialStructureAnalysisByYearResult" result="getfinancialStructureAnalysisByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				max = 0;
+				min = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getfinancialStructureAnalysisByYearResult.token = financeUtil.getfinancialStructureAnalysisByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getfinancialStructureAnalysisBySeasonResult.token = financeUtil.getfinancialStructureAnalysisBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var holdersEquityRatio:ArrayList = new ArrayList();
+				var debtRatio:ArrayList = new ArrayList(); 
+				var equityMultiplier:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						holdersEquityRatio.addItem("自有資本比率(%)");
+						debtRatio.addItem("負債比(%)");
+						equityMultiplier.addItem("權益乘數");
+						year.addItem("期別");
+					}
+					//計算Y軸範圍
+					if (listData.getItemAt(i).holdersEquityRatio > max)
+						max = listData.getItemAt(i).holdersEquityRatio;
+					if (listData.getItemAt(i).debtRatio > max)
+						max = listData.getItemAt(i).debtRatio;
+					if (listData.getItemAt(i).equityMultiplier > max)
+						max = listData.getItemAt(i).equityMultiplier;
+					if (listData.getItemAt(i).holdersEquityRatio < min)
+						min = listData.getItemAt(i).holdersEquityRatio;
+					if (listData.getItemAt(i).debtRatio < min)
+						min = listData.getItemAt(i).debtRatio;
+					if (listData.getItemAt(i).equityMultiplier < min)
+						min = listData.getItemAt(i).equityMultiplier;												
+					holdersEquityRatio.addItem(listData.getItemAt(i).holdersEquityRatio);
+					debtRatio.addItem(listData.getItemAt(i).debtRatio);
+					equityMultiplier.addItem(listData.getItemAt(i).equityMultiplier);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(holdersEquityRatio));
+				tableData.addItem(new TableWrapper(debtRatio));   
+				tableData.addItem(new TableWrapper(equityMultiplier));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				commonChart.setLeftAxis3(5, 0);
+				commonChart.textAreaString = 
+				"1. 財務結構就是自有資本（股東權益）與負債所占的比重，財務結構佳，表示自有資本的比重較高，較能熬過不景氣的侵襲，財務風險較低。\n" + 
+				"2. 自有資本比率要多少才佳，要看每個行業的狀況而定，但是自有資本比率小於50%，表示大部分的資金都是向外舉債，難免有賺都是賺自己的，賠都是賠銀行的之嫌疑，經營者比較容易進行大的投資或大的冒險，使公司相對的風險升高。\n" + 
+				"3. 財務結構佳，可以使公司的財務風險降低，但是也會使公司無法享受舉債經營的利益。所以是否舉債經營就有如兩面刃，必須審慎為之。\n" +
+				"4. 自有資本率、負債比率、權益乘數是三為一體的，知道其中一個數值，就可以求出另外兩個數值。\n" + 
+				"5. 自有資本率會隨著公司的獲利狀況而改善或惡化，公司持續獲利，自有資本率就會持續進步，公司持續虧錢，自有資本率就會持續惡化，所以必須觀察其趨勢，不能一下子就下判斷。"; 
+				commonChart.setTextArea();
+			}
+
+			protected function getfinancialStructureAnalysisBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+
+			protected function getfinancialStructureAnalysisByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="自有資本比率(%)" name2="負債比(%)" name3="權益乘數" 
+					  field1="holdersEquityRatio" field2="debtRatio" field3="equityMultiplier" title="財務結構指標分析"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
+</s:Group>

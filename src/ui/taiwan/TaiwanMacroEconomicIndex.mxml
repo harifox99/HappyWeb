@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" xmlns:services="services.*" 
+		 creationComplete="creationCompleteHandler(event)">
+	<fx:Script>
+		<![CDATA[
+			import mx.charts.*;
+			import mx.charts.series.items.*;
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.events.CalendarLayoutChangeEvent;
+			import mx.events.FlexEvent;
+			import mx.graphics.*;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.MacroEconomicEntity;
+			[Bindable]
+			private var entity:MacroEconomicEntity;	
+			[Bindable]
+			private var index:ArrayCollection;
+			[Bindable]
+			private var max:String = "50";
+			[Bindable]
+			private var min:String = "-25";
+			public function creationCompleteHandler(event:Event):void
+			{
+				m1bAverage.selected = false;
+				m2Average.selected = false;
+				m1bAverageIndex.visible = false;
+				m2AverageIndex.visible = false;
+				semiBox.selected = false;
+				overworkTimeBox.selected = false;
+				semiChart.visible = false;
+				overworkTimeChart.visible = false;
+			}
+			//按「送出」按紐		
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				if (this.start.text == "" || this.end.text == "")
+					findAllListResult.token = buildMacroEconomicData.findAllList();
+				else
+				{
+					var startDate:Date;
+					var endDate:Date;
+					startDate = DateField.stringToDate(this.start.text, "DD/MM/YYYY"); 
+					endDate = DateField.stringToDate(this.end.text, "DD/MM/YYYY");
+					
+				    findListByDateResult.token = buildMacroEconomicData.findListByDate(this.start.selectedDate, this.end.selectedDate);
+				}
+			}
+			//傳回所有資料
+			protected function findAllListResult_resultHandler(event:ResultEvent):void
+			{				
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+			}
+			//以時間範圍傳回資料
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+			}
+			//點選M1b平均
+			protected function m1bAverage_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.m1bAverage.selected == true)
+					this.m1bAverageIndex.visible = true;
+				else
+					this.m1bAverageIndex.visible = false;
+			}
+			//點選M1b月底
+			protected function m1bEnd_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.m1bEnd.selected == true)
+					this.m1bEndIndex.visible = true;
+				else
+					this.m1bEndIndex.visible = false;
+			}
+			//點選M2平均
+			protected function m2Average_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.m2Average.selected == true)
+					this.m2AverageIndex.visible = true;
+				else
+					this.m2AverageIndex.visible = false;
+			}
+			//點選M2月底
+			protected function m2End_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.m2End.selected == true)
+					this.m2EndIndex.visible = true;
+				else
+					this.m2EndIndex.visible = false;
+			}		
+			//點選六個月領先指標
+			
+			protected function sixMonthIndex_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.sixMonthIndex.selected == true)
+					this.sixMonthLeadChart.visible = true;
+				else
+					this.sixMonthLeadChart.visible = false;
+			}
+
+			//點選景氣燈號
+			protected function lightSignal_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.lightSignal.selected == true)
+					this.lightSignalIndex.visible = true;
+				else
+					this.lightSignalIndex.visible = false;
+			}
+
+			protected function start_changeHandler(event:CalendarLayoutChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+			}
+
+
+			protected function end_changeHandler(event:CalendarLayoutChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+			}
+
+			//半導體接單出貨比
+			protected function semiIndex_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (semiBox.selected == true)
+					this.semiChart.visible = true;
+				else
+					this.semiChart.visible = false;
+			}
+			
+			//每月加班工時
+			protected function overworkTime_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (overworkTimeBox.selected == true)
+					this.overworkTimeChart.visible = true;
+				else
+					this.overworkTimeChart.visible = false;
+			}
+			//景氣燈號
+			public function myFillFunction(item:ChartItem, index:Number):IFill 
+			{
+				var curItem:PlotSeriesItem = PlotSeriesItem(item);
+				if (curItem.yNumber <= 16)
+					return (new SolidColor(0x1405C5, 1));
+				else if (curItem.yNumber > 16 && curItem.yNumber <= 22)
+					return (new SolidColor(0xFFFF00, 1));
+				else if (curItem.yNumber > 22 && curItem.yNumber <= 31)
+					return (new SolidColor(0x80FF00, 1));
+				else if (curItem.yNumber > 31 && curItem.yNumber <= 37)
+					return (new SolidColor(0xFFAC29, 1));
+				else
+					return (new SolidColor(0xEA0006, 1));
+			}
+
+
+			protected function demandDeposits_clearHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (demandDeposits.selected == true)
+					this.demandDepositsChart.visible = true;
+				else
+					this.demandDepositsChart.visible = false;
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findAllListResult" result="findAllListResult_resultHandler(event)"/>
+		<services:BuildMacroEconomicData id="buildMacroEconomicData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="台灣總經指標">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true" change="start_changeHandler(event)"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true" change="end_changeHandler(event)"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請選擇指標" direction="horizontal">
+				<mx:CheckBox id="m1bAverage" label="M1b平均" click="m1bAverage_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="m1bEnd" label="M1b月底" click="m1bEnd_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="m2Average" label="M2平均" click="m2Average_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="m2End" label="M2b月底" click="m2End_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="semiBox" label="半導體接單出貨比(*10)" selected="true" click="semiIndex_clickHandler(event)" enabled="false"/>
+				<mx:CheckBox id="overworkTimeBox" label="每月加班工時" selected="true" click="overworkTime_clickHandler(event)" enabled="false"/>
+				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="sixMonthIndex" label="6個月平滑化年變動率" click="sixMonthIndex_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="demandDeposits" label="活期存款年增率" click="demandDeposits_clearHandler(event)" selected="true"/>
+			</mx:FormItem>
+			<mx:HRule width="100%"/>
+			<mx:ColumnChart id="economicIndexChart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="year"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{twseIndex}"/>
+					<mx:AxisRenderer placement="right" axis="{m1bEndAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:PlotSeries id="lightSignalIndex"
+								   xField="year"
+								   yField="lightSignal"
+								   displayName="景氣燈號"
+								   fillFunction="myFillFunction">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="lightSignalAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:PlotSeries>
+					<mx:LineSeries id="m1bEndIndex"
+								   xField="year"
+								   yField="m1bEnd"
+								   displayName="M1b月底">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="m1bEndAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="m2EndIndex"
+								   xField="year"
+								   yField="m2End"
+								   displayName="M2月底">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="m2EndAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="m1bAverageIndex"
+								   xField="year"
+								   yField="m1bAverage"
+								   displayName="M1b平均">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="m1bAverageAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="m2AverageIndex"
+								   xField="year"
+								   yField="m2Average"
+								   displayName="M2平均">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="m2AverageAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="semiChart"
+								   xField="year"
+								   yField="semiIndex"
+								   displayName="SEMI半導體接單出貨比(*10)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="semiAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="overworkTimeChart"
+								   xField="year"
+								   yField="overworkTime"
+								   displayName="每月加班工時">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="overworkTimeAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="sixMonthLeadChart"
+								   xField="year"
+								   yField="sixMonthLeadIndex"
+								   displayName="6個月平滑化年變動率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="sixMonthLeadAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="demandDepositsChart"
+								   xField="year"
+								   yField="demandDeposits"
+								   displayName="活期存款年增率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="demandDepositsAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:CandlestickSeries id="twseIndexChart"   
+										  displayName="大盤指數"
+										  openField="twseOpen" highField="twseHigh" 
+										  lowField="twseLow" closeField="twseClose">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="twseIndex" minimum="3500" maximum="10000"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>					
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{economicIndexChart}" fontSize="15"/>
+			<s:TextArea width="1200">
+				<s:p>
+					當M1b年增率跌破零軸後再翻回零軸之上，表示資金流動恢復開始買進；當M1b年增率突破17%，就應該出場
+				</s:p>
+				<s:p>
+					當6個月平滑化年變動率跌破零軸後止跌，表示景氣開始反轉；若突破11%後反轉，景氣有過熱，即可出場
+				</s:p>
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>

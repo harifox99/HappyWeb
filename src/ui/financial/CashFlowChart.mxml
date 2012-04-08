@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 xmlns:comp="ui.*">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var leftMax:Number = 300;
+			[Bindable]
+			private var leftMin:Number = -100;
+			[Bindable]
+			private var rightMax:Number = 300;
+			[Bindable]
+			private var rightMin:Number = -100;
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				getCashFlowByYearResult.token = financeUtil.getCashFlowByYear(this.stockID.text, this.year.text);
+			}
+			
+			protected function seasonRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = true;
+			}
+			
+			protected function yearRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = false;
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var operatingActivity:ArrayList = new ArrayList();
+				var incomeSummary:ArrayList = new ArrayList(); 
+				var cashNetRatio:ArrayList = new ArrayList();
+				var investingActivity:ArrayList = new ArrayList();
+				var freeCashFlow:ArrayList = new ArrayList();
+				var financingActivity:ArrayList = new ArrayList();
+				var netCashFlows:ArrayList = new ArrayList();
+				var difference:ArrayList = new ArrayList();
+				var cashFlowRatio:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						operatingActivity.addItem("營運活動之現金流量");
+						incomeSummary.addItem("稅後純益");
+						cashNetRatio.addItem("營運活動之現金佔稅後純益比率");
+						investingActivity.addItem("投資活動之現金流量");
+						freeCashFlow.addItem("自由現金流量");
+						financingActivity.addItem("理財活動之現金流量");
+						netCashFlows.addItem("本期產生現金流量");
+						difference.addItem("營運活動現金流量與會計盈餘落差");
+						cashFlowRatio.addItem("現金流量比率");
+						year.addItem("期別");
+					}
+					operatingActivity.addItem(listData.getItemAt(i).operatingActivity);
+					incomeSummary.addItem(listData.getItemAt(i).incomeSummary);
+					cashNetRatio.addItem(listData.getItemAt(i).cashNetRatio);
+					investingActivity.addItem(listData.getItemAt(i).investingActivity);
+					freeCashFlow.addItem(listData.getItemAt(i).freeCashFlow);
+					financingActivity.addItem(listData.getItemAt(i).financingActivity);
+					netCashFlows.addItem(listData.getItemAt(i).netCashFlows);
+					difference.addItem(listData.getItemAt(i).difference);
+					cashFlowRatio.addItem(listData.getItemAt(i).cashFlowToCurrentDebt);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(operatingActivity));
+				tableData.addItem(new TableWrapper(incomeSummary));   
+				tableData.addItem(new TableWrapper(cashNetRatio));   
+				tableData.addItem(new TableWrapper(investingActivity));   
+				tableData.addItem(new TableWrapper(freeCashFlow));   
+				tableData.addItem(new TableWrapper(financingActivity));   
+				tableData.addItem(new TableWrapper(netCashFlows));   
+				tableData.addItem(new TableWrapper(difference));
+				tableData.addItem(new TableWrapper(cashFlowRatio));
+				calculateRange(cashNetRatio, cashFlowRatio);
+			}			
+
+			protected function getCashFlowByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);				
+			}
+			public function calculateRange(cashNetRatio:ArrayList, cashFlowRatio:ArrayList):void
+			{
+				for (var i:int = 0; i < cashNetRatio.length; i++)
+				{
+					if (leftMax < cashNetRatio.getItemAt(i))
+						leftMax = cashNetRatio.getItemAt(i).toString();
+					if (leftMin > cashNetRatio.getItemAt(i))
+						leftMin = cashNetRatio.getItemAt(i).toString();
+				}
+				if (leftMax > 1000)
+					leftMax = 1000;
+				if (leftMin < -1000)
+					leftMin = -1000
+				for (i = 0; i < cashFlowRatio.length; i++)
+				{
+					if (rightMax < cashFlowRatio.getItemAt(i))
+						rightMax = cashFlowRatio.getItemAt(i).toString();
+					if (rightMin > cashFlowRatio.getItemAt(i))
+						rightMin = cashFlowRatio.getItemAt(i).toString();
+				}
+				if (rightMax > 1000)
+					rightMax = 1000;
+				if (rightMin < -1000)
+					rightMin = -1000
+			}
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getCashFlowByYearResult" result="getCashFlowByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="現金流量分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
+				<s:TextInput id="year" maxChars="4" width="65" text="2002"/>
+				<mx:Label text=" ~ "/>
+				<s:TextInput id="season" maxChars="2" width="65" text="02"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入股票代碼"/>
+				<s:TextInput id="stockID" maxChars="6" width="65" text="2002"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+			</mx:FormItem>
+		</mx:VBox>
+		<mx:VBox>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200" height="400">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText="" width="200"/>     
+					<mx:DataGridColumn dataField="b" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="c" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="d" headerText="" itemRenderer="org.bear.util.PriceLabel"/>
+					<mx:DataGridColumn dataField="e" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="f" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="g" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="h" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
+					<mx:DataGridColumn dataField="i" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:VBox>
+		<mx:VBox>
+			<mx:ColumnChart id="commomChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="year"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{axis1}"/>
+					<mx:AxisRenderer placement="right" axis="{axis2}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="cashNetRatioChart"
+								   xField="year"
+								   yField="cashNetRatio" 
+								   displayName="營運活動之現金佔稅後純益比率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis1" minimum="{this.leftMin}" maximum="{this.leftMax}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="cashFlowToCurrentDebtChart"
+								   xField="year"
+								   yField="cashFlowToCurrentDebt" 
+								   displayName="現金流量比率(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis2" minimum="{this.rightMin}" maximum="{this.rightMax}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{commomChart}" fontSize="15"/>
+			<s:TextArea width="1200">
+				<s:p>
+					1. 營業活動所產生之現金流量必為正數，且與淨利比最好超過100%
+				</s:p>
+				<s:p>
+					2. 好的公司自由現金流量必為正數，且自由現金流量佔稅後淨利至少需大於20%
+				</s:p>
+				<s:p>
+					3. 融資活動產生的負現金流量，除了還債之外，也可能是發股利
+				</s:p>
+				<s:p>
+					4. 現金流量比率越高，說明企業的財務彈性越好，對債權人保障也越高，一般而言，超過40%是比較理想的情況。
+				</s:p>
+			</s:TextArea>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
+

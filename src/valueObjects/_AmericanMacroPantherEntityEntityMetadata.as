@@ -1,0 +1,760 @@
+
+/**
+ * This is a generated class and is not intended for modification.  
+ */
+package valueObjects
+{
+import com.adobe.fiber.styles.IStyle;
+import com.adobe.fiber.styles.Style;
+import com.adobe.fiber.valueobjects.AbstractEntityMetadata;
+import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
+import com.adobe.fiber.valueobjects.IPropertyIterator;
+import com.adobe.fiber.core.model_internal;
+import com.adobe.fiber.valueobjects.IModelType;
+import mx.events.PropertyChangeEvent;
+
+use namespace model_internal;
+
+[ExcludeClass]
+internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber.valueobjects.AbstractEntityMetadata
+{
+    private static var emptyArray:Array = new Array();
+
+    model_internal static var allProperties:Array = new Array("umcsent", "rsafs", "houst", "indproRate", "date", "tcuRate", "isRatio", "crb", "sp500", "spClose", "year", "permitnsa", "cpi", "unrate", "indpro", "gs3m", "tb3ms", "awotman", "gs10", "awhman", "m1", "spHigh", "neworder", "nfp", "baa", "mzm", "payems", "yearMonth", "rsxfs", "spOpen", "spLow", "icsa", "cfp3m", "tcu", "dgOrder");
+    model_internal static var allAssociationProperties:Array = new Array();
+    model_internal static var allRequiredProperties:Array = new Array();
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("umcsent", "rsafs", "houst", "indproRate", "date", "tcuRate", "isRatio", "crb", "sp500", "spClose", "year", "permitnsa", "cpi", "unrate", "indpro", "gs3m", "tb3ms", "awotman", "gs10", "awhman", "m1", "spHigh", "neworder", "nfp", "baa", "mzm", "payems", "yearMonth", "rsxfs", "spOpen", "spLow", "icsa", "cfp3m", "tcu", "dgOrder");
+    model_internal static var guardedProperties:Array = new Array();
+    model_internal static var dataProperties:Array = new Array("umcsent", "rsafs", "houst", "indproRate", "date", "tcuRate", "isRatio", "crb", "sp500", "spClose", "year", "permitnsa", "cpi", "unrate", "indpro", "gs3m", "tb3ms", "awotman", "gs10", "awhman", "m1", "spHigh", "neworder", "nfp", "baa", "mzm", "payems", "yearMonth", "rsxfs", "spOpen", "spLow", "icsa", "cfp3m", "tcu", "dgOrder");
+    model_internal static var derivedProperties:Array = new Array();
+    model_internal static var collectionProperties:Array = new Array();
+    model_internal static var collectionBaseMap:Object;
+    model_internal static var entityName:String = "AmericanMacroPantherEntity";
+    model_internal static var dependentsOnMap:Object;
+    model_internal static var dependedOnServices:Array = new Array();
+
+
+    model_internal var _instance:_Super_AmericanMacroPantherEntity;
+    model_internal static var _nullStyle:com.adobe.fiber.styles.Style = new com.adobe.fiber.styles.Style();
+
+    public function _AmericanMacroPantherEntityEntityMetadata(value : _Super_AmericanMacroPantherEntity)
+    {
+        // initialize property maps
+        if (model_internal::dependentsOnMap == null)
+        {
+            // depenents map
+            model_internal::dependentsOnMap = new Object();
+            model_internal::dependentsOnMap["umcsent"] = new Array();
+            model_internal::dependentsOnMap["rsafs"] = new Array();
+            model_internal::dependentsOnMap["houst"] = new Array();
+            model_internal::dependentsOnMap["indproRate"] = new Array();
+            model_internal::dependentsOnMap["date"] = new Array();
+            model_internal::dependentsOnMap["tcuRate"] = new Array();
+            model_internal::dependentsOnMap["isRatio"] = new Array();
+            model_internal::dependentsOnMap["crb"] = new Array();
+            model_internal::dependentsOnMap["sp500"] = new Array();
+            model_internal::dependentsOnMap["spClose"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["permitnsa"] = new Array();
+            model_internal::dependentsOnMap["cpi"] = new Array();
+            model_internal::dependentsOnMap["unrate"] = new Array();
+            model_internal::dependentsOnMap["indpro"] = new Array();
+            model_internal::dependentsOnMap["gs3m"] = new Array();
+            model_internal::dependentsOnMap["tb3ms"] = new Array();
+            model_internal::dependentsOnMap["awotman"] = new Array();
+            model_internal::dependentsOnMap["gs10"] = new Array();
+            model_internal::dependentsOnMap["awhman"] = new Array();
+            model_internal::dependentsOnMap["m1"] = new Array();
+            model_internal::dependentsOnMap["spHigh"] = new Array();
+            model_internal::dependentsOnMap["neworder"] = new Array();
+            model_internal::dependentsOnMap["nfp"] = new Array();
+            model_internal::dependentsOnMap["baa"] = new Array();
+            model_internal::dependentsOnMap["mzm"] = new Array();
+            model_internal::dependentsOnMap["payems"] = new Array();
+            model_internal::dependentsOnMap["yearMonth"] = new Array();
+            model_internal::dependentsOnMap["rsxfs"] = new Array();
+            model_internal::dependentsOnMap["spOpen"] = new Array();
+            model_internal::dependentsOnMap["spLow"] = new Array();
+            model_internal::dependentsOnMap["icsa"] = new Array();
+            model_internal::dependentsOnMap["cfp3m"] = new Array();
+            model_internal::dependentsOnMap["tcu"] = new Array();
+            model_internal::dependentsOnMap["dgOrder"] = new Array();
+
+            // collection base map
+            model_internal::collectionBaseMap = new Object()
+        }
+
+        model_internal::_instance = value;
+    }
+
+    override public function getEntityName():String
+    {
+        return model_internal::entityName;
+    }
+
+    override public function getProperties():Array
+    {
+        return model_internal::allProperties;
+    }
+
+    override public function getAssociationProperties():Array
+    {
+        return model_internal::allAssociationProperties;
+    }
+
+    override public function getRequiredProperties():Array
+    {
+         return model_internal::allRequiredProperties;   
+    }
+
+    override public function getDataProperties():Array
+    {
+        return model_internal::dataProperties;
+    }
+
+    override public function getGuardedProperties():Array
+    {
+        return model_internal::guardedProperties;
+    }
+
+    override public function getUnguardedProperties():Array
+    {
+        return model_internal::allAlwaysAvailableProperties;
+    }
+
+    override public function getDependants(propertyName:String):Array
+    {
+       if (model_internal::dataProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity AmericanMacroPantherEntity");  
+            
+       return model_internal::dependentsOnMap[propertyName] as Array;  
+    }
+
+    override public function getDependedOnServices():Array
+    {
+        return model_internal::dependedOnServices;
+    }
+
+    override public function getCollectionProperties():Array
+    {
+        return model_internal::collectionProperties;
+    }
+
+    override public function getCollectionBase(propertyName:String):String
+    {
+        if (model_internal::collectionProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a collection property of entity AmericanMacroPantherEntity");  
+
+        return model_internal::collectionBaseMap[propertyName];
+    }
+
+    override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
+    {
+        return new com.adobe.fiber.valueobjects.AvailablePropertyIterator(this);
+    }
+
+    override public function getValue(propertyName:String):*
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+        {
+            throw new Error(propertyName + " does not exist for entity AmericanMacroPantherEntity");
+        }
+
+        return model_internal::_instance[propertyName];
+    }
+
+    override public function setValue(propertyName:String, value:*):void
+    {
+        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        {
+            throw new Error(propertyName + " is not a data property of entity AmericanMacroPantherEntity");
+        }
+
+        model_internal::_instance[propertyName] = value;
+    }
+
+    override public function getMappedByProperty(associationProperty:String):String
+    {
+        switch(associationProperty)
+        {
+            default:
+            {
+                return null;
+            }
+        }
+    }
+
+    override public function getPropertyLength(propertyName:String):int
+    {
+        switch(propertyName)
+        {
+            default:
+            {
+                return 0;
+            }
+        }
+    }
+
+    override public function isAvailable(propertyName:String):Boolean
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+        {
+            throw new Error(propertyName + " does not exist for entity AmericanMacroPantherEntity");
+        }
+
+        if (model_internal::allAlwaysAvailableProperties.indexOf(propertyName) != -1)
+        {
+            return true;
+        }
+
+        switch(propertyName)
+        {
+            default:
+            {
+                return true;
+            }
+        }
+    }
+
+    override public function getIdentityMap():Object
+    {
+        var returnMap:Object = new Object();
+
+        return returnMap;
+    }
+
+    [Bindable(event="propertyChange")]
+    override public function get invalidConstraints():Array
+    {
+        if (model_internal::_instance.model_internal::_cacheInitialized_isValid)
+        {
+            return model_internal::_instance.model_internal::_invalidConstraints;
+        }
+        else
+        {
+            // recalculate isValid
+            model_internal::_instance.model_internal::_isValid = model_internal::_instance.model_internal::calculateIsValid();
+            return model_internal::_instance.model_internal::_invalidConstraints;        
+        }
+    }
+
+    [Bindable(event="propertyChange")]
+    override public function get validationFailureMessages():Array
+    {
+        if (model_internal::_instance.model_internal::_cacheInitialized_isValid)
+        {
+            return model_internal::_instance.model_internal::_validationFailureMessages;
+        }
+        else
+        {
+            // recalculate isValid
+            model_internal::_instance.model_internal::_isValid = model_internal::_instance.model_internal::calculateIsValid();
+            return model_internal::_instance.model_internal::_validationFailureMessages;
+        }
+    }
+
+    override public function getDependantInvalidConstraints(propertyName:String):Array
+    {
+        var dependants:Array = getDependants(propertyName);
+        if (dependants.length == 0)
+        {
+            return emptyArray;
+        }
+
+        var currentlyInvalid:Array = invalidConstraints;
+        if (currentlyInvalid.length == 0)
+        {
+            return emptyArray;
+        }
+
+        var filterFunc:Function = function(element:*, index:int, arr:Array):Boolean
+        {
+            return dependants.indexOf(element) > -1;
+        }
+
+        return currentlyInvalid.filter(filterFunc);
+    }
+
+    /**
+     * isValid
+     */
+    [Bindable(event="propertyChange")] 
+    public function get isValid() : Boolean
+    {
+        if (model_internal::_instance.model_internal::_cacheInitialized_isValid)
+        {
+            return model_internal::_instance.model_internal::_isValid;
+        }
+        else
+        {
+            // recalculate isValid
+            model_internal::_instance.model_internal::_isValid = model_internal::_instance.model_internal::calculateIsValid();
+            return model_internal::_instance.model_internal::_isValid;
+        }
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isUmcsentAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isRsafsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isHoustAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isIndproRateAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isDateAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTcuRateAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isIsRatioAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isCrbAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSp500Available():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSpCloseAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isYearAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isPermitnsaAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isCpiAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isUnrateAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isIndproAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isGs3mAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTb3msAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isAwotmanAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isGs10Available():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isAwhmanAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isM1Available():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSpHighAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isNeworderAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isNfpAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isBaaAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMzmAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isPayemsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isYearMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isRsxfsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSpOpenAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSpLowAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isIcsaAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isCfp3mAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTcuAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isDgOrderAvailable():Boolean
+    {
+        return true;
+    }
+
+
+    /**
+     * derived property recalculation
+     */
+
+    model_internal function fireChangeEvent(propertyName:String, oldValue:Object, newValue:Object):void
+    {
+        this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, propertyName, oldValue, newValue));
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get umcsentStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get rsafsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get houstStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get indproRateStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get dateStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get tcuRateStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get isRatioStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get crbStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get sp500Style():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get spCloseStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get yearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get permitnsaStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get cpiStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get unrateStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get indproStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get gs3mStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get tb3msStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get awotmanStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get gs10Style():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get awhmanStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get m1Style():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get spHighStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get neworderStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get nfpStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get baaStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get mzmStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get payemsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get yearMonthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get rsxfsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get spOpenStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get spLowStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get icsaStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get cfp3mStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get tcuStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get dgOrderStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+
+     /**
+     * 
+     * @inheritDoc 
+     */ 
+     override public function getStyle(propertyName:String):com.adobe.fiber.styles.IStyle
+     {
+         switch(propertyName)
+         {
+            default:
+            {
+                return null;
+            }
+         }
+     }
+     
+     /**
+     * 
+     * @inheritDoc 
+     *  
+     */  
+     override public function getPropertyValidationFailureMessages(propertyName:String):Array
+     {
+         switch(propertyName)
+         {
+            default:
+            {
+                return emptyArray;
+            }
+         }
+     }
+
+}
+
+}

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" creationComplete="creationCompleteHandler(event)" xmlns:journal="ui.journal.*">	
+	<fx:Script>
+		<![CDATA[
+			import mx.events.FlexEvent;
+			
+			import org.bear.util.JournalStateChangeEvent;
+			
+			import valueObjects.JournalEntity;
+			[Bindable]
+			public var entity:JournalEntity;
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				this.currentState = "list";
+			}
+		
+			protected function listData_detailEntityHandler(event:JournalStateChangeEvent):void
+			{
+				// TODO Auto-generated method stub
+				this.currentState = "detail";		
+				entity = event.entity;		
+				detailData.setSignalData();
+			}
+
+			protected function detailData_lastPageEventHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				this.currentState = "list";
+				
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	
+	<s:states>
+		<mx:State name="list"/>
+		<mx:State name="detail"/>	
+	</s:states>
+	<journal:BaseTransactionList id="listData" title="查詢未結案交易日誌" status="N" includeIn="list" detailEntity="listData_detailEntityHandler(event)"/>	  
+	<journal:BaseTransactionForm id="detailData" title="查詢未結案交易日誌" includeIn="detail" journalEntity="{this.entity}" isNew="false" lastPageEvent="detailData_lastPageEventHandler(event)"/>	  		  
+</s:Group>

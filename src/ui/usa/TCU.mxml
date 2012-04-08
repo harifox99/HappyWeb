@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:comp="ui.*"
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import mx.collections.ArrayCollection;
+			[Bindable]
+			private var index:ArrayCollection;
+			[Bindable]
+			private var min:String = "65";
+			[Bindable]
+			private var max:String = "85";
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildAmericanMacroData.findListByDate(generalChart.start.selectedDate, generalChart.end.selectedDate);
+			}			
+			
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+				generalChart.index = index;
+				generalChart.textArea.text = "產能利用率的長期平均數為80.9%，如果持續高過這個數字，甚至超過85%，就有可能超過充分就業產能，也就是有產生通膨的疑慮，\n" +
+											 "由1970年代初期及1970年代末期兩次的停滯性通膨，就可以看出當時的產能利用率不但超過長期的平均數80.9%，而且超過85%，通膨於焉發生。";
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<commom:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="產能利用率"  
+							  field1="tcu" title="產能利用率" width="100%" height="100%"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
+</mx:Module>
+

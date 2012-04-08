@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			import mx.charts.chartClasses.Series;
+			[Bindable]
+			private var index:ArrayCollection;
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				findListByDateResult.token = buildAmericanMacroData.findListByDate(this.start.selectedDate, this.end.selectedDate);
+			}
+			
+			protected function findListByDateResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				index = arrayList;
+			}
+			private function dataFunc(series:Series, item:Object, fieldName:String):Object 
+			{
+				//trace("fieldName: " + fieldName);
+				
+				if(fieldName == "yValue" && series.id == "interestRateChart")
+				{
+					var cpi:String = item.cpi;
+					var gs10:String = item.gs10;
+					var yield:Number = parseFloat(gs10) - parseFloat(cpi);
+					return yield;
+				}
+				else if(fieldName == "xValue" && series.id == "interestRateChart")
+					return(item.date);
+				else
+					return null; 
+				
+			}
+			
+			private function dataWithZeroBaseFunc(series:Series, item:Object, fieldName:String):Object 
+			{
+				//trace("fieldName: " + fieldName);
+				
+				if(fieldName == "yValue" && series.id == "interestRateChartZeroBase")
+				{
+					var cpi:String = item.cpi;
+					var gs10:String = item.gs10;
+					var yield:Number;
+					if (parseFloat(cpi) > 0)
+						yield = parseFloat(gs10) - parseFloat(cpi);
+					else
+						yield = parseFloat(gs10);
+					return yield;
+				}
+				else if(fieldName == "xValue" && series.id == "interestRateChartZeroBase")
+					return(item.date);
+				else
+					return null; 
+				
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="實質利率與CRB指數">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
+				<mx:DateField id="start" yearNavigationEnabled="true"/>
+				<mx:Label text=" ~ "/>
+				<mx:DateField id="end"  yearNavigationEnabled="true"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="send" label="送出" click="send_clickHandler(event); send_clickHandler(event)"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:ColumnChart id="realInterestRateChart"
+							dataProvider="{this.index}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="date"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{interestRateAxis}"/>
+					<mx:AxisRenderer placement="right" axis="{crbAxis}"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="interestRateChart"
+								   dataFunction="dataFunc"
+								   displayName="實質利率">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="interestRateAxis" minimum="-4" maximum="6"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<!--
+					<mx:LineSeries id="interestRateChartZeroBase"
+								   dataFunction="dataWithZeroBaseFunc"
+								   displayName="實質利率（通膨最小值為0）">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="interestZeroBaseRateAxis" minimum="-5" maximum="5"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					-->
+					<mx:LineSeries id="crbChart"
+								   xField="date"
+								   yField="crb"
+								   displayName="CRB指數">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="crbAxis" minimum="100" maximum="480"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>			
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{realInterestRateChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200"/>
+		</mx:VBox>
+	</mx:Panel>
+</mx:Module>
+

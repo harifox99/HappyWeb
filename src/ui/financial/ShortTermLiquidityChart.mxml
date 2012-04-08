@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark"
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+	<fx:Declarations>
+		<s:CallResponder id="getShortTermLiquidityBySeasonResult" result="getShortTermLiquidityBySeasonResult_resultHandler(event)"/>
+		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<s:CallResponder id="getShortTermLiquidityByYearResult" result="getShortTermLiquidityByYearResult_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			//按下「送出」按鈕
+			protected function send_clickHandler(event:MouseEvent):void
+			{
+				max = 0;
+				min = 100;
+				if (commonChart.season.enabled == false)
+				{
+					getShortTermLiquidityByYearResult.token = financeUtil.getShortTermLiquidityByYear(commonChart.stockID.text, commonChart.year.text);
+				}
+				else
+				{
+					getShortTermLiquidityBySeasonResult.token = financeUtil.getShortTermLiquidityBySeason(commonChart.stockID.text, commonChart.year.text, commonChart.season.text);
+				}
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var currentRatio:ArrayList = new ArrayList();
+				var quickRatio:ArrayList = new ArrayList(); 
+				var specialRatio:ArrayList = new ArrayList();
+				var year:ArrayList = new ArrayList();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						currentRatio.addItem("流動比率");
+						quickRatio.addItem("速動比率");
+						specialRatio.addItem("應收帳款及存貨佔總資產比");
+						year.addItem("期別");
+					}
+					//計算Y軸範圍
+					if (listData.getItemAt(i).currentRatio > max)
+						max = listData.getItemAt(i).currentRatio;
+					if (listData.getItemAt(i).quickRatio > max)
+						max = listData.getItemAt(i).quickRatio;
+					if (listData.getItemAt(i).specialRatio > max)
+						max = listData.getItemAt(i).specialRatio;
+					if (listData.getItemAt(i).currentRatio < min)
+						min = listData.getItemAt(i).currentRatio;
+					if (listData.getItemAt(i).quickRatio < min)
+						min = listData.getItemAt(i).quickRatio;
+					if (listData.getItemAt(i).specialRatio < min)
+						min = listData.getItemAt(i).specialRatio;												
+					currentRatio.addItem(listData.getItemAt(i).currentRatio);
+					quickRatio.addItem(listData.getItemAt(i).quickRatio);
+					specialRatio.addItem(listData.getItemAt(i).specialRatio);
+					year.addItem(listData.getItemAt(i).year);
+				}
+				tableData.addItem(new TableWrapper(year));
+				tableData.addItem(new TableWrapper(currentRatio));
+				tableData.addItem(new TableWrapper(quickRatio));   
+				tableData.addItem(new TableWrapper(specialRatio));
+				commonChart.table.dataProvider = tableData;
+				commonChart.listData = listData;
+				commonChart.calculateRange();
+				commonChart.setLeftAxis3(30, 0);
+				commonChart.textAreaString = 
+				"存貨與應收帳款是一體兩面，所以在分析時，也必須把兩者綁在一起分析，" +
+				"看存貨與應收帳款是否過重，就是將之與總資產來比較就知道了。\n" +
+				"過重的話表示存貨及應收帳款可能有灌水的情形，必須再進一步分析應收帳款是否可以收的回來，" +
+				"存貨是否可以賣得出去。如果應收帳款及存貨佔總資產的比率不高，" +
+				"就表示比較沒有灌水的情形，看起來令人放心！";
+				commonChart.setTextArea();
+			}
+
+			protected function getShortTermLiquidityBySeasonResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+
+			protected function getShortTermLiquidityByYearResult_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+
+		]]>
+	</fx:Script>
+	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="流動比(%)" name2="速動比(%)" name3="應收帳款及存貨佔總資產比率(%)" 
+					  field1="currentRatio" field2="quickRatio" field3="specialRatio" title="短期償債指標"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
+</s:Group>
+
