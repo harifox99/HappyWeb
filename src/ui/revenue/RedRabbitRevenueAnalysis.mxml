@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		   xmlns:s="library://ns.adobe.com/flex/spark" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" 
+		   xmlns:services="services.*" creationComplete="getRedRabbit()">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.controls.Alert;
+			import mx.events.FlexEvent;
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			private var listData:ArrayCollection;
+			protected function getRedRabbit():void
+			{
+				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit();
+			}	
+			protected function getRedRabbitResult_resultHandler(event:ResultEvent):void
+			{
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+			}
+
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="getRedRabbitResult" result="getRedRabbitResult_resultHandler(event)"/>
+		<services:RedRabbitAnalysis id="redRabbitAnalysis" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="紅兔營收分析">
+		<mx:DataGrid id="table" dataProvider="{this.listData}" width="1200" rowCount="100">
+			<mx:columns>
+				<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>
+				<mx:DataGridColumn dataField="sixYearHigh" headerText="創六年以來新高"/>
+				<mx:DataGridColumn dataField="oneYearHigh" headerText="創一年以來新高"/>
+				<mx:DataGridColumn dataField="sixYearHighYoy" headerText="創六年同期新高(2)與次高(1)"/>
+				<mx:DataGridColumn dataField="sixYearHighYoyLastMonth" headerText="上個月創六年內同期新高(2)與次高(1)"/>
+				<mx:DataGridColumn dataField="sixYearAccumulationHigh" headerText="過去一年累計營收創下六年新高"/>
+				<mx:DataGridColumn dataField="sixYearAccumulationYoyHigh" headerText="過去一年累計營收YoY創下六年新高"/>
+				<mx:DataGridColumn dataField="momGrow" headerText="本月MoM>去年同期MoM"/>
+				<mx:DataGridColumn dataField="consecutive3MRevenueGrow" headerText="連三月絕對營收成長"/>
+				<mx:DataGridColumn dataField="consecutive3MYoyGrow" headerText="連三月單月YoY成長"/>
+				<mx:DataGridColumn dataField="consecutive3MAccumuYoyGrow" headerText="連三月累計YoY成長"/>
+				<mx:DataGridColumn dataField="monthSize" headerText="計算總月份"/>
+			</mx:columns>
+		</mx:DataGrid>
+	</mx:Panel>	
+</mx:Module>
