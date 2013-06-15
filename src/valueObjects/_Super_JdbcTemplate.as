@@ -60,8 +60,8 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
      */
     private var _internal_fetchSize : int;
     private var _internal_exceptionTranslator : valueObjects.SQLExceptionTranslator;
-    private var _internal_lazyInit : Boolean;
     private var _internal_dataSource : valueObjects.DataSource;
+    private var _internal_lazyInit : Boolean;
     private var _internal_ignoreWarnings : Boolean;
     private var _internal_resultsMapCaseInsensitive : Boolean;
     private var _internal_queryTimeout : int;
@@ -104,15 +104,15 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     }
 
     [Bindable(event="propertyChange")]
-    public function get lazyInit() : Boolean
-    {
-        return _internal_lazyInit;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get dataSource() : valueObjects.DataSource
     {
         return _internal_dataSource;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get lazyInit() : Boolean
+    {
+        return _internal_lazyInit;
     }
 
     [Bindable(event="propertyChange")]
@@ -175,16 +175,6 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         }
     }
 
-    public function set lazyInit(value:Boolean) : void
-    {
-        var oldValue:Boolean = _internal_lazyInit;
-        if (oldValue !== value)
-        {
-            _internal_lazyInit = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lazyInit", oldValue, _internal_lazyInit));
-        }
-    }
-
     public function set dataSource(value:valueObjects.DataSource) : void
     {
         var oldValue:valueObjects.DataSource = _internal_dataSource;
@@ -192,6 +182,16 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         {
             _internal_dataSource = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dataSource", oldValue, _internal_dataSource));
+        }
+    }
+
+    public function set lazyInit(value:Boolean) : void
+    {
+        var oldValue:Boolean = _internal_lazyInit;
+        if (oldValue !== value)
+        {
+            _internal_lazyInit = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lazyInit", oldValue, _internal_lazyInit));
         }
     }
 

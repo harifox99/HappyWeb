@@ -20,12 +20,12 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
+    model_internal static var allProperties:Array = new Array("cashDiv", "grahamResult", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("cashDiv", "grahamResult", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
+    model_internal static var dataProperties:Array = new Array("cashDiv", "grahamResult", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -44,8 +44,8 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
         {
             // depenents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["grahamResult"] = new Array();
             model_internal::dependentsOnMap["cashDiv"] = new Array();
+            model_internal::dependentsOnMap["grahamResult"] = new Array();
             model_internal::dependentsOnMap["price"] = new Array();
             model_internal::dependentsOnMap["per"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
@@ -269,13 +269,13 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]
-    public function get isGrahamResultAvailable():Boolean
+    public function get isCashDivAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCashDivAvailable():Boolean
+    public function get isGrahamResultAvailable():Boolean
     {
         return true;
     }
@@ -339,13 +339,13 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]   
-    public function get grahamResultStyle():com.adobe.fiber.styles.Style
+    public function get cashDivStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get cashDivStyle():com.adobe.fiber.styles.Style
+    public function get grahamResultStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

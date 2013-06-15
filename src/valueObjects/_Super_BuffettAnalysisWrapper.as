@@ -46,8 +46,8 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
      * properties
      */
     private var _internal_reasonablePrice : Number;
-    private var _internal_lowerBound : Number;
     private var _internal_reinvestmentRate : Number;
+    private var _internal_lowerBound : Number;
     private var _internal_price : Number;
     private var _internal_seasons : String;
     private var _internal_pbr : Number;
@@ -88,15 +88,15 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get lowerBound() : Number
-    {
-        return _internal_lowerBound;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get reinvestmentRate() : Number
     {
         return _internal_reinvestmentRate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get lowerBound() : Number
+    {
+        return _internal_lowerBound;
     }
 
     [Bindable(event="propertyChange")]
@@ -161,16 +161,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set lowerBound(value:Number) : void
-    {
-        var oldValue:Number = _internal_lowerBound;
-        if (isNaN(_internal_lowerBound) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_lowerBound = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowerBound", oldValue, _internal_lowerBound));
-        }
-    }
-
     public function set reinvestmentRate(value:Number) : void
     {
         var oldValue:Number = _internal_reinvestmentRate;
@@ -178,6 +168,16 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         {
             _internal_reinvestmentRate = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+        }
+    }
+
+    public function set lowerBound(value:Number) : void
+    {
+        var oldValue:Number = _internal_lowerBound;
+        if (isNaN(_internal_lowerBound) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_lowerBound = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowerBound", oldValue, _internal_lowerBound));
         }
     }
 

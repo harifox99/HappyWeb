@@ -45,8 +45,8 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     /**
      * properties
      */
-    private var _internal_grahamResult : Number;
     private var _internal_cashDiv : Number;
+    private var _internal_grahamResult : Number;
     private var _internal_price : Number;
     private var _internal_per : Number;
     private var _internal_seasons : String;
@@ -81,15 +81,15 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
      */
 
     [Bindable(event="propertyChange")]
-    public function get grahamResult() : Number
-    {
-        return _internal_grahamResult;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get cashDiv() : Number
     {
         return _internal_cashDiv;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get grahamResult() : Number
+    {
+        return _internal_grahamResult;
     }
 
     [Bindable(event="propertyChange")]
@@ -144,16 +144,6 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
      * data property setters
      */
 
-    public function set grahamResult(value:Number) : void
-    {
-        var oldValue:Number = _internal_grahamResult;
-        if (isNaN(_internal_grahamResult) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_grahamResult = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grahamResult", oldValue, _internal_grahamResult));
-        }
-    }
-
     public function set cashDiv(value:Number) : void
     {
         var oldValue:Number = _internal_cashDiv;
@@ -161,6 +151,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         {
             _internal_cashDiv = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashDiv", oldValue, _internal_cashDiv));
+        }
+    }
+
+    public function set grahamResult(value:Number) : void
+    {
+        var oldValue:Number = _internal_grahamResult;
+        if (isNaN(_internal_grahamResult) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_grahamResult = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grahamResult", oldValue, _internal_grahamResult));
         }
     }
 

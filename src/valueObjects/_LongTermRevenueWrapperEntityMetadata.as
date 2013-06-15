@@ -20,12 +20,12 @@ internal class _LongTermRevenueWrapperEntityMetadata extends com.adobe.fiber.val
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("difference", "highIndex", "lowIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
+    model_internal static var allProperties:Array = new Array("difference", "lowIndex", "highIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("difference", "highIndex", "lowIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("difference", "lowIndex", "highIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("difference", "highIndex", "lowIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
+    model_internal static var dataProperties:Array = new Array("difference", "lowIndex", "highIndex", "yearMonth", "openIndex", "threeAverage", "closeIndex", "twelveAverage");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -45,8 +45,8 @@ internal class _LongTermRevenueWrapperEntityMetadata extends com.adobe.fiber.val
             // depenents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["difference"] = new Array();
-            model_internal::dependentsOnMap["highIndex"] = new Array();
             model_internal::dependentsOnMap["lowIndex"] = new Array();
+            model_internal::dependentsOnMap["highIndex"] = new Array();
             model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["openIndex"] = new Array();
             model_internal::dependentsOnMap["threeAverage"] = new Array();
@@ -273,13 +273,13 @@ internal class _LongTermRevenueWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]
-    public function get isHighIndexAvailable():Boolean
+    public function get isLowIndexAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isLowIndexAvailable():Boolean
+    public function get isHighIndexAvailable():Boolean
     {
         return true;
     }
@@ -331,13 +331,13 @@ internal class _LongTermRevenueWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]   
-    public function get highIndexStyle():com.adobe.fiber.styles.Style
+    public function get lowIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get lowIndexStyle():com.adobe.fiber.styles.Style
+    public function get highIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

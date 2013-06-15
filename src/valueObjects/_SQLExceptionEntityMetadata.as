@@ -21,12 +21,12 @@ internal class _SQLExceptionEntityMetadata extends com.adobe.fiber.valueobjects.
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("SQLState", "message", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
+    model_internal static var allProperties:Array = new Array("message", "SQLState", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("SQLState", "message", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("message", "SQLState", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("SQLState", "message", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
+    model_internal static var dataProperties:Array = new Array("message", "SQLState", "localizedMessage", "cause", "errorCode", "nextException", "stackTrace");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array("stackTrace");
     model_internal static var collectionBaseMap:Object;
@@ -45,8 +45,8 @@ internal class _SQLExceptionEntityMetadata extends com.adobe.fiber.valueobjects.
         {
             // depenents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["SQLState"] = new Array();
             model_internal::dependentsOnMap["message"] = new Array();
+            model_internal::dependentsOnMap["SQLState"] = new Array();
             model_internal::dependentsOnMap["localizedMessage"] = new Array();
             model_internal::dependentsOnMap["cause"] = new Array();
             model_internal::dependentsOnMap["errorCode"] = new Array();
@@ -268,13 +268,13 @@ internal class _SQLExceptionEntityMetadata extends com.adobe.fiber.valueobjects.
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSQLStateAvailable():Boolean
+    public function get isMessageAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMessageAvailable():Boolean
+    public function get isSQLStateAvailable():Boolean
     {
         return true;
     }
@@ -320,13 +320,13 @@ internal class _SQLExceptionEntityMetadata extends com.adobe.fiber.valueobjects.
     }
 
     [Bindable(event="propertyChange")]   
-    public function get SQLStateStyle():com.adobe.fiber.styles.Style
+    public function get messageStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get messageStyle():com.adobe.fiber.styles.Style
+    public function get SQLStateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

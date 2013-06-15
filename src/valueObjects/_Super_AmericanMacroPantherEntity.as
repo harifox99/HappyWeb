@@ -45,41 +45,42 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     /**
      * properties
      */
-    private var _internal_umcsent : String;
     private var _internal_rsafs : String;
+    private var _internal_umcsent : String;
     private var _internal_houst : String;
-    private var _internal_indproRate : String;
+    private var _internal_indproYoy : String;
     private var _internal_date : String;
     private var _internal_tcuRate : String;
     private var _internal_isRatio : String;
     private var _internal_crb : String;
     private var _internal_sp500 : String;
+    private var _internal_businv : String;
     private var _internal_spClose : String;
     private var _internal_year : String;
     private var _internal_permitnsa : String;
     private var _internal_cpi : String;
     private var _internal_unrate : String;
-    private var _internal_indpro : String;
+    private var _internal_m1sl : String;
     private var _internal_gs3m : String;
+    private var _internal_indpro : String;
     private var _internal_tb3ms : String;
+    private var _internal_mzmsl : String;
     private var _internal_awotman : String;
     private var _internal_gs10 : String;
-    private var _internal_awhman : String;
-    private var _internal_m1 : String;
     private var _internal_spHigh : String;
+    private var _internal_awhman : String;
     private var _internal_neworder : String;
     private var _internal_nfp : String;
     private var _internal_baa : String;
-    private var _internal_mzm : String;
     private var _internal_payems : String;
-    private var _internal_yearMonth : Date;
     private var _internal_rsxfs : String;
+    private var _internal_yearMonth : Date;
     private var _internal_spOpen : String;
     private var _internal_spLow : String;
     private var _internal_icsa : String;
     private var _internal_cfp3m : String;
-    private var _internal_tcu : String;
     private var _internal_dgOrder : String;
+    private var _internal_tcu : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -104,15 +105,15 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
      */
 
     [Bindable(event="propertyChange")]
-    public function get umcsent() : String
-    {
-        return _internal_umcsent;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get rsafs() : String
     {
         return _internal_rsafs;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get umcsent() : String
+    {
+        return _internal_umcsent;
     }
 
     [Bindable(event="propertyChange")]
@@ -122,9 +123,9 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get indproRate() : String
+    public function get indproYoy() : String
     {
-        return _internal_indproRate;
+        return _internal_indproYoy;
     }
 
     [Bindable(event="propertyChange")]
@@ -158,6 +159,12 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
+    public function get businv() : String
+    {
+        return _internal_businv;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get spClose() : String
     {
         return _internal_spClose;
@@ -188,9 +195,9 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get indpro() : String
+    public function get m1sl() : String
     {
-        return _internal_indpro;
+        return _internal_m1sl;
     }
 
     [Bindable(event="propertyChange")]
@@ -200,9 +207,21 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
+    public function get indpro() : String
+    {
+        return _internal_indpro;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get tb3ms() : String
     {
         return _internal_tb3ms;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get mzmsl() : String
+    {
+        return _internal_mzmsl;
     }
 
     [Bindable(event="propertyChange")]
@@ -218,21 +237,15 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get awhman() : String
-    {
-        return _internal_awhman;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get m1() : String
-    {
-        return _internal_m1;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get spHigh() : String
     {
         return _internal_spHigh;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get awhman() : String
+    {
+        return _internal_awhman;
     }
 
     [Bindable(event="propertyChange")]
@@ -254,27 +267,21 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get mzm() : String
-    {
-        return _internal_mzm;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get payems() : String
     {
         return _internal_payems;
     }
 
     [Bindable(event="propertyChange")]
-    public function get yearMonth() : Date
-    {
-        return _internal_yearMonth;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get rsxfs() : String
     {
         return _internal_rsxfs;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get yearMonth() : Date
+    {
+        return _internal_yearMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -302,30 +309,20 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get tcu() : String
-    {
-        return _internal_tcu;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get dgOrder() : String
     {
         return _internal_dgOrder;
     }
 
+    [Bindable(event="propertyChange")]
+    public function get tcu() : String
+    {
+        return _internal_tcu;
+    }
+
     /**
      * data property setters
      */
-
-    public function set umcsent(value:String) : void
-    {
-        var oldValue:String = _internal_umcsent;
-        if (oldValue !== value)
-        {
-            _internal_umcsent = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "umcsent", oldValue, _internal_umcsent));
-        }
-    }
 
     public function set rsafs(value:String) : void
     {
@@ -334,6 +331,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         {
             _internal_rsafs = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "rsafs", oldValue, _internal_rsafs));
+        }
+    }
+
+    public function set umcsent(value:String) : void
+    {
+        var oldValue:String = _internal_umcsent;
+        if (oldValue !== value)
+        {
+            _internal_umcsent = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "umcsent", oldValue, _internal_umcsent));
         }
     }
 
@@ -347,13 +354,13 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set indproRate(value:String) : void
+    public function set indproYoy(value:String) : void
     {
-        var oldValue:String = _internal_indproRate;
+        var oldValue:String = _internal_indproYoy;
         if (oldValue !== value)
         {
-            _internal_indproRate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "indproRate", oldValue, _internal_indproRate));
+            _internal_indproYoy = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "indproYoy", oldValue, _internal_indproYoy));
         }
     }
 
@@ -407,6 +414,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
+    public function set businv(value:String) : void
+    {
+        var oldValue:String = _internal_businv;
+        if (oldValue !== value)
+        {
+            _internal_businv = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "businv", oldValue, _internal_businv));
+        }
+    }
+
     public function set spClose(value:String) : void
     {
         var oldValue:String = _internal_spClose;
@@ -457,13 +474,13 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set indpro(value:String) : void
+    public function set m1sl(value:String) : void
     {
-        var oldValue:String = _internal_indpro;
+        var oldValue:String = _internal_m1sl;
         if (oldValue !== value)
         {
-            _internal_indpro = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "indpro", oldValue, _internal_indpro));
+            _internal_m1sl = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m1sl", oldValue, _internal_m1sl));
         }
     }
 
@@ -477,6 +494,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
+    public function set indpro(value:String) : void
+    {
+        var oldValue:String = _internal_indpro;
+        if (oldValue !== value)
+        {
+            _internal_indpro = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "indpro", oldValue, _internal_indpro));
+        }
+    }
+
     public function set tb3ms(value:String) : void
     {
         var oldValue:String = _internal_tb3ms;
@@ -484,6 +511,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         {
             _internal_tb3ms = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "tb3ms", oldValue, _internal_tb3ms));
+        }
+    }
+
+    public function set mzmsl(value:String) : void
+    {
+        var oldValue:String = _internal_mzmsl;
+        if (oldValue !== value)
+        {
+            _internal_mzmsl = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "mzmsl", oldValue, _internal_mzmsl));
         }
     }
 
@@ -507,26 +544,6 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set awhman(value:String) : void
-    {
-        var oldValue:String = _internal_awhman;
-        if (oldValue !== value)
-        {
-            _internal_awhman = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "awhman", oldValue, _internal_awhman));
-        }
-    }
-
-    public function set m1(value:String) : void
-    {
-        var oldValue:String = _internal_m1;
-        if (oldValue !== value)
-        {
-            _internal_m1 = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m1", oldValue, _internal_m1));
-        }
-    }
-
     public function set spHigh(value:String) : void
     {
         var oldValue:String = _internal_spHigh;
@@ -534,6 +551,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         {
             _internal_spHigh = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spHigh", oldValue, _internal_spHigh));
+        }
+    }
+
+    public function set awhman(value:String) : void
+    {
+        var oldValue:String = _internal_awhman;
+        if (oldValue !== value)
+        {
+            _internal_awhman = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "awhman", oldValue, _internal_awhman));
         }
     }
 
@@ -567,16 +594,6 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set mzm(value:String) : void
-    {
-        var oldValue:String = _internal_mzm;
-        if (oldValue !== value)
-        {
-            _internal_mzm = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "mzm", oldValue, _internal_mzm));
-        }
-    }
-
     public function set payems(value:String) : void
     {
         var oldValue:String = _internal_payems;
@@ -587,16 +604,6 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set yearMonth(value:Date) : void
-    {
-        var oldValue:Date = _internal_yearMonth;
-        if (oldValue !== value)
-        {
-            _internal_yearMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
-        }
-    }
-
     public function set rsxfs(value:String) : void
     {
         var oldValue:String = _internal_rsxfs;
@@ -604,6 +611,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         {
             _internal_rsxfs = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "rsxfs", oldValue, _internal_rsxfs));
+        }
+    }
+
+    public function set yearMonth(value:Date) : void
+    {
+        var oldValue:Date = _internal_yearMonth;
+        if (oldValue !== value)
+        {
+            _internal_yearMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
         }
     }
 
@@ -647,16 +664,6 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         }
     }
 
-    public function set tcu(value:String) : void
-    {
-        var oldValue:String = _internal_tcu;
-        if (oldValue !== value)
-        {
-            _internal_tcu = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "tcu", oldValue, _internal_tcu));
-        }
-    }
-
     public function set dgOrder(value:String) : void
     {
         var oldValue:String = _internal_dgOrder;
@@ -664,6 +671,16 @@ public class _Super_AmericanMacroPantherEntity extends flash.events.EventDispatc
         {
             _internal_dgOrder = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dgOrder", oldValue, _internal_dgOrder));
+        }
+    }
+
+    public function set tcu(value:String) : void
+    {
+        var oldValue:String = _internal_tcu;
+        if (oldValue !== value)
+        {
+            _internal_tcu = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "tcu", oldValue, _internal_tcu));
         }
     }
 

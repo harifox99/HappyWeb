@@ -46,8 +46,8 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
      * properties
      */
     private var _internal_difference : int;
-    private var _internal_highIndex : String;
     private var _internal_lowIndex : String;
+    private var _internal_highIndex : String;
     private var _internal_yearMonth : String;
     private var _internal_openIndex : String;
     private var _internal_threeAverage : int;
@@ -83,15 +83,15 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get highIndex() : String
-    {
-        return _internal_highIndex;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get lowIndex() : String
     {
         return _internal_lowIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get highIndex() : String
+    {
+        return _internal_highIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -138,16 +138,6 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set highIndex(value:String) : void
-    {
-        var oldValue:String = _internal_highIndex;
-        if (oldValue !== value)
-        {
-            _internal_highIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "highIndex", oldValue, _internal_highIndex));
-        }
-    }
-
     public function set lowIndex(value:String) : void
     {
         var oldValue:String = _internal_lowIndex;
@@ -155,6 +145,16 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
         {
             _internal_lowIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowIndex", oldValue, _internal_lowIndex));
+        }
+    }
+
+    public function set highIndex(value:String) : void
+    {
+        var oldValue:String = _internal_highIndex;
+        if (oldValue !== value)
+        {
+            _internal_highIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "highIndex", oldValue, _internal_highIndex));
         }
     }
 
