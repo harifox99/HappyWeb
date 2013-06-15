@@ -12,6 +12,7 @@ import mx.rpc.AbstractOperation;
 import mx.rpc.AsyncToken;
 import mx.rpc.remoting.Operation;
 import mx.rpc.remoting.RemoteObject;
+import valueObjects.FredEconomicUrl;
 import valueObjects.PMIndexEntity;
 
 import mx.collections.ItemResponder;
@@ -41,6 +42,8 @@ internal class _Super_BuildPmIndex extends com.adobe.fiber.services.wrapper.Remo
         operation = new mx.rpc.remoting.Operation(null, "findListByDate");
          operation.resultElementType = valueObjects.PMIndexEntity;
         operations["findListByDate"] = operation;
+        operation = new mx.rpc.remoting.Operation(null, "insertByFredApi");
+        operations["insertByFredApi"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "insertBatch");
         operations["insertBatch"] = operation;
 
@@ -106,6 +109,25 @@ internal class _Super_BuildPmIndex extends com.adobe.fiber.services.wrapper.Remo
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findListByDate");
         var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
+
+        return _internal_token;
+    }
+     
+    /**
+      * This method is a generated wrapper used to call the 'insertByFredApi' operation. It returns an mx.rpc.AsyncToken whose 
+      * result property will be populated with the result of the operation when the server response is received. 
+      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
+      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
+      *
+      * @see mx.rpc.AsyncToken
+      * @see mx.rpc.CallResponder 
+      *
+      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
+      */
+    public function insertByFredApi(arg0:ArrayCollection, arg1:valueObjects.FredEconomicUrl, arg2:Object) : mx.rpc.AsyncToken
+    {
+        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertByFredApi");
+        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
 
         return _internal_token;
     }
