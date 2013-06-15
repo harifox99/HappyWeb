@@ -166,6 +166,14 @@
 				{
 					functionViewStack.selectedIndex = 36; 
 				}
+				else if (leaf == "紅兔營收分析法")
+				{
+					functionViewStack.selectedIndex = 37; 
+				}
+				else if (leaf == "建築指數")
+				{
+					functionViewStack.selectedIndex = 38; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -190,6 +198,7 @@
 							<node label="存貨銷售比"/>
 							<node label="每週加班工時"/>
 							<node label="消費者信心指數"/>
+							<node label="建築指數"/>
 							<node label="CRB指數"/>
 							<node label="SP500PE"/>
 							<node label="債券殖利率指標"/>
@@ -205,7 +214,8 @@
 					</class>
 					<class label="營收指標">
 						<node label="個股營收比率指標"/>					
-						<node label="長短期營收趨勢變動圖"/>					
+						<node label="長短期營收趨勢變動圖"/>		
+						<node label="紅兔營收分析法"/>	
 					</class>
 					<class label="財務分析">
 						<node label="獲利能力分析"/>
@@ -242,7 +252,7 @@
 			<mx:Tree id="tree" x="10" y="10" dataProvider="{treeData}" showRoot="false"
 					 labelField="@label" width="200" height="100%" itemClick="itemClickHandler(event)"/>	
 			
-			<mx:ViewStack id="functionViewStack" width="100%" height="1000" selectedIndex="0">
+			<mx:ViewStack id="functionViewStack" width="1400" height="1000" selectedIndex="0">
 				<mx:Canvas>
 					<taiwan:TaiwanMacroEconomicIndex id="macroEconomic" width="100%" height="100%"/>					
 				</mx:Canvas>
@@ -316,7 +326,7 @@
 					<usa:PMIndex id="pmIndex" width="100%" height="100%"/>	
 				</mx:Canvas>
 				<mx:Canvas>
-					<usa:TaiwanOtherIndex id="taiwanOtherIndex" width="100%" height="100%"/>	
+					<taiwan:TaiwanOtherIndex id="taiwanOtherIndex" width="100%" height="100%"/>	
 				</mx:Canvas>
 				<mx:Canvas>
 					<usa:NFPIndex id="nfpIndex" width="100%" height="100%"/>	
@@ -353,6 +363,12 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<usa:RealInterestRate id="realInterestRate" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<revenue:RedRabbitRevenueAnalysis id="redRabbitRevenueAnalysis" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<usa:HouseIndex id="houseIndex" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
