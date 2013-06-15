@@ -59,7 +59,7 @@
 								   yField="sp500"
 								   displayName="SP500本益比">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="peAxis" minimum="8" maximum="45"/>
+							<mx:LinearAxis id="peAxis" minimum="10" maximum="125"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="yieldChart"
