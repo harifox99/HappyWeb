@@ -36,12 +36,12 @@
 			protected function checkboxClickHandler(event:MouseEvent, item:CheckBox):void
 			{
 				// TODO Auto-generated method stub
-				if (item.id == "indproRate")
+				if (item.id == "indproYoy")
 				{
-					if (this.indproRate.selected == true)				
-						this.indproRateChart.visible = true;						
+					if (this.indproYoy.selected == true)				
+						this.indproYoyChart.visible = true;						
 					else
-						this.indproRateChart.visible = false;
+						this.indproYoyChart.visible = false;
 				}
 				else if (item.id == "dgOrder")
 				{
@@ -65,12 +65,12 @@
 					else
 						this.unrateChart.visible = false;
 				}
-				else if (item.id == "houst")
+				else if (item.id == "businv")
 				{
-					if (this.houst.selected == true)					
-						this.houstChart.visible = true;
+					if (this.businv.selected == true)					
+						this.businvChart.visible = true;
 					else
-						this.houstChart.visible = false;
+						this.businvChart.visible = false;
 				}
 				else if (item.id == "cpi")
 				{
@@ -108,11 +108,11 @@
 			protected function creationCompleteHandler(event:FlexEvent):void
 			{
 				// TODO Auto-generated method stub
-				indproRateChart.visible = false;
+				indproYoyChart.visible = false;
 				dgOrderChart.visible = false;
 				tcuRateChart.visible = false;
 				unrateChart.visible = false;
-				houstChart.visible = false;
+				businvChart.visible = false;
 				cpiChart.visible = false;
 				permitnsaChart.visible = false;
 				neworderChart.visible = false;
@@ -124,8 +124,8 @@
 				for (var i:int = 0; i < index.length; i++)
 				{
 					var americanMacroEntity:AmericanMacroPantherEntity = index.getItemAt(i) as AmericanMacroPantherEntity;
-					if (indproRate.selected == true)					
-						dataArray.push(americanMacroEntity.indproRate);
+					if (indproYoy.selected == true)					
+						dataArray.push(americanMacroEntity.indproYoy);
 					if (dgOrder.selected == true)					
 						dataArray.push(americanMacroEntity.dgOrder);
 					/*
@@ -133,8 +133,8 @@
 						dataArray.push(americanMacroEntity.tcuRate);*/		
 					if (unrate.selected == true)					
 						dataArray.push(americanMacroEntity.unrate);
-					if (houst.selected == true)					
-						dataArray.push(americanMacroEntity.houst);
+					if (businv.selected == true)					
+						dataArray.push(americanMacroEntity.businv);
 					if (cpi.selected == true)					
 						dataArray.push(americanMacroEntity.cpi);
 					if (permitnsa.selected == true)
@@ -173,13 +173,13 @@
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
 			<mx:FormItem label="請選擇指標" direction="horizontal">
-				<mx:CheckBox id="indproRate" label="工業生產指數年增率" click="checkboxClickHandler(event, indproRate)"/>
+				<mx:CheckBox id="indproYoy" label="工業生產指數年增率" click="checkboxClickHandler(event, indproYoy)"/>
 				<mx:CheckBox id="dgOrder" label="耐久財訂單年增率" click="checkboxClickHandler(event, dgOrder)"/>
 				<!--
 				<mx:CheckBox id="tcuRate" label="產能利用年增率" click="checkboxClickHandler(event, tcuRate)"/>
 				-->
 				<mx:CheckBox id="unrate" label="失業率" click="checkboxClickHandler(event, unrate)"/>
-				<mx:CheckBox id="houst" label="新屋開工數年增率" click="checkboxClickHandler(event, houst)"/>
+				<mx:CheckBox id="businv" label="商業存貨年增率" click="checkboxClickHandler(event, businv)"/>
 				<mx:CheckBox id="cpi" label="CPI" click="checkboxClickHandler(event, cpi)"/>
 				<mx:CheckBox id="permitnsa" label="建築許可年增率" click="checkboxClickHandler(event, permitnsa)"/>
 				<mx:CheckBox id="neworder" label="非國防資本財年增率" click="checkboxClickHandler(event, neworder)"/>
@@ -197,15 +197,15 @@
 				</mx:horizontalAxis>
 				<mx:verticalAxisRenderers>
 					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
-					<mx:AxisRenderer placement="right" axis="{indproRateAxis}"/>
+					<mx:AxisRenderer placement="right" axis="{indproYoyAxis}"/>
 				</mx:verticalAxisRenderers>
 				<mx:series>
-					<mx:LineSeries id="indproRateChart"
+					<mx:LineSeries id="indproYoyChart"
 								   xField="date"
-								   yField="indproRate"
+								   yField="indproYoy"
 								   displayName="工業生產指數年增率">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="indproRateAxis" minimum="{this.min}" maximum="{this.max}"/>
+							<mx:LinearAxis id="indproYoyAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="dgOrderChart"
@@ -232,10 +232,10 @@
 							<mx:LinearAxis id="unrateAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
-					<mx:LineSeries id="houstChart"
+					<mx:LineSeries id="businvChart"
 								   xField="date"
-								   yField="houst"
-								   displayName="新屋開工數年增率">
+								   yField="businv"
+								   displayName="商業存貨年增率">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="hoistAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
