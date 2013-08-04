@@ -12,6 +12,9 @@ package org.bear.entity
 		private var _g:String;
 		private var _h:String;
 		private var _i:String;
+		private var _j:String;
+		private var _k:String;
+		private var _l:String;
 		/*
 		public function TableWrapper()
 		public function TableWrapper(a:String, b:String, c:String, 
@@ -42,6 +45,12 @@ package org.bear.entity
 				this._h = arrayList.getItemAt(7).toString();
 			if (arrayList.length > 8)
 				this._i = arrayList.getItemAt(8).toString();
+			if (arrayList.length > 9)
+				this._j = arrayList.getItemAt(9).toString();
+			if (arrayList.length > 10)
+				this._k = arrayList.getItemAt(10).toString();
+			if (arrayList.length > 11)
+				this._l = arrayList.getItemAt(11).toString();
 		}
 		public function set a(value:String):void {
 			_a = value;
@@ -97,6 +106,23 @@ package org.bear.entity
 		public function get i():String {
 			return _i;
 		}
-		
+		public function set j(value:String):void {
+			_j = value;
+		}
+		public function get j():String {
+			return _j;
+		}
+		public function set k(value:String):void {
+			_k = value;
+		}
+		public function get k():String {
+			return _k;
+		}
+		public function set l(value:String):void {
+			_l = value;
+		}
+		public function get l():String {
+			return _l;
+		}
 	}
 }
