@@ -20,12 +20,12 @@ internal class _ShortTermLiquidityWrapperEntityMetadata extends com.adobe.fiber.
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "currentRatio", "year", "stockID");
+    model_internal static var allProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "year", "currentRatio", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "currentRatio", "year", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "year", "currentRatio", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "currentRatio", "year", "stockID");
+    model_internal static var dataProperties:Array = new Array("quickRatio", "seasons", "specialRatio", "year", "currentRatio", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,8 +47,8 @@ internal class _ShortTermLiquidityWrapperEntityMetadata extends com.adobe.fiber.
             model_internal::dependentsOnMap["quickRatio"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["specialRatio"] = new Array();
-            model_internal::dependentsOnMap["currentRatio"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["currentRatio"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
 
             // collection base map
@@ -283,13 +283,13 @@ internal class _ShortTermLiquidityWrapperEntityMetadata extends com.adobe.fiber.
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCurrentRatioAvailable():Boolean
+    public function get isYearAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
+    public function get isCurrentRatioAvailable():Boolean
     {
         return true;
     }
@@ -329,13 +329,13 @@ internal class _ShortTermLiquidityWrapperEntityMetadata extends com.adobe.fiber.
     }
 
     [Bindable(event="propertyChange")]   
-    public function get currentRatioStyle():com.adobe.fiber.styles.Style
+    public function get yearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
+    public function get currentRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

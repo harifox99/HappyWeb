@@ -20,12 +20,12 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
+    model_internal static var allProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "pmi", "yearMonth", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "pmi", "yearMonth", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
+    model_internal static var dataProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "pmi", "yearMonth", "inventories", "spOpen", "spLow", "spClose", "year", "deliveries");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -49,8 +49,8 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
             model_internal::dependentsOnMap["spHigh"] = new Array();
             model_internal::dependentsOnMap["date"] = new Array();
             model_internal::dependentsOnMap["production"] = new Array();
-            model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["pmi"] = new Array();
+            model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["inventories"] = new Array();
             model_internal::dependentsOnMap["spOpen"] = new Array();
             model_internal::dependentsOnMap["spLow"] = new Array();
@@ -302,13 +302,13 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearMonthAvailable():Boolean
+    public function get isPmiAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPmiAvailable():Boolean
+    public function get isYearMonthAvailable():Boolean
     {
         return true;
     }
@@ -390,13 +390,13 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearMonthStyle():com.adobe.fiber.styles.Style
+    public function get pmiStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get pmiStyle():com.adobe.fiber.styles.Style
+    public function get yearMonthStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -20,12 +20,12 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "operatingRevenueRatio", "stockID");
+    model_internal static var allProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "operatingRevenueRatio", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "operatingRevenueRatio", "stockID");
+    model_internal static var dataProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -44,8 +44,8 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
         {
             // depenents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["inventoryIndex"] = new Array();
             model_internal::dependentsOnMap["receivableIndex"] = new Array();
+            model_internal::dependentsOnMap["inventoryIndex"] = new Array();
             model_internal::dependentsOnMap["grossProfitRatio"] = new Array();
             model_internal::dependentsOnMap["accountsPayableRatio"] = new Array();
             model_internal::dependentsOnMap["accountsPayableIndex"] = new Array();
@@ -56,8 +56,8 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
             model_internal::dependentsOnMap["inventoryRatio"] = new Array();
             model_internal::dependentsOnMap["operatingExpensesIndex"] = new Array();
             model_internal::dependentsOnMap["receivableRatio"] = new Array();
-            model_internal::dependentsOnMap["operatingRevenueRatio"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
+            model_internal::dependentsOnMap["operatingRevenueRatio"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object()
@@ -273,13 +273,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isInventoryIndexAvailable():Boolean
+    public function get isReceivableIndexAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isReceivableIndexAvailable():Boolean
+    public function get isInventoryIndexAvailable():Boolean
     {
         return true;
     }
@@ -345,13 +345,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isOperatingRevenueRatioAvailable():Boolean
+    public function get isStockIDAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isStockIDAvailable():Boolean
+    public function get isOperatingRevenueRatioAvailable():Boolean
     {
         return true;
     }
@@ -367,13 +367,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
+    public function get receivableIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get receivableIndexStyle():com.adobe.fiber.styles.Style
+    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -439,13 +439,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get operatingRevenueRatioStyle():com.adobe.fiber.styles.Style
+    public function get stockIDStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get stockIDStyle():com.adobe.fiber.styles.Style
+    public function get operatingRevenueRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

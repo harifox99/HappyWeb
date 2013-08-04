@@ -20,12 +20,12 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("fetchSize", "exceptionTranslator", "dataSource", "lazyInit", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
+    model_internal static var allProperties:Array = new Array("fetchSize", "dataSource", "lazyInit", "exceptionTranslator", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("fetchSize", "exceptionTranslator", "dataSource", "lazyInit", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("fetchSize", "dataSource", "lazyInit", "exceptionTranslator", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("fetchSize", "exceptionTranslator", "dataSource", "lazyInit", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
+    model_internal static var dataProperties:Array = new Array("fetchSize", "dataSource", "lazyInit", "exceptionTranslator", "ignoreWarnings", "resultsMapCaseInsensitive", "queryTimeout", "maxRows", "skipResultsProcessing", "nativeJdbcExtractor");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -45,9 +45,9 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
             // depenents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["fetchSize"] = new Array();
-            model_internal::dependentsOnMap["exceptionTranslator"] = new Array();
             model_internal::dependentsOnMap["dataSource"] = new Array();
             model_internal::dependentsOnMap["lazyInit"] = new Array();
+            model_internal::dependentsOnMap["exceptionTranslator"] = new Array();
             model_internal::dependentsOnMap["ignoreWarnings"] = new Array();
             model_internal::dependentsOnMap["resultsMapCaseInsensitive"] = new Array();
             model_internal::dependentsOnMap["queryTimeout"] = new Array();
@@ -275,12 +275,6 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
     }
 
     [Bindable(event="propertyChange")]
-    public function get isExceptionTranslatorAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isDataSourceAvailable():Boolean
     {
         return true;
@@ -288,6 +282,12 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
 
     [Bindable(event="propertyChange")]
     public function get isLazyInitAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isExceptionTranslatorAvailable():Boolean
     {
         return true;
     }
@@ -345,12 +345,6 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
     }
 
     [Bindable(event="propertyChange")]   
-    public function get exceptionTranslatorStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get dataSourceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -358,6 +352,12 @@ internal class _JdbcTemplateEntityMetadata extends com.adobe.fiber.valueobjects.
 
     [Bindable(event="propertyChange")]   
     public function get lazyInitStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get exceptionTranslatorStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

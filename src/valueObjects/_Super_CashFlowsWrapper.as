@@ -49,8 +49,8 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     private var _internal_investingActivity : int;
     private var _internal_netCashFlows : int;
     private var _internal_operatingActivity : int;
-    private var _internal_cashFlowToCurrentDebt : Number;
     private var _internal_difference : int;
+    private var _internal_cashFlowToCurrentDebt : Number;
     private var _internal_financingActivity : int;
     private var _internal_seasons : String;
     private var _internal_beginningCash : int;
@@ -109,15 +109,15 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get cashFlowToCurrentDebt() : Number
-    {
-        return _internal_cashFlowToCurrentDebt;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get difference() : int
     {
         return _internal_difference;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get cashFlowToCurrentDebt() : Number
+    {
+        return _internal_cashFlowToCurrentDebt;
     }
 
     [Bindable(event="propertyChange")]
@@ -212,16 +212,6 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set cashFlowToCurrentDebt(value:Number) : void
-    {
-        var oldValue:Number = _internal_cashFlowToCurrentDebt;
-        if (isNaN(_internal_cashFlowToCurrentDebt) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_cashFlowToCurrentDebt = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashFlowToCurrentDebt", oldValue, _internal_cashFlowToCurrentDebt));
-        }
-    }
-
     public function set difference(value:int) : void
     {
         var oldValue:int = _internal_difference;
@@ -229,6 +219,16 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         {
             _internal_difference = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "difference", oldValue, _internal_difference));
+        }
+    }
+
+    public function set cashFlowToCurrentDebt(value:Number) : void
+    {
+        var oldValue:Number = _internal_cashFlowToCurrentDebt;
+        if (isNaN(_internal_cashFlowToCurrentDebt) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_cashFlowToCurrentDebt = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashFlowToCurrentDebt", oldValue, _internal_cashFlowToCurrentDebt));
         }
     }
 

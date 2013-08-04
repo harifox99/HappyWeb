@@ -58,9 +58,9 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     private var _internal_userName : String;
     private var _internal_driverName : String;
     private var _internal_maxCatalogNameLength : int;
-    private var _internal_catalogSeparator : String;
     private var _internal_databaseProductVersion : String;
     private var _internal_catalogAtStart : Boolean;
+    private var _internal_catalogSeparator : String;
     private var _internal_driverMajorVersion : int;
     private var _internal_connection : valueObjects.Connection;
     private var _internal_SQLKeywords : String;
@@ -73,12 +73,12 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     private var _internal_procedureTerm : String;
     private var _internal_catalogTerm : String;
     private var _internal_JDBCMinorVersion : int;
-    private var _internal_JDBCMajorVersion : int;
     private var _internal_searchStringEscape : String;
+    private var _internal_JDBCMajorVersion : int;
     private var _internal_databaseMinorVersion : int;
     private var _internal_maxProcedureNameLength : int;
-    private var _internal_maxTableNameLength : int;
     private var _internal_maxTablesInSelect : int;
+    private var _internal_maxTableNameLength : int;
     private var _internal_driverMinorVersion : int;
     private var _internal_maxCharLiteralLength : int;
     private var _internal_maxIndexLength : int;
@@ -88,8 +88,8 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     private var _internal_URL : String;
     private var _internal_clientInfoProperties : valueObjects.ResultSet;
     private var _internal_maxStatementLength : int;
-    private var _internal_maxConnections : int;
     private var _internal_schemas : valueObjects.ResultSet;
+    private var _internal_maxConnections : int;
     private var _internal_maxUserNameLength : int;
     private var _internal_rowIdLifetime : String;
     private var _internal_resultSetHoldability : int;
@@ -183,12 +183,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get catalogSeparator() : String
-    {
-        return _internal_catalogSeparator;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get databaseProductVersion() : String
     {
         return _internal_databaseProductVersion;
@@ -198,6 +192,12 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     public function get catalogAtStart() : Boolean
     {
         return _internal_catalogAtStart;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get catalogSeparator() : String
+    {
+        return _internal_catalogSeparator;
     }
 
     [Bindable(event="propertyChange")]
@@ -273,15 +273,15 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get JDBCMajorVersion() : int
-    {
-        return _internal_JDBCMajorVersion;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get searchStringEscape() : String
     {
         return _internal_searchStringEscape;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get JDBCMajorVersion() : int
+    {
+        return _internal_JDBCMajorVersion;
     }
 
     [Bindable(event="propertyChange")]
@@ -297,15 +297,15 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get maxTableNameLength() : int
-    {
-        return _internal_maxTableNameLength;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get maxTablesInSelect() : int
     {
         return _internal_maxTablesInSelect;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get maxTableNameLength() : int
+    {
+        return _internal_maxTableNameLength;
     }
 
     [Bindable(event="propertyChange")]
@@ -363,15 +363,15 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get maxConnections() : int
-    {
-        return _internal_maxConnections;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get schemas() : valueObjects.ResultSet
     {
         return _internal_schemas;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get maxConnections() : int
+    {
+        return _internal_maxConnections;
     }
 
     [Bindable(event="propertyChange")]
@@ -558,16 +558,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set catalogSeparator(value:String) : void
-    {
-        var oldValue:String = _internal_catalogSeparator;
-        if (oldValue !== value)
-        {
-            _internal_catalogSeparator = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "catalogSeparator", oldValue, _internal_catalogSeparator));
-        }
-    }
-
     public function set databaseProductVersion(value:String) : void
     {
         var oldValue:String = _internal_databaseProductVersion;
@@ -585,6 +575,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_catalogAtStart = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "catalogAtStart", oldValue, _internal_catalogAtStart));
+        }
+    }
+
+    public function set catalogSeparator(value:String) : void
+    {
+        var oldValue:String = _internal_catalogSeparator;
+        if (oldValue !== value)
+        {
+            _internal_catalogSeparator = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "catalogSeparator", oldValue, _internal_catalogSeparator));
         }
     }
 
@@ -708,16 +708,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set JDBCMajorVersion(value:int) : void
-    {
-        var oldValue:int = _internal_JDBCMajorVersion;
-        if (oldValue !== value)
-        {
-            _internal_JDBCMajorVersion = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "JDBCMajorVersion", oldValue, _internal_JDBCMajorVersion));
-        }
-    }
-
     public function set searchStringEscape(value:String) : void
     {
         var oldValue:String = _internal_searchStringEscape;
@@ -725,6 +715,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_searchStringEscape = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "searchStringEscape", oldValue, _internal_searchStringEscape));
+        }
+    }
+
+    public function set JDBCMajorVersion(value:int) : void
+    {
+        var oldValue:int = _internal_JDBCMajorVersion;
+        if (oldValue !== value)
+        {
+            _internal_JDBCMajorVersion = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "JDBCMajorVersion", oldValue, _internal_JDBCMajorVersion));
         }
     }
 
@@ -748,16 +748,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set maxTableNameLength(value:int) : void
-    {
-        var oldValue:int = _internal_maxTableNameLength;
-        if (oldValue !== value)
-        {
-            _internal_maxTableNameLength = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxTableNameLength", oldValue, _internal_maxTableNameLength));
-        }
-    }
-
     public function set maxTablesInSelect(value:int) : void
     {
         var oldValue:int = _internal_maxTablesInSelect;
@@ -765,6 +755,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_maxTablesInSelect = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxTablesInSelect", oldValue, _internal_maxTablesInSelect));
+        }
+    }
+
+    public function set maxTableNameLength(value:int) : void
+    {
+        var oldValue:int = _internal_maxTableNameLength;
+        if (oldValue !== value)
+        {
+            _internal_maxTableNameLength = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxTableNameLength", oldValue, _internal_maxTableNameLength));
         }
     }
 
@@ -858,16 +858,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set maxConnections(value:int) : void
-    {
-        var oldValue:int = _internal_maxConnections;
-        if (oldValue !== value)
-        {
-            _internal_maxConnections = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxConnections", oldValue, _internal_maxConnections));
-        }
-    }
-
     public function set schemas(value:valueObjects.ResultSet) : void
     {
         var oldValue:valueObjects.ResultSet = _internal_schemas;
@@ -875,6 +865,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_schemas = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "schemas", oldValue, _internal_schemas));
+        }
+    }
+
+    public function set maxConnections(value:int) : void
+    {
+        var oldValue:int = _internal_maxConnections;
+        if (oldValue !== value)
+        {
+            _internal_maxConnections = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxConnections", oldValue, _internal_maxConnections));
         }
     }
 

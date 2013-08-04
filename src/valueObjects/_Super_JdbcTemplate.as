@@ -41,7 +41,6 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
 
     model_internal static function initRemoteClassAliasAllRelated() : void
     {
-        valueObjects.SQLExceptionTranslator.initRemoteClassAliasSingleChild();
         valueObjects.DataSource.initRemoteClassAliasSingleChild();
         valueObjects.Connection.initRemoteClassAliasSingleChild();
         valueObjects.SQLWarning.initRemoteClassAliasSingleChild();
@@ -50,6 +49,7 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         valueObjects.SQLException.initRemoteClassAliasSingleChild();
         valueObjects.DatabaseMetaData.initRemoteClassAliasSingleChild();
         valueObjects.ResultSet.initRemoteClassAliasSingleChild();
+        valueObjects.SQLExceptionTranslator.initRemoteClassAliasSingleChild();
         valueObjects.NativeJdbcExtractor.initRemoteClassAliasSingleChild();
     }
 
@@ -59,9 +59,9 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
      * properties
      */
     private var _internal_fetchSize : int;
-    private var _internal_exceptionTranslator : valueObjects.SQLExceptionTranslator;
     private var _internal_dataSource : valueObjects.DataSource;
     private var _internal_lazyInit : Boolean;
+    private var _internal_exceptionTranslator : valueObjects.SQLExceptionTranslator;
     private var _internal_ignoreWarnings : Boolean;
     private var _internal_resultsMapCaseInsensitive : Boolean;
     private var _internal_queryTimeout : int;
@@ -98,12 +98,6 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     }
 
     [Bindable(event="propertyChange")]
-    public function get exceptionTranslator() : valueObjects.SQLExceptionTranslator
-    {
-        return _internal_exceptionTranslator;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get dataSource() : valueObjects.DataSource
     {
         return _internal_dataSource;
@@ -113,6 +107,12 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     public function get lazyInit() : Boolean
     {
         return _internal_lazyInit;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get exceptionTranslator() : valueObjects.SQLExceptionTranslator
+    {
+        return _internal_exceptionTranslator;
     }
 
     [Bindable(event="propertyChange")]
@@ -165,16 +165,6 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         }
     }
 
-    public function set exceptionTranslator(value:valueObjects.SQLExceptionTranslator) : void
-    {
-        var oldValue:valueObjects.SQLExceptionTranslator = _internal_exceptionTranslator;
-        if (oldValue !== value)
-        {
-            _internal_exceptionTranslator = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exceptionTranslator", oldValue, _internal_exceptionTranslator));
-        }
-    }
-
     public function set dataSource(value:valueObjects.DataSource) : void
     {
         var oldValue:valueObjects.DataSource = _internal_dataSource;
@@ -192,6 +182,16 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         {
             _internal_lazyInit = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lazyInit", oldValue, _internal_lazyInit));
+        }
+    }
+
+    public function set exceptionTranslator(value:valueObjects.SQLExceptionTranslator) : void
+    {
+        var oldValue:valueObjects.SQLExceptionTranslator = _internal_exceptionTranslator;
+        if (oldValue !== value)
+        {
+            _internal_exceptionTranslator = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exceptionTranslator", oldValue, _internal_exceptionTranslator));
         }
     }
 

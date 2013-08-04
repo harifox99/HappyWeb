@@ -20,12 +20,12 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("rsafs", "umcsent", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "year", "permitnsa", "cpi", "unrate", "m1sl", "gs3m", "indpro", "tb3ms", "mzmsl", "awotman", "gs10", "spHigh", "awhman", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "cfp3m", "dgOrder", "tcu");
+    model_internal static var allProperties:Array = new Array("umcsent", "rsafs", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "permitnsa", "year", "cpi", "unrate", "m1sl", "indpro", "gs3m", "tb3ms", "mzmsl", "gs10", "awotman", "awhman", "spHigh", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "dgOrder", "tcu", "cfp3m");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("rsafs", "umcsent", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "year", "permitnsa", "cpi", "unrate", "m1sl", "gs3m", "indpro", "tb3ms", "mzmsl", "awotman", "gs10", "spHigh", "awhman", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "cfp3m", "dgOrder", "tcu");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("umcsent", "rsafs", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "permitnsa", "year", "cpi", "unrate", "m1sl", "indpro", "gs3m", "tb3ms", "mzmsl", "gs10", "awotman", "awhman", "spHigh", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "dgOrder", "tcu", "cfp3m");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("rsafs", "umcsent", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "year", "permitnsa", "cpi", "unrate", "m1sl", "gs3m", "indpro", "tb3ms", "mzmsl", "awotman", "gs10", "spHigh", "awhman", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "cfp3m", "dgOrder", "tcu");
+    model_internal static var dataProperties:Array = new Array("umcsent", "rsafs", "houst", "indproYoy", "date", "tcuRate", "isRatio", "crb", "sp500", "businv", "spClose", "permitnsa", "year", "cpi", "unrate", "m1sl", "indpro", "gs3m", "tb3ms", "mzmsl", "gs10", "awotman", "awhman", "spHigh", "neworder", "nfp", "baa", "payems", "rsxfs", "yearMonth", "spOpen", "spLow", "icsa", "dgOrder", "tcu", "cfp3m");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -44,8 +44,8 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
         {
             // depenents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["rsafs"] = new Array();
             model_internal::dependentsOnMap["umcsent"] = new Array();
+            model_internal::dependentsOnMap["rsafs"] = new Array();
             model_internal::dependentsOnMap["houst"] = new Array();
             model_internal::dependentsOnMap["indproYoy"] = new Array();
             model_internal::dependentsOnMap["date"] = new Array();
@@ -55,19 +55,19 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
             model_internal::dependentsOnMap["sp500"] = new Array();
             model_internal::dependentsOnMap["businv"] = new Array();
             model_internal::dependentsOnMap["spClose"] = new Array();
-            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["permitnsa"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["cpi"] = new Array();
             model_internal::dependentsOnMap["unrate"] = new Array();
             model_internal::dependentsOnMap["m1sl"] = new Array();
-            model_internal::dependentsOnMap["gs3m"] = new Array();
             model_internal::dependentsOnMap["indpro"] = new Array();
+            model_internal::dependentsOnMap["gs3m"] = new Array();
             model_internal::dependentsOnMap["tb3ms"] = new Array();
             model_internal::dependentsOnMap["mzmsl"] = new Array();
-            model_internal::dependentsOnMap["awotman"] = new Array();
             model_internal::dependentsOnMap["gs10"] = new Array();
-            model_internal::dependentsOnMap["spHigh"] = new Array();
+            model_internal::dependentsOnMap["awotman"] = new Array();
             model_internal::dependentsOnMap["awhman"] = new Array();
+            model_internal::dependentsOnMap["spHigh"] = new Array();
             model_internal::dependentsOnMap["neworder"] = new Array();
             model_internal::dependentsOnMap["nfp"] = new Array();
             model_internal::dependentsOnMap["baa"] = new Array();
@@ -77,9 +77,9 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
             model_internal::dependentsOnMap["spOpen"] = new Array();
             model_internal::dependentsOnMap["spLow"] = new Array();
             model_internal::dependentsOnMap["icsa"] = new Array();
-            model_internal::dependentsOnMap["cfp3m"] = new Array();
             model_internal::dependentsOnMap["dgOrder"] = new Array();
             model_internal::dependentsOnMap["tcu"] = new Array();
+            model_internal::dependentsOnMap["cfp3m"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object()
@@ -295,13 +295,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isRsafsAvailable():Boolean
+    public function get isUmcsentAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isUmcsentAvailable():Boolean
+    public function get isRsafsAvailable():Boolean
     {
         return true;
     }
@@ -361,13 +361,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
+    public function get isPermitnsaAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPermitnsaAvailable():Boolean
+    public function get isYearAvailable():Boolean
     {
         return true;
     }
@@ -391,13 +391,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isGs3mAvailable():Boolean
+    public function get isIndproAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isIndproAvailable():Boolean
+    public function get isGs3mAvailable():Boolean
     {
         return true;
     }
@@ -415,25 +415,25 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAwotmanAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isGs10Available():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSpHighAvailable():Boolean
+    public function get isAwotmanAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isAwhmanAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSpHighAvailable():Boolean
     {
         return true;
     }
@@ -493,12 +493,6 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCfp3mAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isDgOrderAvailable():Boolean
     {
         return true;
@@ -506,6 +500,12 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
 
     [Bindable(event="propertyChange")]
     public function get isTcuAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isCfp3mAvailable():Boolean
     {
         return true;
     }
@@ -521,13 +521,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get rsafsStyle():com.adobe.fiber.styles.Style
+    public function get umcsentStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get umcsentStyle():com.adobe.fiber.styles.Style
+    public function get rsafsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -587,13 +587,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
+    public function get permitnsaStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get permitnsaStyle():com.adobe.fiber.styles.Style
+    public function get yearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -617,13 +617,13 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get gs3mStyle():com.adobe.fiber.styles.Style
+    public function get indproStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get indproStyle():com.adobe.fiber.styles.Style
+    public function get gs3mStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -641,25 +641,25 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get awotmanStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get gs10Style():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get spHighStyle():com.adobe.fiber.styles.Style
+    public function get awotmanStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get awhmanStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get spHighStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -719,12 +719,6 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get cfp3mStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get dgOrderStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -732,6 +726,12 @@ internal class _AmericanMacroPantherEntityEntityMetadata extends com.adobe.fiber
 
     [Bindable(event="propertyChange")]   
     public function get tcuStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get cfp3mStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -48,8 +48,8 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     private var _internal_quickRatio : Number;
     private var _internal_seasons : String;
     private var _internal_specialRatio : Number;
-    private var _internal_currentRatio : Number;
     private var _internal_year : String;
+    private var _internal_currentRatio : Number;
     private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
@@ -95,15 +95,15 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     }
 
     [Bindable(event="propertyChange")]
-    public function get currentRatio() : Number
-    {
-        return _internal_currentRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get currentRatio() : Number
+    {
+        return _internal_currentRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -146,16 +146,6 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
         }
     }
 
-    public function set currentRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_currentRatio;
-        if (isNaN(_internal_currentRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_currentRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "currentRatio", oldValue, _internal_currentRatio));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -163,6 +153,16 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set currentRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_currentRatio;
+        if (isNaN(_internal_currentRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_currentRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "currentRatio", oldValue, _internal_currentRatio));
         }
     }
 

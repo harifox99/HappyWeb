@@ -50,8 +50,8 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     private var _internal_spHigh : String;
     private var _internal_date : String;
     private var _internal_production : String;
-    private var _internal_yearMonth : Date;
     private var _internal_pmi : String;
+    private var _internal_yearMonth : Date;
     private var _internal_inventories : String;
     private var _internal_spOpen : String;
     private var _internal_spLow : String;
@@ -112,15 +112,15 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get yearMonth() : Date
-    {
-        return _internal_yearMonth;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get pmi() : String
     {
         return _internal_pmi;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get yearMonth() : Date
+    {
+        return _internal_yearMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -213,16 +213,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set yearMonth(value:Date) : void
-    {
-        var oldValue:Date = _internal_yearMonth;
-        if (oldValue !== value)
-        {
-            _internal_yearMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
-        }
-    }
-
     public function set pmi(value:String) : void
     {
         var oldValue:String = _internal_pmi;
@@ -230,6 +220,16 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_pmi = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
+        }
+    }
+
+    public function set yearMonth(value:Date) : void
+    {
+        var oldValue:Date = _internal_yearMonth;
+        if (oldValue !== value)
+        {
+            _internal_yearMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
         }
     }
 

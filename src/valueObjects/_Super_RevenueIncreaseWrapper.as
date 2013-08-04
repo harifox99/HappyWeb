@@ -45,16 +45,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     /**
      * properties
      */
-    private var _internal_highIndex : String;
     private var _internal_lowIndex : String;
+    private var _internal_highIndex : String;
+    private var _internal_momRevenue : Number;
     private var _internal_turnoverRatio : Number;
     private var _internal_yearMonth : String;
-    private var _internal_momRevenue : Number;
     private var _internal_openIndex : String;
     private var _internal_closeIndex : String;
+    private var _internal_accumulation : Number;
     private var _internal_accumulationOneYear : Number;
     private var _internal_yoyRevenue : Number;
-    private var _internal_accumulation : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -81,15 +81,21 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
      */
 
     [Bindable(event="propertyChange")]
+    public function get lowIndex() : String
+    {
+        return _internal_lowIndex;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get highIndex() : String
     {
         return _internal_highIndex;
     }
 
     [Bindable(event="propertyChange")]
-    public function get lowIndex() : String
+    public function get momRevenue() : Number
     {
-        return _internal_lowIndex;
+        return _internal_momRevenue;
     }
 
     [Bindable(event="propertyChange")]
@@ -105,12 +111,6 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get momRevenue() : Number
-    {
-        return _internal_momRevenue;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get openIndex() : String
     {
         return _internal_openIndex;
@@ -120,6 +120,12 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     public function get closeIndex() : String
     {
         return _internal_closeIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get accumulation() : Number
+    {
+        return _internal_accumulation;
     }
 
     [Bindable(event="propertyChange")]
@@ -134,15 +140,19 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         return _internal_yoyRevenue;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get accumulation() : Number
-    {
-        return _internal_accumulation;
-    }
-
     /**
      * data property setters
      */
+
+    public function set lowIndex(value:String) : void
+    {
+        var oldValue:String = _internal_lowIndex;
+        if (oldValue !== value)
+        {
+            _internal_lowIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowIndex", oldValue, _internal_lowIndex));
+        }
+    }
 
     public function set highIndex(value:String) : void
     {
@@ -154,13 +164,13 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set lowIndex(value:String) : void
+    public function set momRevenue(value:Number) : void
     {
-        var oldValue:String = _internal_lowIndex;
-        if (oldValue !== value)
+        var oldValue:Number = _internal_momRevenue;
+        if (isNaN(_internal_momRevenue) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_lowIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowIndex", oldValue, _internal_lowIndex));
+            _internal_momRevenue = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momRevenue", oldValue, _internal_momRevenue));
         }
     }
 
@@ -184,16 +194,6 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set momRevenue(value:Number) : void
-    {
-        var oldValue:Number = _internal_momRevenue;
-        if (isNaN(_internal_momRevenue) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_momRevenue = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momRevenue", oldValue, _internal_momRevenue));
-        }
-    }
-
     public function set openIndex(value:String) : void
     {
         var oldValue:String = _internal_openIndex;
@@ -214,6 +214,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
+    public function set accumulation(value:Number) : void
+    {
+        var oldValue:Number = _internal_accumulation;
+        if (isNaN(_internal_accumulation) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_accumulation = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accumulation", oldValue, _internal_accumulation));
+        }
+    }
+
     public function set accumulationOneYear(value:Number) : void
     {
         var oldValue:Number = _internal_accumulationOneYear;
@@ -231,16 +241,6 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         {
             _internal_yoyRevenue = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yoyRevenue", oldValue, _internal_yoyRevenue));
-        }
-    }
-
-    public function set accumulation(value:Number) : void
-    {
-        var oldValue:Number = _internal_accumulation;
-        if (isNaN(_internal_accumulation) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_accumulation = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accumulation", oldValue, _internal_accumulation));
         }
     }
 
