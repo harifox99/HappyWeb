@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+
+	<fx:Script>
+		<![CDATA[
+			import mx.rpc.events.ResultEvent;
+			import mx.collections.*;
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			private var initYear:int;
+			[Bindable]
+			private var abnormalYear:int;
+			protected function roeAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+			}
+			
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = this.roeAnalysis.getDemandROEList(parseInt(this.totalYear.text), 
+				parseInt(this.demandYear.text), parseInt(this.roe.text));
+			}
+
+			protected function callresponder_resultHandler(event:ResultEvent):void
+			{
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var roeList:ArrayList;
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					if (i == 0)
+					{
+						//擷取第一筆資料的初始年份
+						roeList = new ArrayList();
+						this.initYear = parseInt(listData.getItemAt(i).year);
+						for (var k:int = 0; k < listData.getItemAt(i).roeList.length; k++)
+						{
+							if (k == 0)
+								roeList.addItem("年份/股票代碼");	
+							roeList.addItem(this.initYear++);	
+						}						
+						tableData.addItem(new TableWrapper(roeList));
+					}
+					roeList = new ArrayList();
+					for (var j:int = 0; j < listData.getItemAt(i).roeList.length; j++)
+					{
+						if (j == 0)
+						{
+							//第一個Column為股票代碼
+							roeList.addItem(listData.getItemAt(i).stockID);
+						}
+						roeList.addItem(listData.getItemAt(i).roeList[j]);
+					}
+					tableData.addItem(new TableWrapper(roeList));
+				}
+				
+			}
+
+		]]>
+	</fx:Script>
+
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<s:CallResponder id="response" result="callresponder_resultHandler(event)"/>
+		<services:RoeAnalysis id="roeAnalysis" activate="roeAnalysis_activateHandler(event)"/>
+	</fx:Declarations>
+	<mx:Panel title="連續年度ROE期望分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入期望符合年度" direction="horizontal" width="100%">
+				<s:TextInput id="demandYear" maxChars="4" width="65" text="8"/>
+				<mx:Label text="總年度"/>
+				<s:TextInput id="totalYear" maxChars="2" width="65" text="10"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入期望ROE(%)"/>
+				<s:TextInput id="roe" maxChars="6" width="65" text="15"/>
+				<mx:Spacer width="30"/>
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+				<mx:Label text="共"/>
+				<mx:Label text="{this.listData.length}"/>
+				<mx:Label text="筆"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200" height="2000">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText=""/>     
+					<mx:DataGridColumn dataField="c" headerText=""/>  
+					<mx:DataGridColumn dataField="d" headerText=""/>     
+					<mx:DataGridColumn dataField="e" headerText=""/>     
+					<mx:DataGridColumn dataField="f" headerText=""/>  
+					<mx:DataGridColumn dataField="g" headerText=""/>     
+					<mx:DataGridColumn dataField="h" headerText=""/>     
+					<mx:DataGridColumn dataField="i" headerText=""/>  
+					<mx:DataGridColumn dataField="j" headerText=""/>  
+					<mx:DataGridColumn dataField="k" headerText=""/>  
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
