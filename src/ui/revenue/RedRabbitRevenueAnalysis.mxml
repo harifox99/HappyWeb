@@ -21,6 +21,12 @@
 				listData = arrayList;
 			}
 
+
+			protected function clickHandler(event:MouseEvent):void
+			{
+				getRedRabbit();
+			}
+
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -29,6 +35,7 @@
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
 	<mx:Panel title="紅兔營收分析">
+		<mx:Button label="Refresh" click="clickHandler(event)"/>
 		<mx:DataGrid id="table" dataProvider="{this.listData}" width="1200" rowCount="100">
 			<mx:columns>
 				<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>
