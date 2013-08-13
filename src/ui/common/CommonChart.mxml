@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300">
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			[Bindable]
+			public var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			[Bindable]
+			public var field1:String;
+			[Bindable]
+			public var field2:String;
+			[Bindable]
+			public var field3:String;
+			[Bindable]
+			public var field4:String;
+			[Bindable]
+			public var name1:String;
+			[Bindable]
+			public var name2:String;
+			[Bindable]
+			public var name3:String;
+			[Bindable]
+			public var name4:String;
+			[Bindable]
+			public var max:Number;
+			[Bindable]
+			public var min:Number;
+			[Bindable]
+			public var maxAxis1:Number;
+			[Bindable]
+			public var minAxis1:Number;
+			[Bindable]
+			public var maxAxis2:Number;
+			[Bindable]
+			public var minAxis2:Number;
+			[Bindable]
+			public var maxAxis3:Number;
+			[Bindable]
+			public var minAxis3:Number;
+			[Bindable]
+			public var maxAxis4:Number;
+			[Bindable]
+			public var minAxis4:Number;
+			[Bindable]
+			public var title:String;
+			[Bindable]
+			public var textAreaString:String;
+			protected function seasonRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = true;
+			}
+			
+			protected function yearRadio_clickHandler(event:MouseEvent):void
+			{
+				this.season.enabled = false;
+			}
+			//計算Y軸座標範圍
+			public function calculateRange():void
+			{
+				var percentMax:Number;
+				var absoluteMax:Number;
+				var percentMin:Number;
+				var absoluteMin:Number;
+				absoluteMax = max + 5;
+				absoluteMin = min - 5;
+				percentMax = max * 1.5;
+				percentMin = min - max * 1.5;
+				if (absoluteMax > percentMax)
+				{
+					max = percentMax;
+				}
+				else
+				{
+					max = absoluteMax;
+				}
+				maxAxis1 = max;
+				maxAxis2 = max;
+				maxAxis3 = max;
+				maxAxis4 = max;
+				if (absoluteMin > percentMin)
+				{
+					min = absoluteMin;
+				}
+				else
+				{
+					min = percentMin;
+				}
+				minAxis1 = min;
+				minAxis2 = min;
+				minAxis3 = min;
+				minAxis4 = min;
+			}
+			public function setLeftAxis3(maximum:Number, minimum:Number):void
+			{
+				this.axis3.maximum = maximum;
+				this.axis3.minimum = minimum;
+				this.left.axis = this.axis3;
+			}
+			public function setLeftAxis2(maximum:Number, minimum:Number):void
+			{
+				this.axis2.maximum = maximum;
+				this.axis2.minimum = minimum;
+				this.left.axis = this.axis2;
+			}
+			public function setLeftAxis4(maximum:Number, minimum:Number):void
+			{
+				this.axis4.maximum = maximum;
+				this.axis4.minimum = minimum;
+				this.left.axis = this.axis4;
+			}
+			public function setTextArea():void
+			{
+				this.textArea.text = this.textAreaString;
+			}
+		]]>
+	</fx:Script>
+	<mx:Panel title="{this.title}">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
+				<s:TextInput id="year" maxChars="4" width="65" text="2002"/>
+				<mx:Label text=" ~ "/>
+				<s:TextInput id="season" maxChars="2" width="65" text="02"/>				
+				<mx:Spacer width="30"/>
+				<mx:Label text="請輸入股票代碼"/>
+				<s:TextInput id="stockID" maxChars="6" width="65" text="2002"/>
+				<mx:Spacer width="30"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="yearRadio"
+								label="年資料" click="yearRadio_clickHandler(event)"/>
+				<mx:RadioButton groupName="yearSeason" 
+								id="seasonRadio"
+								label="季資料" click="seasonRadio_clickHandler(event)" selected="true"/>
+				<mx:Spacer height="50"/>
+			</mx:FormItem>
+			
+			<mx:Spacer height="10"/>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText=""/>     
+					<mx:DataGridColumn dataField="c" headerText=""/>  
+					<mx:DataGridColumn dataField="d" headerText=""/>     
+					<mx:DataGridColumn dataField="e" headerText=""/>     
+					<mx:DataGridColumn dataField="f" headerText=""/>  
+					<mx:DataGridColumn dataField="g" headerText=""/>     
+					<mx:DataGridColumn dataField="h" headerText=""/>     
+					<mx:DataGridColumn dataField="i" headerText=""/>  
+				</mx:columns>   
+			</mx:DataGrid>
+			<mx:ColumnChart id="commomChart"
+							dataProvider="{this.listData}"
+							showDataTips="true"
+							height="100%"
+							width="1200" 
+							fontSize="15">
+				<mx:horizontalAxis>
+					<mx:CategoryAxis categoryField="year"/>
+				</mx:horizontalAxis>
+				<mx:verticalAxisRenderers>
+					<mx:AxisRenderer placement="left" axis="{axis1}" id="left"/>
+					<mx:AxisRenderer placement="right" axis="{axis2}" id="right"/>
+				</mx:verticalAxisRenderers>
+				<mx:series>
+					<mx:LineSeries id="chart1"
+								   xField="year"
+								   yField="{this.field1}"
+								   displayName="{this.name1}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis1" minimum="{this.minAxis1}" maximum="{this.maxAxis1}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="chart2"
+								   xField="year"
+								   yField="{this.field2}"
+								   displayName="{this.name2}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis2" minimum="{this.minAxis2}" maximum="{this.maxAxis2}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="chart3"
+								   xField="year"
+								   yField="{this.field3}"
+								   displayName="{this.name3}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis3" minimum="{this.minAxis3}" maximum="{this.maxAxis3}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="chart4"
+								   xField="year"
+								   yField="{this.field4}"
+								   displayName="{this.name4}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis4" minimum="{this.minAxis4}" maximum="{this.maxAxis4}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>			
+				</mx:series>
+			</mx:ColumnChart>
+			<mx:Legend dataProvider="{commomChart}" fontSize="15"/>
+		</mx:VBox>
+		<mx:VBox>
+			<s:TextArea id="textArea" width="1200" height="250"/>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
