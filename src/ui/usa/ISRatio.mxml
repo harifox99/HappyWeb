@@ -2,7 +2,7 @@
 <mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		   xmlns:s="library://ns.adobe.com/flex/spark" 
 		   xmlns:comp="ui.*"
-		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
 	<fx:Script>
 		<![CDATA[
 			import mx.controls.Alert;
@@ -35,7 +35,7 @@
 		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
-	<commom:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="1/存貨銷售比"  
+	<common:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="1/存貨銷售比"  
 							  field1="isRatio" title="存貨銷售比" width="100%" height="100%"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
 </mx:Module>
