@@ -2,7 +2,7 @@
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark"
 		 xmlns:comp="ui.*"
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
 	<fx:Declarations>
 		<s:CallResponder id="getLongTermInvestmentBySeasonResult" result="getLongTermInvestmentBySeasonResult_resultHandler(event)"/>
 		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
@@ -104,7 +104,7 @@
 
 		]]>
 	</fx:Script>
-	<commom:CommonChart id="commonChart" min="{this.rightMin}" max="{this.rightMax}" title="長期投資能力分析"
+	<common:CommonChart id="commonChart" min="{this.rightMin}" max="{this.rightMax}" title="長期投資能力分析"
 					  name1="長期投資佔總資產比率(%)" name3="長期資金佔固定資產比率(%)"
 					  field1="longTermTotalAssetRatio" field3="longTermCapitalRatio"/> 
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	

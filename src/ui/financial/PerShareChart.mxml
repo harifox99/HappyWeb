@@ -2,7 +2,7 @@
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark"
 		 xmlns:comp="ui.*"
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
 	<fx:Declarations>
 		<s:CallResponder id="getPerShareBySeasonResult" result="getPerShareBySeasonResult_resultHandler(event)"/>
 		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
@@ -111,7 +111,7 @@
 			}
 		]]>
 	</fx:Script>
-	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="每股營收盈餘分析"
+	<common:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="每股營收盈餘分析"
 						  name1="每股營收" name2="每股營業利益" name3="每股盈餘" 
 						  field1="revenuePerShare" field2="incomePerShare" field3="eps"/> 
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>

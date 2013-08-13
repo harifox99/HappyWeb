@@ -2,7 +2,7 @@
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark"
 		 xmlns:comp="ui.*"
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
 	<fx:Declarations>
 		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
 		<s:CallResponder id="getROEAnalysisBySeasonResult" result="getROEAnalysisBySeasonResult_resultHandler(event)"/>
@@ -115,7 +115,7 @@
 
 		]]>
 	</fx:Script>
-	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="ROE細部分析"
+	<common:CommonChart id="commonChart" min="{this.min}" max="{this.max}" title="ROE細部分析"
 					  name1="ROE" name2="純益率(%)" name3="總資產週轉率(%)" name4="權益乘數"
 					  field1="roe" field2="netProfitMargin" field3="totalAssetTurnover" field4="equityMultiplier"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	

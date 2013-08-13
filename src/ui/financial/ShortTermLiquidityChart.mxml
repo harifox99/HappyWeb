@@ -2,7 +2,7 @@
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark"
 		 xmlns:comp="ui.*"
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:commom="ui.commom.*">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
 	<fx:Declarations>
 		<s:CallResponder id="getShortTermLiquidityBySeasonResult" result="getShortTermLiquidityBySeasonResult_resultHandler(event)"/>
 		<services:FinanceUtil id="financeUtil" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
@@ -109,7 +109,7 @@
 
 		]]>
 	</fx:Script>
-	<commom:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="流動比(%)" name2="速動比(%)" name3="應收帳款及存貨佔總資產比率(%)" 
+	<common:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="流動比(%)" name2="速動比(%)" name3="應收帳款及存貨佔總資產比率(%)" 
 					  field1="currentRatio" field2="quickRatio" field3="specialRatio" title="短期償債指標"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
 </s:Group>
