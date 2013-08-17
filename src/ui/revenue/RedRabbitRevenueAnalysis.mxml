@@ -9,8 +9,28 @@
 			import mx.controls.Alert;
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
+			import mx.utils.*;
+			
+			import spark.events.IndexChangeEvent;
 			[Bindable]
-			private var listData:ArrayCollection;
+			private var displayData:ArrayCollection;
+			[Bindable]
+			private var originalData:ArrayCollection;
+			[Bindable]
+			private var type1:ArrayCollection = new ArrayCollection(
+										[{key:"-1", value:"-1"},
+										{key:"0", value:"0"},
+										{key:"1", value:"1"}]);
+			[Bindable]
+			private var type2:ArrayCollection = new ArrayCollection(
+										[{key:"-2", value:"-2"},
+										{key:"-1", value:"-1"},
+										{key:"0", value:"0"},
+										{key:"1", value:"1"},
+										{key:"2", value:"2"}]);
+		
+			[Bindable]
+			private var filterString:Array = new Array("0", "0", "0", "0", "0", "0", "0", "0", "0", "0");
 			protected function getRedRabbit():void
 			{
 				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit();
@@ -18,15 +38,99 @@
 			protected function getRedRabbitResult_resultHandler(event:ResultEvent):void
 			{
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
-				listData = arrayList;
+				originalData = arrayList;
+				//displayData = originalData;	
+				displayData = ObjectUtil.clone(originalData) as ArrayCollection;
 			}
-
 
 			protected function clickHandler(event:MouseEvent):void
 			{
 				getRedRabbit();
 			}
 
+			private function changeHandler(event:IndexChangeEvent, index:String):void
+			{
+				this.filterString[index] = event.currentTarget.selectedItem.key;
+				
+			}
+			
+			private function comboFunction(obj:Object):String
+			{
+				return obj.value;
+			}
+
+			protected function filterClickHandler(event:MouseEvent):void
+			{					
+				var buffer:ArrayCollection = ObjectUtil.clone(originalData) as ArrayCollection;
+				for (var index:int = 0; index < this.filterString.length; index++)
+				{
+					if (this.filterString[index] == 0)
+						continue;
+					else
+					{
+						buffer = this.filter(buffer, index, this.filterString[index]);
+					}
+				}
+				displayData = buffer;
+			}
+			private function filter(buffer:ArrayCollection, i:int, filter:String):ArrayCollection
+			{
+				var container:ArrayCollection = new ArrayCollection();
+				for (var j:int = 0; j < buffer.length; j++)
+				{
+					if (i == 0)
+					{
+						if (buffer.getItemAt(j).sixYearHigh == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}								
+					else if (i == 1)
+					{
+						if (buffer.getItemAt(j).oneYearHigh == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 2)
+					{
+						if (buffer.getItemAt(j).sixYearHighYoy == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 3)
+					{
+						if (buffer.getItemAt(j).sixYearHighYoyLastMonth == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 4)
+					{
+						if (buffer.getItemAt(j).sixYearAccumulationHigh == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 5)
+					{
+						if (buffer.getItemAt(j).sixYearAccumulationYoyHigh == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 6)
+					{
+						if (buffer.getItemAt(j).momGrow == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 7)
+					{
+						if (buffer.getItemAt(j).consecutive3MRevenueGrow == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 8)
+					{
+						if (buffer.getItemAt(j).consecutive3MYoyGrow == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+					else if (i == 9)
+					{
+						if (buffer.getItemAt(j).consecutive3MAccumuYoyGrow == this.filterString[i])
+							container.addItem(buffer.getItemAt(j));
+					}	
+				}
+				return container;
+			}
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -36,7 +140,70 @@
 	</fx:Declarations>
 	<mx:Panel title="紅兔營收分析">
 		<mx:Button label="Refresh" click="clickHandler(event)"/>
-		<mx:DataGrid id="table" dataProvider="{this.listData}" width="1200" rowCount="100">
+		<mx:Button label="Filter" click="filterClickHandler(event)"/>
+		<mx:HBox>
+			<mx:VBox>
+				<mx:Label text="創六年以來新高" width="250"/>
+				<s:ComboBox id="sixYearHighCombo" change="changeHandler(event, '0')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction"/>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="創一年以來新高"/>
+				<s:ComboBox id="oneYearHighCombo" change="changeHandler(event, '1')" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="創六年同期新高(2)與次高(1)" width="250"/>
+				<s:ComboBox id="sixYearHighYoyCombo" change="changeHandler(event, '2')" width="250" dataProvider="{this.type2}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="上個月創六年內同期新高(2)與次高(1)" width="250"/>
+				<s:ComboBox id="sixYearHighYoyLastMonthCombo" change="changeHandler(event, '3')" width="250" dataProvider="{this.type2}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="過去一年累計營收創下六年新高"/>
+				<s:ComboBox id="sixYearAccumulationHighCombo" change="changeHandler(event, '4')" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+		</mx:HBox>		
+		<mx:HBox>		
+			<mx:VBox>
+				<mx:Label text="過去一年累計營收YoY創下六年新高" width="250"/>
+				<s:ComboBox id="sixYearAccumulationYoyHighCombo" change="changeHandler(event, '5')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="本月MoM>去年同期MoM"/>
+				<s:ComboBox id="momGrowCombo" change="changeHandler(event, '6')" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="連三月絕對營收成長" width="250"/>
+				<s:ComboBox id="consecutive3MRevenueGrowCombo" change="changeHandler(event, '7')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="連三月單月YoY成長" width="250"/>
+				<s:ComboBox id="consecutive3MYoyGrowCombo" change="changeHandler(event, '8')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+			<mx:VBox>
+				<mx:Label text="連三月累計YoY成長"/>
+				<s:ComboBox id="consecutive3MAccumuYoyGrowCombo" change="changeHandler(event, '9')" labelFunction="comboFunction">
+					
+				</s:ComboBox>
+			</mx:VBox>
+		</mx:HBox>		
+		<mx:DataGrid id="table" dataProvider="{this.displayData}" width="1200" rowCount="100">
 			<mx:columns>
 				<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>
 				<mx:DataGridColumn dataField="sixYearHigh" headerText="創六年以來新高"/>
@@ -53,4 +220,5 @@
 			</mx:columns>
 		</mx:DataGrid>
 	</mx:Panel>	
+	
 </mx:Module>
