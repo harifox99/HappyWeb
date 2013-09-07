@@ -74,7 +74,7 @@
 	<fx:Declarations>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 		<s:CallResponder id="response" result="callresponder_resultHandler(event)"/>
-		<services:RoeAnalysis id="roeAnalysis" activate="roeAnalysis_activateHandler(event)"/>
+		<services:RoeAnalysis id="roeAnalysis" activate="roeAnalysis_activateHandler(event)" showBusyCursor="true"/>
 	</fx:Declarations>
 	<mx:Panel title="連續年度ROE期望分析">		
 		<mx:VBox>
