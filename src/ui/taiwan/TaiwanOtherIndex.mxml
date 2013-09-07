@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 creationComplete="creationCompleteHandler(event)">
 	<fx:Declarations>
 		<s:CallResponder id="findListByDateResult" result="findAllListResult_resultHandler(event)"/>
 		<services:BuildMacroEconomicData id="buildMacroEconomicData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
@@ -27,6 +28,10 @@
 			private var min:String = "3";
 			[Bindable]
 			private var max:String = "15";
+			public function creationCompleteHandler(event:Event):void
+			{
+				overworkTimeChart.visible = false;
+			}
 			//按「送出」按紐		
 			protected function send_clickHandler(event:MouseEvent):void
 			{
