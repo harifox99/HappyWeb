@@ -111,10 +111,10 @@
 					if (minAccumulation > new Number(wrapper.accumulation))
 						minAccumulation = new Number(wrapper.accumulation);
 					//尋找年度累積營收最高比率與最低比率
-					if (maxAccumulation < new Number(wrapper.accumulationOneYear))
-						maxAccumulation = new Number(wrapper.accumulationOneYear);
-					if (minAccumulation > new Number(wrapper.accumulationOneYear))
-						minAccumulation = new Number(wrapper.accumulationOneYear);
+					if (maxAccumulationYear < new Number(wrapper.accumulationOneYear))
+						maxAccumulationYear = new Number(wrapper.accumulationOneYear);
+					if (minAccumulationYear > new Number(wrapper.accumulationOneYear))
+						minAccumulationYear = new Number(wrapper.accumulationOneYear);
 					//尋找營收MoM最高比率與最低比率
 					if (maxMoMRevenue < new Number(wrapper.momRevenue))
 						maxMoMRevenue = new Number(wrapper.momRevenue);
@@ -238,15 +238,16 @@
 			{
 				//找出所有比率數字之中最高的值，用來設定Y軸副座標最大值
 				revenueAxis.maximum = MAX_VALVE;
-				if (revenueAxis.maximum < this.maxTurnoverRatio)
+				if (revenueAxis.maximum < this.maxTurnoverRatio && this.turnoverRatioChart.visible == true)
 					revenueAxis.maximum = this.maxTurnoverRatio;
-				if (revenueAxis.maximum < this.maxAccumulation)
+				if (revenueAxis.maximum < this.maxAccumulation && this.accumulationYoY.visible == true)
 					revenueAxis.maximum = this.maxAccumulation;
+				/*
 				if (revenueAxis.maximum < this.maxMoMRevenue)
-					revenueAxis.maximum = this.maxMoMRevenue;
-				if (revenueAxis.maximum < this.maxYoYRevenue)
+					revenueAxis.maximum = this.maxMoMRevenue;*/
+				if (revenueAxis.maximum < this.maxYoYRevenue && this.yoy.visible == true)
 					revenueAxis.maximum = this.maxYoYRevenue;
-				if (revenueAxis.maximum < this.maxAccumulationYear)
+				if (revenueAxis.maximum < this.maxAccumulationYear && this.accumulationYear.visible == true)
 					revenueAxis.maximum = this.maxAccumulationYear;
 				//擴大最大值範圍
 				revenueAxis.maximum *= 1.2;
