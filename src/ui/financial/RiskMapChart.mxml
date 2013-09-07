@@ -8,7 +8,7 @@
 			import mx.collections.*;
 			import mx.controls.Alert;
 			import mx.rpc.events.ResultEvent;
-			
+			import org.bear.constant.*;
 			import org.bear.entity.TableWrapper;
 			[Bindable]
 			private var listData:ArrayCollection;
@@ -102,7 +102,7 @@
 		<mx:VBox>
 			<mx:Spacer height="10"/>
 			<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
-				<s:TextInput id="stockID" maxChars="4" width="65" text="2002"/>
+				<s:TextInput id="stockID" maxChars="4" width="65" text="{ConstVar.stockID}"/>
 				<mx:Spacer height="50"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
