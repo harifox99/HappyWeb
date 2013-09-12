@@ -44,7 +44,6 @@
 				journalEntity = new JournalEntity();
 				journalEntity.date = this.firstDate.text;
 				journalEntity.investment = investment.text;
-				journalEntity.serialNo = 1;
 				journalEntity.category = category.selectedIndex;
 				for (var i:int = 0; i < this.signal.length; i++)
 				{
@@ -53,7 +52,16 @@
 				}				
 				journalEntity.comment = comment.text;
 				journalEntity.status = "N";
-				journalEntity.transactionID = "";
+				if (this.transactionID == null)
+					journalEntity.transactionID = "";
+				else
+					journalEntity.transactionID = this.transactionID;
+				if (serialNo == 0)
+					journalEntity.serialNo = 1;
+				else
+				{
+					journalEntity.serialNo = ++serialNo;
+				}
 				insertJournalDataResult.token = updateJournalData.insertJournalData(journalEntity);
 				
 			}
@@ -78,9 +86,18 @@
 				if (this.isNew == true)
 					lastPage.visible = false;
 				else
-				{}
+					setOriginalData();
 			}
 			
+			public function setOriginalData():void
+			{
+				investment.text = this.journalEntity.investment;
+				comment.text = this.journalEntity.comment;
+				firstDate.text = this.journalEntity.date;
+				transactionID = this.journalEntity.transactionID;
+				serialNo = this.journalEntity.serialNo;
+				category.selectedIndex = this.journalEntity.category;
+			}
 			private function comboFunction(obj:Object):String
 			{
 				return obj.name;
@@ -141,6 +158,7 @@
 			}
 			public function setSignalData():void
 			{
+				this.setOriginalData();
 				var signal:Array = journalEntity.signal.split(",");				
 				if (this.signal != null)
 				{
@@ -182,13 +200,13 @@
 	</fx:Declarations>
 	<mx:Panel width="100%" title="{this.title}">
 		<mx:FormItem label="初次交易日期">
-			<mx:DateField id="firstDate" yearNavigationEnabled="true" text="{this.journalEntity.date}"/>
+			<mx:DateField id="firstDate" yearNavigationEnabled="true"/>
 		</mx:FormItem>
 		<mx:FormItem label="商品名稱">
-			<mx:TextInput id="investment" text="{this.journalEntity.investment}"/>
+			<mx:TextInput id="investment"/>
 		</mx:FormItem>
 		<mx:FormItem label="交易商品">
-			<s:ComboBox id="category" dataProvider="{this.approachList}" labelFunction="comboFunction" width="100" selectedIndex="{this.journalEntity.category}"/>
+			<s:ComboBox id="category" dataProvider="{this.approachList}" labelFunction="comboFunction" width="100"/>
 		</mx:FormItem>
 		<mx:FormItem label="交易法則">
 			<mx:Repeater id="checkBoxRepeater" dataProvider="{reasonList}" >
@@ -198,7 +216,7 @@
 			</mx:Repeater>
 		</mx:FormItem>
 		<mx:FormItem label="補充資訊">
-			<mx:TextArea id="comment" width="800" height="200" text="{this.journalEntity.comment}"/>
+			<mx:TextArea id="comment" width="800" height="200"/>
 		</mx:FormItem>
 		<mx:FormItem label="儲存日誌">
 			<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
