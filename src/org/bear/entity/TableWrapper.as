@@ -34,11 +34,16 @@ package org.bear.entity
 		public function TableWrapper(arrayList:ArrayList)
 		{
 			this._a = arrayList.getItemAt(0).toString();
-			this._b = arrayList.getItemAt(1).toString();
-			this._c = arrayList.getItemAt(2).toString();
-			this._d = arrayList.getItemAt(3).toString();
-			this._e = arrayList.getItemAt(4).toString();
-			this._f = arrayList.getItemAt(5).toString();
+			if (arrayList.length > 1)
+				this._b = arrayList.getItemAt(1).toString();
+			if (arrayList.length > 2)
+				this._c = arrayList.getItemAt(2).toString();
+			if (arrayList.length > 3)
+				this._d = arrayList.getItemAt(3).toString();
+			if (arrayList.length > 4)
+				this._e = arrayList.getItemAt(4).toString();
+			if (arrayList.length > 5)
+				this._f = arrayList.getItemAt(5).toString();
 			if (arrayList.length > 6)
 				this._g = arrayList.getItemAt(6).toString();			
 			if (arrayList.length > 7)
