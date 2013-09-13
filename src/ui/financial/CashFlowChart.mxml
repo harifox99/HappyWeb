@@ -135,7 +135,7 @@
 			<mx:FormItem label="請輸入年份與季節" direction="horizontal" width="100%">
 				<s:TextInput id="year" maxChars="4" width="65" text="{ConstVar.initYear}"/>
 				<mx:Label text=" ~ "/>
-				<s:TextInput id="season" maxChars="2" width="65" text="02"/>				
+				<s:TextInput id="season" maxChars="2" width="65" text="{ConstVar.season}"/>				
 				<mx:Spacer width="30"/>
 				<mx:Label text="請輸入股票代碼"/>
 				<s:TextInput id="stockID" maxChars="6" width="65" text="{ConstVar.stockID}"/>
