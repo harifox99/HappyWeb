@@ -87,7 +87,10 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				listData = arrayList;
-				this.convertData(listData);
+				if (listData.length < 1)
+					Alert.show('年資料不足，不足以分析', '年資料不足', mx.controls.Alert.OK);
+				else
+					this.convertData(listData);
 			}
 
 		]]>
