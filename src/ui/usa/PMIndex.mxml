@@ -10,9 +10,9 @@
 			[Bindable]
 			private var index:ArrayCollection;
 			[Bindable]
-			private var min:String = "22";
+			private var min:String = "-25";
 			[Bindable]
-			private var max:String = "72";
+			private var max:String = "25";
 			protected function send_clickHandler(event:MouseEvent):void
 			{
 				findListByDateResult.token = buildPmIndex.findListByDate(this.start.selectedDate, this.end.selectedDate);
@@ -23,6 +23,7 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
+				this.convert2MinusFifty();
 				textArea.text = "指數大於50表示擴張，小於50表示衰退！\n" +
 								"ISM製造業指數中，新訂單和供應商交貨速度是領先指標，生產和雇用狀況是同時指標，存貨則是落後指標，\n" +
 								"所以組合而成的ISM製造業指數會起起伏伏！ISM指數是以百分比來表示，以50%作為製造業景氣強弱的分界線，\n" + 
@@ -30,6 +31,18 @@
 
 			}
 			
+			protected function convert2MinusFifty():void
+			{
+				for (var i:int = 0; i < index.length; i++)
+				{
+					index[i].newOrders = index[i].newOrders - 50;
+					index[i].production = index[i].production - 50;
+					index[i].employment = index[i].employment - 50;
+					index[i].deliveries = index[i].deliveries - 50;
+					index[i].inventories = index[i].inventories - 50;
+					index[i].pmi = index[i].pmi - 50;										
+				}
+			}
 
 			protected function newOrders_clickHandler(event:MouseEvent):void
 			{
