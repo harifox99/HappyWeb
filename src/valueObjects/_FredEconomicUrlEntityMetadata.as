@@ -26,12 +26,15 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
     model_internal static var allAlwaysAvailableProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var guardedProperties:Array = new Array();
     model_internal static var dataProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "FredEconomicUrl";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_FredEconomicUrl;
@@ -42,7 +45,7 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["limit"] = new Array();
             model_internal::dependentsOnMap["observation_init"] = new Array();
@@ -52,8 +55,17 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
             model_internal::dependentsOnMap["file_type"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["limit"] = "String";
+        model_internal::propertyTypeMap["observation_init"] = "String";
+        model_internal::propertyTypeMap["observation_end"] = "String";
+        model_internal::propertyTypeMap["api_key"] = "String";
+        model_internal::propertyTypeMap["observation_start"] = "String";
+        model_internal::propertyTypeMap["file_type"] = "String";
 
         model_internal::_instance = value;
     }
@@ -83,6 +95,16 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -95,8 +117,8 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity FredEconomicUrl");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity FredEconomicUrl");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -114,9 +136,17 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity FredEconomicUrl");  
+            throw new Error(propertyName + " is not a collection property of entity FredEconomicUrl");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of FredEconomicUrl");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -136,9 +166,9 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity FredEconomicUrl");
+            throw new Error(propertyName + " is not a modifiable property of entity FredEconomicUrl");
         }
 
         model_internal::_instance[propertyName] = value;

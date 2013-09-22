@@ -20,18 +20,21 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "date", "transactionID", "investment");
+    model_internal static var allProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "transactionID", "date", "investment");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "date", "transactionID", "investment");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "transactionID", "date", "investment");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "date", "transactionID", "investment");
+    model_internal static var dataProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "transactionID", "date", "investment");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("serialNo", "category", "status", "signal", "comment", "transactionID", "date", "investment");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "JournalEntity";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_JournalEntity;
@@ -42,20 +45,31 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["serialNo"] = new Array();
             model_internal::dependentsOnMap["category"] = new Array();
             model_internal::dependentsOnMap["status"] = new Array();
             model_internal::dependentsOnMap["signal"] = new Array();
             model_internal::dependentsOnMap["comment"] = new Array();
-            model_internal::dependentsOnMap["date"] = new Array();
             model_internal::dependentsOnMap["transactionID"] = new Array();
+            model_internal::dependentsOnMap["date"] = new Array();
             model_internal::dependentsOnMap["investment"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["serialNo"] = "int";
+        model_internal::propertyTypeMap["category"] = "int";
+        model_internal::propertyTypeMap["status"] = "String";
+        model_internal::propertyTypeMap["signal"] = "String";
+        model_internal::propertyTypeMap["comment"] = "String";
+        model_internal::propertyTypeMap["transactionID"] = "String";
+        model_internal::propertyTypeMap["date"] = "String";
+        model_internal::propertyTypeMap["investment"] = "String";
 
         model_internal::_instance = value;
     }
@@ -85,6 +99,16 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -97,8 +121,8 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity JournalEntity");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity JournalEntity");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -116,9 +140,17 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity JournalEntity");  
+            throw new Error(propertyName + " is not a collection property of entity JournalEntity");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of JournalEntity");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -138,9 +170,9 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity JournalEntity");
+            throw new Error(propertyName + " is not a modifiable property of entity JournalEntity");
         }
 
         model_internal::_instance[propertyName] = value;
@@ -297,13 +329,13 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
     }
 
     [Bindable(event="propertyChange")]
-    public function get isDateAvailable():Boolean
+    public function get isTransactionIDAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isTransactionIDAvailable():Boolean
+    public function get isDateAvailable():Boolean
     {
         return true;
     }
@@ -355,13 +387,13 @@ internal class _JournalEntityEntityMetadata extends com.adobe.fiber.valueobjects
     }
 
     [Bindable(event="propertyChange")]   
-    public function get dateStyle():com.adobe.fiber.styles.Style
+    public function get transactionIDStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get transactionIDStyle():com.adobe.fiber.styles.Style
+    public function get dateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

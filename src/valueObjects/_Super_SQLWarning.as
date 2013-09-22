@@ -50,14 +50,26 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
     }
 
     model_internal var _dminternal_model : _SQLWarningEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
     private var _internal_SQLState : String;
     private var _internal_message : String;
-    private var _internal_localizedMessage : String;
     private var _internal_nextWarning : valueObjects.SQLWarning;
+    private var _internal_localizedMessage : String;
     private var _internal_cause : valueObjects.Throwable;
     private var _internal_errorCode : int;
     private var _internal_nextException : valueObjects.SQLException;
@@ -78,12 +90,12 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
     {
         _model = new _SQLWarningEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -99,15 +111,15 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
     }
 
     [Bindable(event="propertyChange")]
-    public function get localizedMessage() : String
-    {
-        return _internal_localizedMessage;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get nextWarning() : valueObjects.SQLWarning
     {
         return _internal_nextWarning;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get localizedMessage() : String
+    {
+        return _internal_localizedMessage;
     }
 
     [Bindable(event="propertyChange")]
@@ -134,8 +146,12 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
         return _internal_stackTrace;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set SQLState(value:String) : void
@@ -158,16 +174,6 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
         }
     }
 
-    public function set localizedMessage(value:String) : void
-    {
-        var oldValue:String = _internal_localizedMessage;
-        if (oldValue !== value)
-        {
-            _internal_localizedMessage = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "localizedMessage", oldValue, _internal_localizedMessage));
-        }
-    }
-
     public function set nextWarning(value:valueObjects.SQLWarning) : void
     {
         var oldValue:valueObjects.SQLWarning = _internal_nextWarning;
@@ -175,6 +181,16 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
         {
             _internal_nextWarning = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nextWarning", oldValue, _internal_nextWarning));
+        }
+    }
+
+    public function set localizedMessage(value:String) : void
+    {
+        var oldValue:String = _internal_localizedMessage;
+        if (oldValue !== value)
+        {
+            _internal_localizedMessage = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "localizedMessage", oldValue, _internal_localizedMessage));
         }
     }
 
@@ -221,6 +237,10 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
             {
                 _internal_stackTrace = new ArrayCollection(value);
             }
+            else if (value == null)
+            {
+                _internal_stackTrace = null;
+            }
             else
             {
                 throw new Error("value of stackTrace must be a collection");
@@ -230,7 +250,7 @@ public class _Super_SQLWarning extends flash.events.EventDispatcher implements c
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

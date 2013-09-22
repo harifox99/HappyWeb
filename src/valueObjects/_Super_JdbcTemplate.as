@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 import valueObjects.DataSource;
 import valueObjects.NativeJdbcExtractor;
@@ -54,13 +55,25 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     }
 
     model_internal var _dminternal_model : _JdbcTemplateEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
     private var _internal_fetchSize : int;
-    private var _internal_dataSource : valueObjects.DataSource;
     private var _internal_lazyInit : Boolean;
+    private var _internal_dataSource : valueObjects.DataSource;
     private var _internal_exceptionTranslator : valueObjects.SQLExceptionTranslator;
     private var _internal_ignoreWarnings : Boolean;
     private var _internal_resultsMapCaseInsensitive : Boolean;
@@ -83,12 +96,12 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     {
         _model = new _JdbcTemplateEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -98,15 +111,15 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     }
 
     [Bindable(event="propertyChange")]
-    public function get dataSource() : valueObjects.DataSource
-    {
-        return _internal_dataSource;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get lazyInit() : Boolean
     {
         return _internal_lazyInit;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get dataSource() : valueObjects.DataSource
+    {
+        return _internal_dataSource;
     }
 
     [Bindable(event="propertyChange")]
@@ -151,8 +164,12 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         return _internal_nativeJdbcExtractor;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set fetchSize(value:int) : void
@@ -165,16 +182,6 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         }
     }
 
-    public function set dataSource(value:valueObjects.DataSource) : void
-    {
-        var oldValue:valueObjects.DataSource = _internal_dataSource;
-        if (oldValue !== value)
-        {
-            _internal_dataSource = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dataSource", oldValue, _internal_dataSource));
-        }
-    }
-
     public function set lazyInit(value:Boolean) : void
     {
         var oldValue:Boolean = _internal_lazyInit;
@@ -182,6 +189,16 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
         {
             _internal_lazyInit = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lazyInit", oldValue, _internal_lazyInit));
+        }
+    }
+
+    public function set dataSource(value:valueObjects.DataSource) : void
+    {
+        var oldValue:valueObjects.DataSource = _internal_dataSource;
+        if (oldValue !== value)
+        {
+            _internal_dataSource = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dataSource", oldValue, _internal_dataSource));
         }
     }
 
@@ -256,7 +273,7 @@ public class _Super_JdbcTemplate extends flash.events.EventDispatcher implements
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

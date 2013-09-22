@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 import valueObjects.ResultSetMetaData;
 import valueObjects.SQLWarning;
@@ -53,6 +54,18 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
     }
 
     model_internal var _dminternal_model : _ResultSetEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -69,8 +82,8 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
     private var _internal_afterLast : Boolean;
     private var _internal_concurrency : int;
     private var _internal_closed : Boolean;
-    private var _internal_warnings : valueObjects.SQLWarning;
     private var _internal_first : Boolean;
+    private var _internal_warnings : valueObjects.SQLWarning;
     private var _internal_metaData : valueObjects.ResultSetMetaData;
 
     private static var emptyArray:Array = new Array();
@@ -87,12 +100,12 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
     {
         _model = new _ResultSetEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -168,15 +181,15 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
     }
 
     [Bindable(event="propertyChange")]
-    public function get warnings() : valueObjects.SQLWarning
-    {
-        return _internal_warnings;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get first() : Boolean
     {
         return _internal_first;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get warnings() : valueObjects.SQLWarning
+    {
+        return _internal_warnings;
     }
 
     [Bindable(event="propertyChange")]
@@ -185,8 +198,12 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
         return _internal_metaData;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set fetchSize(value:int) : void
@@ -309,16 +326,6 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
         }
     }
 
-    public function set warnings(value:valueObjects.SQLWarning) : void
-    {
-        var oldValue:valueObjects.SQLWarning = _internal_warnings;
-        if (oldValue !== value)
-        {
-            _internal_warnings = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "warnings", oldValue, _internal_warnings));
-        }
-    }
-
     public function set first(value:Boolean) : void
     {
         var oldValue:Boolean = _internal_first;
@@ -326,6 +333,16 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
         {
             _internal_first = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "first", oldValue, _internal_first));
+        }
+    }
+
+    public function set warnings(value:valueObjects.SQLWarning) : void
+    {
+        var oldValue:valueObjects.SQLWarning = _internal_warnings;
+        if (oldValue !== value)
+        {
+            _internal_warnings = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "warnings", oldValue, _internal_warnings));
         }
     }
 
@@ -340,7 +357,7 @@ public class _Super_ResultSet extends flash.events.EventDispatcher implements co
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

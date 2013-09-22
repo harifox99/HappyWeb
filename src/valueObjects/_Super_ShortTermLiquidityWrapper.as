@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,6 +42,18 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     }
 
     model_internal var _dminternal_model : _ShortTermLiquidityWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -48,8 +61,8 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     private var _internal_quickRatio : Number;
     private var _internal_seasons : String;
     private var _internal_specialRatio : Number;
-    private var _internal_year : String;
     private var _internal_currentRatio : Number;
+    private var _internal_year : String;
     private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
@@ -68,12 +81,12 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     {
         _model = new _ShortTermLiquidityWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -95,15 +108,15 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     }
 
     [Bindable(event="propertyChange")]
-    public function get year() : String
-    {
-        return _internal_year;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get currentRatio() : Number
     {
         return _internal_currentRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
     }
 
     [Bindable(event="propertyChange")]
@@ -112,8 +125,12 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
         return _internal_stockID;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set quickRatio(value:Number) : void
@@ -146,16 +163,6 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
         }
     }
 
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
-        }
-    }
-
     public function set currentRatio(value:Number) : void
     {
         var oldValue:Number = _internal_currentRatio;
@@ -163,6 +170,16 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
         {
             _internal_currentRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "currentRatio", oldValue, _internal_currentRatio));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
         }
     }
 
@@ -177,7 +194,7 @@ public class _Super_ShortTermLiquidityWrapper extends flash.events.EventDispatch
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

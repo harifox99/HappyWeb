@@ -9,7 +9,9 @@ import com.adobe.fiber.styles.Style;
 import com.adobe.fiber.valueobjects.AbstractEntityMetadata;
 import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
 import com.adobe.fiber.valueobjects.IPropertyIterator;
+import mx.collections.ArrayCollection;
 import valueObjects.StackTraceElement;
+import valueObjects.Throwable;
 import com.adobe.fiber.core.model_internal;
 import com.adobe.fiber.valueobjects.IModelType;
 import mx.events.PropertyChangeEvent;
@@ -27,12 +29,15 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
     model_internal static var allAlwaysAvailableProperties:Array = new Array("message", "localizedMessage", "cause", "stackTrace");
     model_internal static var guardedProperties:Array = new Array();
     model_internal static var dataProperties:Array = new Array("message", "localizedMessage", "cause", "stackTrace");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("message", "localizedMessage", "cause", "stackTrace");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array("stackTrace");
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "Throwable";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_Throwable;
@@ -43,7 +48,7 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["message"] = new Array();
             model_internal::dependentsOnMap["localizedMessage"] = new Array();
@@ -51,9 +56,16 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
             model_internal::dependentsOnMap["stackTrace"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
             model_internal::collectionBaseMap["stackTrace"] = "valueObjects.StackTraceElement";
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["message"] = "String";
+        model_internal::propertyTypeMap["localizedMessage"] = "String";
+        model_internal::propertyTypeMap["cause"] = "valueObjects.Throwable";
+        model_internal::propertyTypeMap["stackTrace"] = "ArrayCollection";
 
         model_internal::_instance = value;
     }
@@ -83,6 +95,16 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -95,8 +117,8 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity Throwable");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity Throwable");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -114,9 +136,17 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity Throwable");  
+            throw new Error(propertyName + " is not a collection property of entity Throwable");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of Throwable");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -136,9 +166,9 @@ internal class _ThrowableEntityMetadata extends com.adobe.fiber.valueobjects.Abs
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity Throwable");
+            throw new Error(propertyName + " is not a modifiable property of entity Throwable");
         }
 
         model_internal::_instance[propertyName] = value;

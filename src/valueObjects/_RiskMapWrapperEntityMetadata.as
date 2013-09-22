@@ -26,12 +26,15 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     model_internal static var allAlwaysAvailableProperties:Array = new Array("maxKn", "reinvestmentRate", "minKn", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var guardedProperties:Array = new Array();
     model_internal static var dataProperties:Array = new Array("maxKn", "reinvestmentRate", "minKn", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("maxKn", "reinvestmentRate", "minKn", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "RiskMapWrapper";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_RiskMapWrapper;
@@ -42,7 +45,7 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["maxKn"] = new Array();
             model_internal::dependentsOnMap["reinvestmentRate"] = new Array();
@@ -61,8 +64,26 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
             model_internal::dependentsOnMap["minPrice"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["maxKn"] = "Number";
+        model_internal::propertyTypeMap["reinvestmentRate"] = "Number";
+        model_internal::propertyTypeMap["minKn"] = "Number";
+        model_internal::propertyTypeMap["maxPbr"] = "Number";
+        model_internal::propertyTypeMap["maxPrice"] = "Number";
+        model_internal::propertyTypeMap["minPbr"] = "Number";
+        model_internal::propertyTypeMap["kn"] = "Number";
+        model_internal::propertyTypeMap["averagePrice"] = "Number";
+        model_internal::propertyTypeMap["seasons"] = "String";
+        model_internal::propertyTypeMap["pbr"] = "Number";
+        model_internal::propertyTypeMap["nav"] = "Number";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["roe"] = "Number";
+        model_internal::propertyTypeMap["stockID"] = "String";
+        model_internal::propertyTypeMap["minPrice"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -92,6 +113,16 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -104,8 +135,8 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity RiskMapWrapper");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity RiskMapWrapper");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -123,9 +154,17 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity RiskMapWrapper");  
+            throw new Error(propertyName + " is not a collection property of entity RiskMapWrapper");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of RiskMapWrapper");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -145,9 +184,9 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity RiskMapWrapper");
+            throw new Error(propertyName + " is not a modifiable property of entity RiskMapWrapper");
         }
 
         model_internal::_instance[propertyName] = value;

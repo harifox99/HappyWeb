@@ -42,6 +42,18 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     }
 
     model_internal var _dminternal_model : _RoeYearWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -65,12 +77,12 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     {
         _model = new _RoeYearWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -97,8 +109,12 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         return _internal_stockID;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set roeList(value:*) : void
@@ -113,6 +129,10 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
             else if (value is Array)
             {
                 _internal_roeList = new ArrayCollection(value);
+            }
+            else if (value == null)
+            {
+                _internal_roeList = null;
             }
             else
             {
@@ -153,7 +173,7 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

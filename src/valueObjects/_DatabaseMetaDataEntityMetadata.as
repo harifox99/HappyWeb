@@ -9,6 +9,8 @@ import com.adobe.fiber.styles.Style;
 import com.adobe.fiber.valueobjects.AbstractEntityMetadata;
 import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
 import com.adobe.fiber.valueobjects.IPropertyIterator;
+import valueObjects.Connection;
+import valueObjects.ResultSet;
 import com.adobe.fiber.core.model_internal;
 import com.adobe.fiber.valueobjects.IModelType;
 import mx.events.PropertyChangeEvent;
@@ -20,18 +22,21 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "databaseProductVersion", "catalogAtStart", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "schemas", "maxConnections", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
+    model_internal static var allProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "catalogAtStart", "databaseProductVersion", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "maxConnections", "schemas", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "databaseProductVersion", "catalogAtStart", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "schemas", "maxConnections", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "catalogAtStart", "databaseProductVersion", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "maxConnections", "schemas", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "databaseProductVersion", "catalogAtStart", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "schemas", "maxConnections", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
+    model_internal static var dataProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "catalogAtStart", "databaseProductVersion", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "maxConnections", "schemas", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("databaseProductName", "defaultTransactionIsolation", "maxCursorNameLength", "SQLStateType", "typeInfo", "maxStatements", "userName", "driverName", "maxCatalogNameLength", "catalogAtStart", "databaseProductVersion", "catalogSeparator", "driverMajorVersion", "connection", "SQLKeywords", "timeDateFunctions", "maxBinaryLiteralLength", "extraNameCharacters", "maxColumnsInIndex", "databaseMajorVersion", "maxColumnNameLength", "procedureTerm", "catalogTerm", "JDBCMinorVersion", "searchStringEscape", "JDBCMajorVersion", "databaseMinorVersion", "maxProcedureNameLength", "maxTablesInSelect", "maxTableNameLength", "driverMinorVersion", "maxCharLiteralLength", "maxIndexLength", "maxColumnsInOrderBy", "stringFunctions", "maxRowSize", "URL", "clientInfoProperties", "maxStatementLength", "maxConnections", "schemas", "maxUserNameLength", "rowIdLifetime", "resultSetHoldability", "schemaTerm", "driverVersion", "maxSchemaNameLength", "identifierQuoteString", "maxColumnsInSelect", "systemFunctions", "maxColumnsInGroupBy", "readOnly", "tableTypes", "numericFunctions", "catalogs", "maxColumnsInTable");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "DatabaseMetaData";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_DatabaseMetaData;
@@ -42,7 +47,7 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["databaseProductName"] = new Array();
             model_internal::dependentsOnMap["defaultTransactionIsolation"] = new Array();
@@ -53,8 +58,8 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
             model_internal::dependentsOnMap["userName"] = new Array();
             model_internal::dependentsOnMap["driverName"] = new Array();
             model_internal::dependentsOnMap["maxCatalogNameLength"] = new Array();
-            model_internal::dependentsOnMap["databaseProductVersion"] = new Array();
             model_internal::dependentsOnMap["catalogAtStart"] = new Array();
+            model_internal::dependentsOnMap["databaseProductVersion"] = new Array();
             model_internal::dependentsOnMap["catalogSeparator"] = new Array();
             model_internal::dependentsOnMap["driverMajorVersion"] = new Array();
             model_internal::dependentsOnMap["connection"] = new Array();
@@ -83,8 +88,8 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
             model_internal::dependentsOnMap["URL"] = new Array();
             model_internal::dependentsOnMap["clientInfoProperties"] = new Array();
             model_internal::dependentsOnMap["maxStatementLength"] = new Array();
-            model_internal::dependentsOnMap["schemas"] = new Array();
             model_internal::dependentsOnMap["maxConnections"] = new Array();
+            model_internal::dependentsOnMap["schemas"] = new Array();
             model_internal::dependentsOnMap["maxUserNameLength"] = new Array();
             model_internal::dependentsOnMap["rowIdLifetime"] = new Array();
             model_internal::dependentsOnMap["resultSetHoldability"] = new Array();
@@ -102,8 +107,67 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
             model_internal::dependentsOnMap["maxColumnsInTable"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["databaseProductName"] = "String";
+        model_internal::propertyTypeMap["defaultTransactionIsolation"] = "int";
+        model_internal::propertyTypeMap["maxCursorNameLength"] = "int";
+        model_internal::propertyTypeMap["SQLStateType"] = "int";
+        model_internal::propertyTypeMap["typeInfo"] = "valueObjects.ResultSet";
+        model_internal::propertyTypeMap["maxStatements"] = "int";
+        model_internal::propertyTypeMap["userName"] = "String";
+        model_internal::propertyTypeMap["driverName"] = "String";
+        model_internal::propertyTypeMap["maxCatalogNameLength"] = "int";
+        model_internal::propertyTypeMap["catalogAtStart"] = "Boolean";
+        model_internal::propertyTypeMap["databaseProductVersion"] = "String";
+        model_internal::propertyTypeMap["catalogSeparator"] = "String";
+        model_internal::propertyTypeMap["driverMajorVersion"] = "int";
+        model_internal::propertyTypeMap["connection"] = "valueObjects.Connection";
+        model_internal::propertyTypeMap["SQLKeywords"] = "String";
+        model_internal::propertyTypeMap["timeDateFunctions"] = "String";
+        model_internal::propertyTypeMap["maxBinaryLiteralLength"] = "int";
+        model_internal::propertyTypeMap["extraNameCharacters"] = "String";
+        model_internal::propertyTypeMap["maxColumnsInIndex"] = "int";
+        model_internal::propertyTypeMap["databaseMajorVersion"] = "int";
+        model_internal::propertyTypeMap["maxColumnNameLength"] = "int";
+        model_internal::propertyTypeMap["procedureTerm"] = "String";
+        model_internal::propertyTypeMap["catalogTerm"] = "String";
+        model_internal::propertyTypeMap["JDBCMinorVersion"] = "int";
+        model_internal::propertyTypeMap["searchStringEscape"] = "String";
+        model_internal::propertyTypeMap["JDBCMajorVersion"] = "int";
+        model_internal::propertyTypeMap["databaseMinorVersion"] = "int";
+        model_internal::propertyTypeMap["maxProcedureNameLength"] = "int";
+        model_internal::propertyTypeMap["maxTablesInSelect"] = "int";
+        model_internal::propertyTypeMap["maxTableNameLength"] = "int";
+        model_internal::propertyTypeMap["driverMinorVersion"] = "int";
+        model_internal::propertyTypeMap["maxCharLiteralLength"] = "int";
+        model_internal::propertyTypeMap["maxIndexLength"] = "int";
+        model_internal::propertyTypeMap["maxColumnsInOrderBy"] = "int";
+        model_internal::propertyTypeMap["stringFunctions"] = "String";
+        model_internal::propertyTypeMap["maxRowSize"] = "int";
+        model_internal::propertyTypeMap["URL"] = "String";
+        model_internal::propertyTypeMap["clientInfoProperties"] = "valueObjects.ResultSet";
+        model_internal::propertyTypeMap["maxStatementLength"] = "int";
+        model_internal::propertyTypeMap["maxConnections"] = "int";
+        model_internal::propertyTypeMap["schemas"] = "valueObjects.ResultSet";
+        model_internal::propertyTypeMap["maxUserNameLength"] = "int";
+        model_internal::propertyTypeMap["rowIdLifetime"] = "String";
+        model_internal::propertyTypeMap["resultSetHoldability"] = "int";
+        model_internal::propertyTypeMap["schemaTerm"] = "String";
+        model_internal::propertyTypeMap["driverVersion"] = "String";
+        model_internal::propertyTypeMap["maxSchemaNameLength"] = "int";
+        model_internal::propertyTypeMap["identifierQuoteString"] = "String";
+        model_internal::propertyTypeMap["maxColumnsInSelect"] = "int";
+        model_internal::propertyTypeMap["systemFunctions"] = "String";
+        model_internal::propertyTypeMap["maxColumnsInGroupBy"] = "int";
+        model_internal::propertyTypeMap["readOnly"] = "Boolean";
+        model_internal::propertyTypeMap["tableTypes"] = "valueObjects.ResultSet";
+        model_internal::propertyTypeMap["numericFunctions"] = "String";
+        model_internal::propertyTypeMap["catalogs"] = "valueObjects.ResultSet";
+        model_internal::propertyTypeMap["maxColumnsInTable"] = "int";
 
         model_internal::_instance = value;
     }
@@ -133,6 +197,16 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -145,8 +219,8 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity DatabaseMetaData");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity DatabaseMetaData");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -164,9 +238,17 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity DatabaseMetaData");  
+            throw new Error(propertyName + " is not a collection property of entity DatabaseMetaData");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of DatabaseMetaData");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -186,9 +268,9 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity DatabaseMetaData");
+            throw new Error(propertyName + " is not a modifiable property of entity DatabaseMetaData");
         }
 
         model_internal::_instance[propertyName] = value;
@@ -369,13 +451,13 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
-    public function get isDatabaseProductVersionAvailable():Boolean
+    public function get isCatalogAtStartAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCatalogAtStartAvailable():Boolean
+    public function get isDatabaseProductVersionAvailable():Boolean
     {
         return true;
     }
@@ -549,13 +631,13 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSchemasAvailable():Boolean
+    public function get isMaxConnectionsAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMaxConnectionsAvailable():Boolean
+    public function get isSchemasAvailable():Boolean
     {
         return true;
     }
@@ -715,13 +797,13 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
-    public function get databaseProductVersionStyle():com.adobe.fiber.styles.Style
+    public function get catalogAtStartStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get catalogAtStartStyle():com.adobe.fiber.styles.Style
+    public function get databaseProductVersionStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -895,13 +977,13 @@ internal class _DatabaseMetaDataEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
-    public function get schemasStyle():com.adobe.fiber.styles.Style
+    public function get maxConnectionsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get maxConnectionsStyle():com.adobe.fiber.styles.Style
+    public function get schemasStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -26,12 +26,15 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
     model_internal static var allAlwaysAvailableProperties:Array = new Array("seasons", "year", "longTermTotalAssetRatio", "longTermCapitalRatio", "stockID");
     model_internal static var guardedProperties:Array = new Array();
     model_internal static var dataProperties:Array = new Array("seasons", "year", "longTermTotalAssetRatio", "longTermCapitalRatio", "stockID");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("seasons", "year", "longTermTotalAssetRatio", "longTermCapitalRatio", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "LongTermInvestmentWrapper";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_LongTermInvestmentWrapper;
@@ -42,7 +45,7 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
@@ -51,8 +54,16 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
             model_internal::dependentsOnMap["stockID"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["seasons"] = "String";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["longTermTotalAssetRatio"] = "Number";
+        model_internal::propertyTypeMap["longTermCapitalRatio"] = "Number";
+        model_internal::propertyTypeMap["stockID"] = "String";
 
         model_internal::_instance = value;
     }
@@ -82,6 +93,16 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -94,8 +115,8 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity LongTermInvestmentWrapper");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity LongTermInvestmentWrapper");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -113,9 +134,17 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity LongTermInvestmentWrapper");  
+            throw new Error(propertyName + " is not a collection property of entity LongTermInvestmentWrapper");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of LongTermInvestmentWrapper");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -135,9 +164,9 @@ internal class _LongTermInvestmentWrapperEntityMetadata extends com.adobe.fiber.
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity LongTermInvestmentWrapper");
+            throw new Error(propertyName + " is not a modifiable property of entity LongTermInvestmentWrapper");
         }
 
         model_internal::_instance[propertyName] = value;

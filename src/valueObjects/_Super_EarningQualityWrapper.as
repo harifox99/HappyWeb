@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,12 +42,24 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     model_internal var _dminternal_model : _EarningQualityWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
-    private var _internal_receivableIndex : Number;
     private var _internal_inventoryIndex : Number;
+    private var _internal_receivableIndex : Number;
     private var _internal_grossProfitRatio : Number;
     private var _internal_accountsPayableRatio : Number;
     private var _internal_accountsPayableIndex : Number;
@@ -55,8 +68,8 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     private var _internal_grossProfitIndex : Number;
     private var _internal_year : String;
     private var _internal_inventoryRatio : Number;
-    private var _internal_operatingExpensesIndex : Number;
     private var _internal_receivableRatio : Number;
+    private var _internal_operatingExpensesIndex : Number;
     private var _internal_stockID : String;
     private var _internal_operatingRevenueRatio : Number;
 
@@ -76,24 +89,24 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     {
         _model = new _EarningQualityWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
-
-    [Bindable(event="propertyChange")]
-    public function get receivableIndex() : Number
-    {
-        return _internal_receivableIndex;
-    }
 
     [Bindable(event="propertyChange")]
     public function get inventoryIndex() : Number
     {
         return _internal_inventoryIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get receivableIndex() : Number
+    {
+        return _internal_receivableIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -145,15 +158,15 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get operatingExpensesIndex() : Number
-    {
-        return _internal_operatingExpensesIndex;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get receivableRatio() : Number
     {
         return _internal_receivableRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get operatingExpensesIndex() : Number
+    {
+        return _internal_operatingExpensesIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -168,19 +181,13 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         return _internal_operatingRevenueRatio;
     }
 
-    /**
-     * data property setters
-     */
-
-    public function set receivableIndex(value:Number) : void
+    public function clearAssociations() : void
     {
-        var oldValue:Number = _internal_receivableIndex;
-        if (isNaN(_internal_receivableIndex) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_receivableIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableIndex", oldValue, _internal_receivableIndex));
-        }
     }
+
+    /**
+     * data/source property setters
+     */
 
     public function set inventoryIndex(value:Number) : void
     {
@@ -189,6 +196,16 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         {
             _internal_inventoryIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryIndex", oldValue, _internal_inventoryIndex));
+        }
+    }
+
+    public function set receivableIndex(value:Number) : void
+    {
+        var oldValue:Number = _internal_receivableIndex;
+        if (isNaN(_internal_receivableIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_receivableIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableIndex", oldValue, _internal_receivableIndex));
         }
     }
 
@@ -272,16 +289,6 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set operatingExpensesIndex(value:Number) : void
-    {
-        var oldValue:Number = _internal_operatingExpensesIndex;
-        if (isNaN(_internal_operatingExpensesIndex) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_operatingExpensesIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingExpensesIndex", oldValue, _internal_operatingExpensesIndex));
-        }
-    }
-
     public function set receivableRatio(value:Number) : void
     {
         var oldValue:Number = _internal_receivableRatio;
@@ -289,6 +296,16 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         {
             _internal_receivableRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableRatio", oldValue, _internal_receivableRatio));
+        }
+    }
+
+    public function set operatingExpensesIndex(value:Number) : void
+    {
+        var oldValue:Number = _internal_operatingExpensesIndex;
+        if (isNaN(_internal_operatingExpensesIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_operatingExpensesIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingExpensesIndex", oldValue, _internal_operatingExpensesIndex));
         }
     }
 
@@ -313,7 +330,7 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

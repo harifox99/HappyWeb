@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,6 +42,18 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     model_internal var _dminternal_model : _PMIndexEntityEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -50,10 +63,10 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     private var _internal_spHigh : String;
     private var _internal_date : String;
     private var _internal_production : String;
-    private var _internal_pmi : String;
     private var _internal_yearMonth : Date;
-    private var _internal_inventories : String;
+    private var _internal_pmi : String;
     private var _internal_spOpen : String;
+    private var _internal_inventories : String;
     private var _internal_spLow : String;
     private var _internal_spClose : String;
     private var _internal_year : String;
@@ -73,12 +86,12 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     {
         _model = new _PMIndexEntityEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -112,27 +125,27 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get pmi() : String
-    {
-        return _internal_pmi;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get yearMonth() : Date
     {
         return _internal_yearMonth;
     }
 
     [Bindable(event="propertyChange")]
-    public function get inventories() : String
+    public function get pmi() : String
     {
-        return _internal_inventories;
+        return _internal_pmi;
     }
 
     [Bindable(event="propertyChange")]
     public function get spOpen() : String
     {
         return _internal_spOpen;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get inventories() : String
+    {
+        return _internal_inventories;
     }
 
     [Bindable(event="propertyChange")]
@@ -159,8 +172,12 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         return _internal_deliveries;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set employment(value:String) : void
@@ -213,16 +230,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set pmi(value:String) : void
-    {
-        var oldValue:String = _internal_pmi;
-        if (oldValue !== value)
-        {
-            _internal_pmi = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
-        }
-    }
-
     public function set yearMonth(value:Date) : void
     {
         var oldValue:Date = _internal_yearMonth;
@@ -233,13 +240,13 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set inventories(value:String) : void
+    public function set pmi(value:String) : void
     {
-        var oldValue:String = _internal_inventories;
+        var oldValue:String = _internal_pmi;
         if (oldValue !== value)
         {
-            _internal_inventories = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventories", oldValue, _internal_inventories));
+            _internal_pmi = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
         }
     }
 
@@ -250,6 +257,16 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_spOpen = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spOpen", oldValue, _internal_spOpen));
+        }
+    }
+
+    public function set inventories(value:String) : void
+    {
+        var oldValue:String = _internal_inventories;
+        if (oldValue !== value)
+        {
+            _internal_inventories = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventories", oldValue, _internal_inventories));
         }
     }
 
@@ -294,7 +311,7 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

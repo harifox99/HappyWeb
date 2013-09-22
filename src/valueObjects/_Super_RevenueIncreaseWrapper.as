@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,20 +42,32 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     }
 
     model_internal var _dminternal_model : _RevenueIncreaseWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
-    private var _internal_lowIndex : String;
     private var _internal_highIndex : String;
+    private var _internal_lowIndex : String;
     private var _internal_momRevenue : Number;
-    private var _internal_turnoverRatio : Number;
     private var _internal_yearMonth : String;
+    private var _internal_turnoverRatio : Number;
     private var _internal_openIndex : String;
     private var _internal_closeIndex : String;
+    private var _internal_yoyRevenue : Number;
     private var _internal_accumulation : Number;
     private var _internal_accumulationOneYear : Number;
-    private var _internal_yoyRevenue : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -72,24 +85,24 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     {
         _model = new _RevenueIncreaseWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
-
-    [Bindable(event="propertyChange")]
-    public function get lowIndex() : String
-    {
-        return _internal_lowIndex;
-    }
 
     [Bindable(event="propertyChange")]
     public function get highIndex() : String
     {
         return _internal_highIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get lowIndex() : String
+    {
+        return _internal_lowIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -99,15 +112,15 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get turnoverRatio() : Number
-    {
-        return _internal_turnoverRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get yearMonth() : String
     {
         return _internal_yearMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get turnoverRatio() : Number
+    {
+        return _internal_turnoverRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -123,6 +136,12 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
+    public function get yoyRevenue() : Number
+    {
+        return _internal_yoyRevenue;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get accumulation() : Number
     {
         return _internal_accumulation;
@@ -134,25 +153,13 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         return _internal_accumulationOneYear;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get yoyRevenue() : Number
+    public function clearAssociations() : void
     {
-        return _internal_yoyRevenue;
     }
 
     /**
-     * data property setters
+     * data/source property setters
      */
-
-    public function set lowIndex(value:String) : void
-    {
-        var oldValue:String = _internal_lowIndex;
-        if (oldValue !== value)
-        {
-            _internal_lowIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowIndex", oldValue, _internal_lowIndex));
-        }
-    }
 
     public function set highIndex(value:String) : void
     {
@@ -161,6 +168,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         {
             _internal_highIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "highIndex", oldValue, _internal_highIndex));
+        }
+    }
+
+    public function set lowIndex(value:String) : void
+    {
+        var oldValue:String = _internal_lowIndex;
+        if (oldValue !== value)
+        {
+            _internal_lowIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowIndex", oldValue, _internal_lowIndex));
         }
     }
 
@@ -174,16 +191,6 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set turnoverRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_turnoverRatio;
-        if (isNaN(_internal_turnoverRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_turnoverRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "turnoverRatio", oldValue, _internal_turnoverRatio));
-        }
-    }
-
     public function set yearMonth(value:String) : void
     {
         var oldValue:String = _internal_yearMonth;
@@ -191,6 +198,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         {
             _internal_yearMonth = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
+        }
+    }
+
+    public function set turnoverRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_turnoverRatio;
+        if (isNaN(_internal_turnoverRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_turnoverRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "turnoverRatio", oldValue, _internal_turnoverRatio));
         }
     }
 
@@ -214,6 +231,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
+    public function set yoyRevenue(value:Number) : void
+    {
+        var oldValue:Number = _internal_yoyRevenue;
+        if (isNaN(_internal_yoyRevenue) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_yoyRevenue = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yoyRevenue", oldValue, _internal_yoyRevenue));
+        }
+    }
+
     public function set accumulation(value:Number) : void
     {
         var oldValue:Number = _internal_accumulation;
@@ -234,18 +261,8 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set yoyRevenue(value:Number) : void
-    {
-        var oldValue:Number = _internal_yoyRevenue;
-        if (isNaN(_internal_yoyRevenue) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_yoyRevenue = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yoyRevenue", oldValue, _internal_yoyRevenue));
-        }
-    }
-
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,6 +42,18 @@ public class _Super_NativeJdbcExtractor extends flash.events.EventDispatcher imp
     }
 
     model_internal var _dminternal_model : _NativeJdbcExtractorEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -63,12 +76,12 @@ public class _Super_NativeJdbcExtractor extends flash.events.EventDispatcher imp
     {
         _model = new _NativeJdbcExtractorEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -89,8 +102,12 @@ public class _Super_NativeJdbcExtractor extends flash.events.EventDispatcher imp
         return _internal_nativeConnectionNecessaryForNativeStatements;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set nativeConnectionNecessaryForNativeCallableStatements(value:Boolean) : void
@@ -124,7 +141,7 @@ public class _Super_NativeJdbcExtractor extends flash.events.EventDispatcher imp
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,6 +42,18 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     }
 
     model_internal var _dminternal_model : _MacroEconomicEntityEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -53,6 +66,7 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     private var _internal_twseLow : String;
     private var _internal_lightSignal : String;
     private var _internal_overworkTime : String;
+    private var _internal_generalIndexYoy : String;
     private var _internal_twseHigh : String;
     private var _internal_m2End : String;
     private var _internal_twseOpen : String;
@@ -84,12 +98,12 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     {
         _model = new _MacroEconomicEntityEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -138,6 +152,12 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     public function get overworkTime() : String
     {
         return _internal_overworkTime;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get generalIndexYoy() : String
+    {
+        return _internal_generalIndexYoy;
     }
 
     [Bindable(event="propertyChange")]
@@ -224,8 +244,12 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         return _internal_stockMoneyNumber;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set stockMoneyIndex(value:Number) : void
@@ -305,6 +329,16 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         {
             _internal_overworkTime = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "overworkTime", oldValue, _internal_overworkTime));
+        }
+    }
+
+    public function set generalIndexYoy(value:String) : void
+    {
+        var oldValue:String = _internal_generalIndexYoy;
+        if (oldValue !== value)
+        {
+            _internal_generalIndexYoy = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "generalIndexYoy", oldValue, _internal_generalIndexYoy));
         }
     }
 
@@ -449,7 +483,7 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

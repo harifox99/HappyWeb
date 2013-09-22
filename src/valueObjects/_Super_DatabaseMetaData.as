@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 import valueObjects.Connection;
 import valueObjects.ResultSet;
@@ -45,6 +46,18 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     model_internal var _dminternal_model : _DatabaseMetaDataEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -58,8 +71,8 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     private var _internal_userName : String;
     private var _internal_driverName : String;
     private var _internal_maxCatalogNameLength : int;
-    private var _internal_databaseProductVersion : String;
     private var _internal_catalogAtStart : Boolean;
+    private var _internal_databaseProductVersion : String;
     private var _internal_catalogSeparator : String;
     private var _internal_driverMajorVersion : int;
     private var _internal_connection : valueObjects.Connection;
@@ -88,8 +101,8 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     private var _internal_URL : String;
     private var _internal_clientInfoProperties : valueObjects.ResultSet;
     private var _internal_maxStatementLength : int;
-    private var _internal_schemas : valueObjects.ResultSet;
     private var _internal_maxConnections : int;
+    private var _internal_schemas : valueObjects.ResultSet;
     private var _internal_maxUserNameLength : int;
     private var _internal_rowIdLifetime : String;
     private var _internal_resultSetHoldability : int;
@@ -120,12 +133,12 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     {
         _model = new _DatabaseMetaDataEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -183,15 +196,15 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get databaseProductVersion() : String
-    {
-        return _internal_databaseProductVersion;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get catalogAtStart() : Boolean
     {
         return _internal_catalogAtStart;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get databaseProductVersion() : String
+    {
+        return _internal_databaseProductVersion;
     }
 
     [Bindable(event="propertyChange")]
@@ -363,15 +376,15 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get schemas() : valueObjects.ResultSet
-    {
-        return _internal_schemas;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get maxConnections() : int
     {
         return _internal_maxConnections;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get schemas() : valueObjects.ResultSet
+    {
+        return _internal_schemas;
     }
 
     [Bindable(event="propertyChange")]
@@ -464,8 +477,12 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         return _internal_maxColumnsInTable;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set databaseProductName(value:String) : void
@@ -558,16 +575,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set databaseProductVersion(value:String) : void
-    {
-        var oldValue:String = _internal_databaseProductVersion;
-        if (oldValue !== value)
-        {
-            _internal_databaseProductVersion = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "databaseProductVersion", oldValue, _internal_databaseProductVersion));
-        }
-    }
-
     public function set catalogAtStart(value:Boolean) : void
     {
         var oldValue:Boolean = _internal_catalogAtStart;
@@ -575,6 +582,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_catalogAtStart = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "catalogAtStart", oldValue, _internal_catalogAtStart));
+        }
+    }
+
+    public function set databaseProductVersion(value:String) : void
+    {
+        var oldValue:String = _internal_databaseProductVersion;
+        if (oldValue !== value)
+        {
+            _internal_databaseProductVersion = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "databaseProductVersion", oldValue, _internal_databaseProductVersion));
         }
     }
 
@@ -858,16 +875,6 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set schemas(value:valueObjects.ResultSet) : void
-    {
-        var oldValue:valueObjects.ResultSet = _internal_schemas;
-        if (oldValue !== value)
-        {
-            _internal_schemas = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "schemas", oldValue, _internal_schemas));
-        }
-    }
-
     public function set maxConnections(value:int) : void
     {
         var oldValue:int = _internal_maxConnections;
@@ -875,6 +882,16 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
         {
             _internal_maxConnections = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxConnections", oldValue, _internal_maxConnections));
+        }
+    }
+
+    public function set schemas(value:valueObjects.ResultSet) : void
+    {
+        var oldValue:valueObjects.ResultSet = _internal_schemas;
+        if (oldValue !== value)
+        {
+            _internal_schemas = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "schemas", oldValue, _internal_schemas));
         }
     }
 
@@ -1029,7 +1046,7 @@ public class _Super_DatabaseMetaData extends flash.events.EventDispatcher implem
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

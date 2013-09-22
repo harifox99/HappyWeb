@@ -20,18 +20,21 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
+    model_internal static var allProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "receivableRatio", "operatingExpensesIndex", "stockID", "operatingRevenueRatio");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "receivableRatio", "operatingExpensesIndex", "stockID", "operatingRevenueRatio");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("receivableIndex", "inventoryIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "operatingExpensesIndex", "receivableRatio", "stockID", "operatingRevenueRatio");
+    model_internal static var dataProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "receivableRatio", "operatingExpensesIndex", "stockID", "operatingRevenueRatio");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("inventoryIndex", "receivableIndex", "grossProfitRatio", "accountsPayableRatio", "accountsPayableIndex", "seasons", "operatingExpensesRatio", "grossProfitIndex", "year", "inventoryRatio", "receivableRatio", "operatingExpensesIndex", "stockID", "operatingRevenueRatio");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "EarningQualityWrapper";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_EarningQualityWrapper;
@@ -42,10 +45,10 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["receivableIndex"] = new Array();
             model_internal::dependentsOnMap["inventoryIndex"] = new Array();
+            model_internal::dependentsOnMap["receivableIndex"] = new Array();
             model_internal::dependentsOnMap["grossProfitRatio"] = new Array();
             model_internal::dependentsOnMap["accountsPayableRatio"] = new Array();
             model_internal::dependentsOnMap["accountsPayableIndex"] = new Array();
@@ -54,14 +57,31 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
             model_internal::dependentsOnMap["grossProfitIndex"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["inventoryRatio"] = new Array();
-            model_internal::dependentsOnMap["operatingExpensesIndex"] = new Array();
             model_internal::dependentsOnMap["receivableRatio"] = new Array();
+            model_internal::dependentsOnMap["operatingExpensesIndex"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
             model_internal::dependentsOnMap["operatingRevenueRatio"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["inventoryIndex"] = "Number";
+        model_internal::propertyTypeMap["receivableIndex"] = "Number";
+        model_internal::propertyTypeMap["grossProfitRatio"] = "Number";
+        model_internal::propertyTypeMap["accountsPayableRatio"] = "Number";
+        model_internal::propertyTypeMap["accountsPayableIndex"] = "Number";
+        model_internal::propertyTypeMap["seasons"] = "String";
+        model_internal::propertyTypeMap["operatingExpensesRatio"] = "Number";
+        model_internal::propertyTypeMap["grossProfitIndex"] = "Number";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["inventoryRatio"] = "Number";
+        model_internal::propertyTypeMap["receivableRatio"] = "Number";
+        model_internal::propertyTypeMap["operatingExpensesIndex"] = "Number";
+        model_internal::propertyTypeMap["stockID"] = "String";
+        model_internal::propertyTypeMap["operatingRevenueRatio"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -91,6 +111,16 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -103,8 +133,8 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity EarningQualityWrapper");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity EarningQualityWrapper");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -122,9 +152,17 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity EarningQualityWrapper");  
+            throw new Error(propertyName + " is not a collection property of entity EarningQualityWrapper");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of EarningQualityWrapper");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -144,9 +182,9 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity EarningQualityWrapper");
+            throw new Error(propertyName + " is not a modifiable property of entity EarningQualityWrapper");
         }
 
         model_internal::_instance[propertyName] = value;
@@ -273,13 +311,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isReceivableIndexAvailable():Boolean
+    public function get isInventoryIndexAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isInventoryIndexAvailable():Boolean
+    public function get isReceivableIndexAvailable():Boolean
     {
         return true;
     }
@@ -333,13 +371,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isOperatingExpensesIndexAvailable():Boolean
+    public function get isReceivableRatioAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isReceivableRatioAvailable():Boolean
+    public function get isOperatingExpensesIndexAvailable():Boolean
     {
         return true;
     }
@@ -367,13 +405,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get receivableIndexStyle():com.adobe.fiber.styles.Style
+    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
+    public function get receivableIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -427,13 +465,13 @@ internal class _EarningQualityWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get operatingExpensesIndexStyle():com.adobe.fiber.styles.Style
+    public function get receivableRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get receivableRatioStyle():com.adobe.fiber.styles.Style
+    public function get operatingExpensesIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

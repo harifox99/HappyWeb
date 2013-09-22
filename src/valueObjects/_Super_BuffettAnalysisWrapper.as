@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,20 +42,32 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     model_internal var _dminternal_model : _BuffettAnalysisWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
     private var _internal_reasonablePrice : Number;
-    private var _internal_reinvestmentRate : Number;
     private var _internal_lowerBound : Number;
+    private var _internal_reinvestmentRate : Number;
     private var _internal_price : Number;
     private var _internal_seasons : String;
     private var _internal_pbr : Number;
     private var _internal_nav : Number;
     private var _internal_year : String;
-    private var _internal_roe : Number;
     private var _internal_upperBound : Number;
+    private var _internal_roe : Number;
     private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
@@ -73,12 +86,12 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     {
         _model = new _BuffettAnalysisWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -88,15 +101,15 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get reinvestmentRate() : Number
-    {
-        return _internal_reinvestmentRate;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get lowerBound() : Number
     {
         return _internal_lowerBound;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get reinvestmentRate() : Number
+    {
+        return _internal_reinvestmentRate;
     }
 
     [Bindable(event="propertyChange")]
@@ -130,15 +143,15 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get roe() : Number
-    {
-        return _internal_roe;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get upperBound() : Number
     {
         return _internal_upperBound;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get roe() : Number
+    {
+        return _internal_roe;
     }
 
     [Bindable(event="propertyChange")]
@@ -147,8 +160,12 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         return _internal_stockID;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set reasonablePrice(value:Number) : void
@@ -161,16 +178,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set reinvestmentRate(value:Number) : void
-    {
-        var oldValue:Number = _internal_reinvestmentRate;
-        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_reinvestmentRate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
-        }
-    }
-
     public function set lowerBound(value:Number) : void
     {
         var oldValue:Number = _internal_lowerBound;
@@ -178,6 +185,16 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         {
             _internal_lowerBound = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowerBound", oldValue, _internal_lowerBound));
+        }
+    }
+
+    public function set reinvestmentRate(value:Number) : void
+    {
+        var oldValue:Number = _internal_reinvestmentRate;
+        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_reinvestmentRate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
         }
     }
 
@@ -231,16 +248,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set roe(value:Number) : void
-    {
-        var oldValue:Number = _internal_roe;
-        if (isNaN(_internal_roe) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_roe = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roe", oldValue, _internal_roe));
-        }
-    }
-
     public function set upperBound(value:Number) : void
     {
         var oldValue:Number = _internal_upperBound;
@@ -248,6 +255,16 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         {
             _internal_upperBound = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "upperBound", oldValue, _internal_upperBound));
+        }
+    }
+
+    public function set roe(value:Number) : void
+    {
+        var oldValue:Number = _internal_roe;
+        if (isNaN(_internal_roe) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_roe = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roe", oldValue, _internal_roe));
         }
     }
 
@@ -262,7 +279,7 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

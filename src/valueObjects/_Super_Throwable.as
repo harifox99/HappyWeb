@@ -46,6 +46,18 @@ public class _Super_Throwable extends flash.events.EventDispatcher implements co
     }
 
     model_internal var _dminternal_model : _ThrowableEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -70,12 +82,12 @@ public class _Super_Throwable extends flash.events.EventDispatcher implements co
     {
         _model = new _ThrowableEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -102,8 +114,12 @@ public class _Super_Throwable extends flash.events.EventDispatcher implements co
         return _internal_stackTrace;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set message(value:String) : void
@@ -149,6 +165,10 @@ public class _Super_Throwable extends flash.events.EventDispatcher implements co
             {
                 _internal_stackTrace = new ArrayCollection(value);
             }
+            else if (value == null)
+            {
+                _internal_stackTrace = null;
+            }
             else
             {
                 throw new Error("value of stackTrace must be a collection");
@@ -158,7 +178,7 @@ public class _Super_Throwable extends flash.events.EventDispatcher implements co
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

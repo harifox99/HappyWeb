@@ -9,6 +9,7 @@ import com.adobe.fiber.styles.Style;
 import com.adobe.fiber.valueobjects.AbstractEntityMetadata;
 import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
 import com.adobe.fiber.valueobjects.IPropertyIterator;
+import valueObjects.JdbcOperations;
 import com.adobe.fiber.core.model_internal;
 import com.adobe.fiber.valueobjects.IModelType;
 import mx.events.PropertyChangeEvent;
@@ -26,12 +27,15 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
     model_internal static var allAlwaysAvailableProperties:Array = new Array("jdbcOperations");
     model_internal static var guardedProperties:Array = new Array();
     model_internal static var dataProperties:Array = new Array("jdbcOperations");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("jdbcOperations");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "NamedParameterJdbcOperations";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_NamedParameterJdbcOperations;
@@ -42,13 +46,17 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["jdbcOperations"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["jdbcOperations"] = "valueObjects.JdbcOperations";
 
         model_internal::_instance = value;
     }
@@ -78,6 +86,16 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -90,8 +108,8 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity NamedParameterJdbcOperations");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity NamedParameterJdbcOperations");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -109,9 +127,17 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity NamedParameterJdbcOperations");  
+            throw new Error(propertyName + " is not a collection property of entity NamedParameterJdbcOperations");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of NamedParameterJdbcOperations");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -131,9 +157,9 @@ internal class _NamedParameterJdbcOperationsEntityMetadata extends com.adobe.fib
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity NamedParameterJdbcOperations");
+            throw new Error(propertyName + " is not a modifiable property of entity NamedParameterJdbcOperations");
         }
 
         model_internal::_instance[propertyName] = value;

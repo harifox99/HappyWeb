@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,18 +42,30 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     }
 
     model_internal var _dminternal_model : _PeterLynchWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
-    private var _internal_cashDiv : Number;
     private var _internal_grahamResult : Number;
+    private var _internal_cashDiv : Number;
     private var _internal_price : Number;
     private var _internal_per : Number;
     private var _internal_seasons : String;
     private var _internal_pbr : Number;
-    private var _internal_peterLynchResult : Number;
     private var _internal_year : String;
+    private var _internal_peterLynchResult : Number;
     private var _internal_earningsGrowthRate : Number;
     private var _internal_stockID : String;
 
@@ -72,24 +85,24 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     {
         _model = new _PeterLynchWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
-
-    [Bindable(event="propertyChange")]
-    public function get cashDiv() : Number
-    {
-        return _internal_cashDiv;
-    }
 
     [Bindable(event="propertyChange")]
     public function get grahamResult() : Number
     {
         return _internal_grahamResult;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get cashDiv() : Number
+    {
+        return _internal_cashDiv;
     }
 
     [Bindable(event="propertyChange")]
@@ -117,15 +130,15 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get peterLynchResult() : Number
-    {
-        return _internal_peterLynchResult;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get peterLynchResult() : Number
+    {
+        return _internal_peterLynchResult;
     }
 
     [Bindable(event="propertyChange")]
@@ -140,19 +153,13 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         return _internal_stockID;
     }
 
-    /**
-     * data property setters
-     */
-
-    public function set cashDiv(value:Number) : void
+    public function clearAssociations() : void
     {
-        var oldValue:Number = _internal_cashDiv;
-        if (isNaN(_internal_cashDiv) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_cashDiv = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashDiv", oldValue, _internal_cashDiv));
-        }
     }
+
+    /**
+     * data/source property setters
+     */
 
     public function set grahamResult(value:Number) : void
     {
@@ -161,6 +168,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         {
             _internal_grahamResult = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grahamResult", oldValue, _internal_grahamResult));
+        }
+    }
+
+    public function set cashDiv(value:Number) : void
+    {
+        var oldValue:Number = _internal_cashDiv;
+        if (isNaN(_internal_cashDiv) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_cashDiv = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashDiv", oldValue, _internal_cashDiv));
         }
     }
 
@@ -204,16 +221,6 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set peterLynchResult(value:Number) : void
-    {
-        var oldValue:Number = _internal_peterLynchResult;
-        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_peterLynchResult = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -221,6 +228,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set peterLynchResult(value:Number) : void
+    {
+        var oldValue:Number = _internal_peterLynchResult;
+        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_peterLynchResult = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
         }
     }
 
@@ -245,7 +262,7 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

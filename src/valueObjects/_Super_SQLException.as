@@ -48,12 +48,24 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
     }
 
     model_internal var _dminternal_model : _SQLExceptionEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
      */
-    private var _internal_SQLState : String;
     private var _internal_message : String;
+    private var _internal_SQLState : String;
     private var _internal_localizedMessage : String;
     private var _internal_cause : valueObjects.Throwable;
     private var _internal_errorCode : int;
@@ -75,24 +87,24 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
     {
         _model = new _SQLExceptionEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
-
-    [Bindable(event="propertyChange")]
-    public function get SQLState() : String
-    {
-        return _internal_SQLState;
-    }
 
     [Bindable(event="propertyChange")]
     public function get message() : String
     {
         return _internal_message;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get SQLState() : String
+    {
+        return _internal_SQLState;
     }
 
     [Bindable(event="propertyChange")]
@@ -125,19 +137,13 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
         return _internal_stackTrace;
     }
 
-    /**
-     * data property setters
-     */
-
-    public function set SQLState(value:String) : void
+    public function clearAssociations() : void
     {
-        var oldValue:String = _internal_SQLState;
-        if (oldValue !== value)
-        {
-            _internal_SQLState = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "SQLState", oldValue, _internal_SQLState));
-        }
     }
+
+    /**
+     * data/source property setters
+     */
 
     public function set message(value:String) : void
     {
@@ -146,6 +152,16 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
         {
             _internal_message = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "message", oldValue, _internal_message));
+        }
+    }
+
+    public function set SQLState(value:String) : void
+    {
+        var oldValue:String = _internal_SQLState;
+        if (oldValue !== value)
+        {
+            _internal_SQLState = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "SQLState", oldValue, _internal_SQLState));
         }
     }
 
@@ -202,6 +218,10 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
             {
                 _internal_stackTrace = new ArrayCollection(value);
             }
+            else if (value == null)
+            {
+                _internal_stackTrace = null;
+            }
             else
             {
                 throw new Error("value of stackTrace must be a collection");
@@ -211,7 +231,7 @@ public class _Super_SQLException extends flash.events.EventDispatcher implements
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

@@ -9,6 +9,9 @@ import com.adobe.fiber.styles.Style;
 import com.adobe.fiber.valueobjects.AbstractEntityMetadata;
 import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
 import com.adobe.fiber.valueobjects.IPropertyIterator;
+import valueObjects.ResultSetMetaData;
+import valueObjects.SQLWarning;
+import valueObjects.Statement;
 import com.adobe.fiber.core.model_internal;
 import com.adobe.fiber.valueobjects.IModelType;
 import mx.events.PropertyChangeEvent;
@@ -20,18 +23,21 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "warnings", "first", "metaData");
+    model_internal static var allProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "first", "warnings", "metaData");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "warnings", "first", "metaData");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "first", "warnings", "metaData");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "warnings", "first", "metaData");
+    model_internal static var dataProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "first", "warnings", "metaData");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("fetchSize", "holdability", "last", "beforeFirst", "cursorName", "type", "row", "statement", "fetchDirection", "afterLast", "concurrency", "closed", "first", "warnings", "metaData");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "ResultSet";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_ResultSet;
@@ -42,7 +48,7 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["fetchSize"] = new Array();
             model_internal::dependentsOnMap["holdability"] = new Array();
@@ -56,13 +62,31 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
             model_internal::dependentsOnMap["afterLast"] = new Array();
             model_internal::dependentsOnMap["concurrency"] = new Array();
             model_internal::dependentsOnMap["closed"] = new Array();
-            model_internal::dependentsOnMap["warnings"] = new Array();
             model_internal::dependentsOnMap["first"] = new Array();
+            model_internal::dependentsOnMap["warnings"] = new Array();
             model_internal::dependentsOnMap["metaData"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["fetchSize"] = "int";
+        model_internal::propertyTypeMap["holdability"] = "int";
+        model_internal::propertyTypeMap["last"] = "Boolean";
+        model_internal::propertyTypeMap["beforeFirst"] = "Boolean";
+        model_internal::propertyTypeMap["cursorName"] = "String";
+        model_internal::propertyTypeMap["type"] = "int";
+        model_internal::propertyTypeMap["row"] = "int";
+        model_internal::propertyTypeMap["statement"] = "valueObjects.Statement";
+        model_internal::propertyTypeMap["fetchDirection"] = "int";
+        model_internal::propertyTypeMap["afterLast"] = "Boolean";
+        model_internal::propertyTypeMap["concurrency"] = "int";
+        model_internal::propertyTypeMap["closed"] = "Boolean";
+        model_internal::propertyTypeMap["first"] = "Boolean";
+        model_internal::propertyTypeMap["warnings"] = "valueObjects.SQLWarning";
+        model_internal::propertyTypeMap["metaData"] = "valueObjects.ResultSetMetaData";
 
         model_internal::_instance = value;
     }
@@ -92,6 +116,16 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -104,8 +138,8 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity ResultSet");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity ResultSet");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -123,9 +157,17 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity ResultSet");  
+            throw new Error(propertyName + " is not a collection property of entity ResultSet");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of ResultSet");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -145,9 +187,9 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity ResultSet");
+            throw new Error(propertyName + " is not a modifiable property of entity ResultSet");
         }
 
         model_internal::_instance[propertyName] = value;
@@ -346,13 +388,13 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
     }
 
     [Bindable(event="propertyChange")]
-    public function get isWarningsAvailable():Boolean
+    public function get isFirstAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isFirstAvailable():Boolean
+    public function get isWarningsAvailable():Boolean
     {
         return true;
     }
@@ -446,13 +488,13 @@ internal class _ResultSetEntityMetadata extends com.adobe.fiber.valueobjects.Abs
     }
 
     [Bindable(event="propertyChange")]   
-    public function get warningsStyle():com.adobe.fiber.styles.Style
+    public function get firstStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get firstStyle():com.adobe.fiber.styles.Style
+    public function get warningsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

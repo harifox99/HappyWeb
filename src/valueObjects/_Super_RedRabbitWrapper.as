@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 
 import flash.net.registerClassAlias;
@@ -41,6 +42,18 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     model_internal var _dminternal_model : _RedRabbitWrapperEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -48,12 +61,12 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     private var _internal_consecutive3MYoyGrow : int;
     private var _internal_consecutive3MAccumuYoyGrow : int;
     private var _internal_consecutive3MRevenueGrow : int;
-    private var _internal_sixYearHighYoy : int;
     private var _internal_sixYearLowYoy : int;
+    private var _internal_sixYearHighYoy : int;
     private var _internal_oneYearHigh : int;
     private var _internal_sixYearHigh : int;
-    private var _internal_momGrow : int;
     private var _internal_sixYearHighYoyLastMonth : int;
+    private var _internal_momGrow : int;
     private var _internal_sixYearAccumulationYoyHigh : int;
     private var _internal_stockID : String;
     private var _internal_sixYearAccumulationHigh : int;
@@ -73,12 +86,12 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     {
         _model = new _RedRabbitWrapperEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -100,15 +113,15 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get sixYearHighYoy() : int
-    {
-        return _internal_sixYearHighYoy;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get sixYearLowYoy() : int
     {
         return _internal_sixYearLowYoy;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get sixYearHighYoy() : int
+    {
+        return _internal_sixYearHighYoy;
     }
 
     [Bindable(event="propertyChange")]
@@ -124,15 +137,15 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get momGrow() : int
-    {
-        return _internal_momGrow;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get sixYearHighYoyLastMonth() : int
     {
         return _internal_sixYearHighYoyLastMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get momGrow() : int
+    {
+        return _internal_momGrow;
     }
 
     [Bindable(event="propertyChange")]
@@ -159,8 +172,12 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         return _internal_monthSize;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set consecutive3MYoyGrow(value:int) : void
@@ -193,16 +210,6 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set sixYearHighYoy(value:int) : void
-    {
-        var oldValue:int = _internal_sixYearHighYoy;
-        if (oldValue !== value)
-        {
-            _internal_sixYearHighYoy = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoy", oldValue, _internal_sixYearHighYoy));
-        }
-    }
-
     public function set sixYearLowYoy(value:int) : void
     {
         var oldValue:int = _internal_sixYearLowYoy;
@@ -210,6 +217,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_sixYearLowYoy = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearLowYoy", oldValue, _internal_sixYearLowYoy));
+        }
+    }
+
+    public function set sixYearHighYoy(value:int) : void
+    {
+        var oldValue:int = _internal_sixYearHighYoy;
+        if (oldValue !== value)
+        {
+            _internal_sixYearHighYoy = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoy", oldValue, _internal_sixYearHighYoy));
         }
     }
 
@@ -233,16 +250,6 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set momGrow(value:int) : void
-    {
-        var oldValue:int = _internal_momGrow;
-        if (oldValue !== value)
-        {
-            _internal_momGrow = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momGrow", oldValue, _internal_momGrow));
-        }
-    }
-
     public function set sixYearHighYoyLastMonth(value:int) : void
     {
         var oldValue:int = _internal_sixYearHighYoyLastMonth;
@@ -250,6 +257,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_sixYearHighYoyLastMonth = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoyLastMonth", oldValue, _internal_sixYearHighYoyLastMonth));
+        }
+    }
+
+    public function set momGrow(value:int) : void
+    {
+        var oldValue:int = _internal_momGrow;
+        if (oldValue !== value)
+        {
+            _internal_momGrow = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momGrow", oldValue, _internal_momGrow));
         }
     }
 
@@ -294,7 +311,7 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:

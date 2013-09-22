@@ -20,18 +20,21 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
+    model_internal static var allProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "generalIndexYoy", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "generalIndexYoy", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
+    model_internal static var dataProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "generalIndexYoy", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
+    model_internal static var sourceProperties:Array = emptyArray
+    model_internal static var nonDerivedProperties:Array = new Array("stockMoneyIndex", "twseClose", "generalIndex", "inventoryIndex", "m2Average", "twseLow", "lightSignal", "overworkTime", "generalIndexYoy", "twseHigh", "m2End", "twseOpen", "yearMonth", "stockMoneyYoY", "demandDeposits", "m1bAverage", "m1bEnd", "sixMonthLeadIndex", "month", "stockMoneyMoM", "year", "semiIndex", "stockMoneyNumber");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
     model_internal static var entityName:String = "MacroEconomicEntity";
     model_internal static var dependentsOnMap:Object;
     model_internal static var dependedOnServices:Array = new Array();
+    model_internal static var propertyTypeMap:Object;
 
 
     model_internal var _instance:_Super_MacroEconomicEntity;
@@ -42,7 +45,7 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
         // initialize property maps
         if (model_internal::dependentsOnMap == null)
         {
-            // depenents map
+            // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["stockMoneyIndex"] = new Array();
             model_internal::dependentsOnMap["twseClose"] = new Array();
@@ -52,6 +55,7 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
             model_internal::dependentsOnMap["twseLow"] = new Array();
             model_internal::dependentsOnMap["lightSignal"] = new Array();
             model_internal::dependentsOnMap["overworkTime"] = new Array();
+            model_internal::dependentsOnMap["generalIndexYoy"] = new Array();
             model_internal::dependentsOnMap["twseHigh"] = new Array();
             model_internal::dependentsOnMap["m2End"] = new Array();
             model_internal::dependentsOnMap["twseOpen"] = new Array();
@@ -68,8 +72,34 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
             model_internal::dependentsOnMap["stockMoneyNumber"] = new Array();
 
             // collection base map
-            model_internal::collectionBaseMap = new Object()
+            model_internal::collectionBaseMap = new Object();
         }
+
+        // Property type Map
+        model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["stockMoneyIndex"] = "Number";
+        model_internal::propertyTypeMap["twseClose"] = "String";
+        model_internal::propertyTypeMap["generalIndex"] = "String";
+        model_internal::propertyTypeMap["inventoryIndex"] = "String";
+        model_internal::propertyTypeMap["m2Average"] = "String";
+        model_internal::propertyTypeMap["twseLow"] = "String";
+        model_internal::propertyTypeMap["lightSignal"] = "String";
+        model_internal::propertyTypeMap["overworkTime"] = "String";
+        model_internal::propertyTypeMap["generalIndexYoy"] = "String";
+        model_internal::propertyTypeMap["twseHigh"] = "String";
+        model_internal::propertyTypeMap["m2End"] = "String";
+        model_internal::propertyTypeMap["twseOpen"] = "String";
+        model_internal::propertyTypeMap["yearMonth"] = "Date";
+        model_internal::propertyTypeMap["stockMoneyYoY"] = "Number";
+        model_internal::propertyTypeMap["demandDeposits"] = "String";
+        model_internal::propertyTypeMap["m1bAverage"] = "String";
+        model_internal::propertyTypeMap["m1bEnd"] = "String";
+        model_internal::propertyTypeMap["sixMonthLeadIndex"] = "String";
+        model_internal::propertyTypeMap["month"] = "String";
+        model_internal::propertyTypeMap["stockMoneyMoM"] = "Number";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["semiIndex"] = "String";
+        model_internal::propertyTypeMap["stockMoneyNumber"] = "int";
 
         model_internal::_instance = value;
     }
@@ -99,6 +129,16 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
         return model_internal::dataProperties;
     }
 
+    public function getSourceProperties():Array
+    {
+        return model_internal::sourceProperties;
+    }
+
+    public function getNonDerivedProperties():Array
+    {
+        return model_internal::nonDerivedProperties;
+    }
+
     override public function getGuardedProperties():Array
     {
         return model_internal::guardedProperties;
@@ -111,8 +151,8 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 
     override public function getDependants(propertyName:String):Array
     {
-       if (model_internal::dataProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a data property of entity MacroEconomicEntity");  
+       if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a data property of entity MacroEconomicEntity");
             
        return model_internal::dependentsOnMap[propertyName] as Array;  
     }
@@ -130,9 +170,17 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     override public function getCollectionBase(propertyName:String):String
     {
         if (model_internal::collectionProperties.indexOf(propertyName) == -1)
-            throw new Error(propertyName + " is not a collection property of entity MacroEconomicEntity");  
+            throw new Error(propertyName + " is not a collection property of entity MacroEconomicEntity");
 
         return model_internal::collectionBaseMap[propertyName];
+    }
+    
+    override public function getPropertyType(propertyName:String):String
+    {
+        if (model_internal::allProperties.indexOf(propertyName) == -1)
+            throw new Error(propertyName + " is not a property of MacroEconomicEntity");
+
+        return model_internal::propertyTypeMap[propertyName];
     }
 
     override public function getAvailableProperties():com.adobe.fiber.valueobjects.IPropertyIterator
@@ -152,9 +200,9 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 
     override public function setValue(propertyName:String, value:*):void
     {
-        if (model_internal::dataProperties.indexOf(propertyName) == -1)
+        if (model_internal::nonDerivedProperties.indexOf(propertyName) == -1)
         {
-            throw new Error(propertyName + " is not a data property of entity MacroEconomicEntity");
+            throw new Error(propertyName + " is not a modifiable property of entity MacroEconomicEntity");
         }
 
         model_internal::_instance[propertyName] = value;
@@ -329,6 +377,12 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isGeneralIndexYoyAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isTwseHighAvailable():Boolean
     {
         return true;
@@ -466,6 +520,12 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 
     [Bindable(event="propertyChange")]   
     public function get overworkTimeStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get generalIndexYoyStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

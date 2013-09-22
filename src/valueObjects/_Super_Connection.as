@@ -8,6 +8,7 @@ package valueObjects
 import com.adobe.fiber.services.IFiberManagingService;
 import com.adobe.fiber.valueobjects.IValueObject;
 import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
 import mx.events.PropertyChangeEvent;
 import valueObjects.DatabaseMetaData;
 import valueObjects.SQLWarning;
@@ -50,6 +51,18 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
     }
 
     model_internal var _dminternal_model : _ConnectionEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
 
     /**
      * properties
@@ -60,8 +73,8 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
     private var _internal_typeMap : Object;
     private var _internal_catalog : String;
     private var _internal_closed : Boolean;
-    private var _internal_clientInfo : Object;
     private var _internal_transactionIsolation : int;
+    private var _internal_clientInfo : Object;
     private var _internal_warnings : valueObjects.SQLWarning;
     private var _internal_metaData : valueObjects.DatabaseMetaData;
 
@@ -79,12 +92,12 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
     {
         _model = new _ConnectionEntityMetadata(this);
 
-        // Bind to own data properties for cache invalidation triggering
+        // Bind to own data or source properties for cache invalidation triggering
 
     }
 
     /**
-     * data property getters
+     * data/source property getters
      */
 
     [Bindable(event="propertyChange")]
@@ -124,15 +137,15 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
     }
 
     [Bindable(event="propertyChange")]
-    public function get clientInfo() : Object
-    {
-        return _internal_clientInfo;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get transactionIsolation() : int
     {
         return _internal_transactionIsolation;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get clientInfo() : Object
+    {
+        return _internal_clientInfo;
     }
 
     [Bindable(event="propertyChange")]
@@ -147,8 +160,12 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
         return _internal_metaData;
     }
 
+    public function clearAssociations() : void
+    {
+    }
+
     /**
-     * data property setters
+     * data/source property setters
      */
 
     public function set autoCommit(value:Boolean) : void
@@ -211,16 +228,6 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
         }
     }
 
-    public function set clientInfo(value:Object) : void
-    {
-        var oldValue:Object = _internal_clientInfo;
-        if (oldValue !== value)
-        {
-            _internal_clientInfo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "clientInfo", oldValue, _internal_clientInfo));
-        }
-    }
-
     public function set transactionIsolation(value:int) : void
     {
         var oldValue:int = _internal_transactionIsolation;
@@ -228,6 +235,16 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
         {
             _internal_transactionIsolation = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "transactionIsolation", oldValue, _internal_transactionIsolation));
+        }
+    }
+
+    public function set clientInfo(value:Object) : void
+    {
+        var oldValue:Object = _internal_clientInfo;
+        if (oldValue !== value)
+        {
+            _internal_clientInfo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "clientInfo", oldValue, _internal_clientInfo));
         }
     }
 
@@ -252,7 +269,7 @@ public class _Super_Connection extends flash.events.EventDispatcher implements c
     }
 
     /**
-     * Data property setter listeners
+     * Data/source property setter listeners
      *
      * Each data property whose value affects other properties or the validity of the entity
      * needs to invalidate all previously calculated artifacts. These include:
