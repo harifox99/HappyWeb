@@ -22,7 +22,7 @@
 			[Bindable]
 			private var max:String = "40";
 			[Bindable]
-			private var min:String = "-15";
+			private var min:String = "-20";
 			public function creationCompleteHandler(event:Event):void
 			{
 				m1bAverage.selected = false;
