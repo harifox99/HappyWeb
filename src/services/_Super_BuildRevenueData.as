@@ -50,12 +50,19 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "buildRevenueData";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "buildRevenueData";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'findLongTermByDate' operation. It returns an mx.rpc.AsyncToken whose 
@@ -71,8 +78,7 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
     public function findLongTermByDate(arg0:String, arg1:Date, arg2:Date) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findLongTermByDate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -90,8 +96,7 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
     public function insertNewRevenue() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertNewRevenue");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -109,8 +114,7 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
     public function main(arg0:ArrayCollection) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("main");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -128,8 +132,7 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
     public function findListByDate(arg0:String, arg1:Date, arg2:Date) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findListByDate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -147,8 +150,7 @@ internal class _Super_BuildRevenueData extends com.adobe.fiber.services.wrapper.
     public function insertBatchList() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertBatchList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      

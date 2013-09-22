@@ -10,7 +10,14 @@ package services
 
 public class BuildMacroEconomicData extends _Super_BuildMacroEconomicData
 {
-
+    /**
+     * Override super.init() to provide any initialization customization if needed.
+     */
+    protected override function preInitializeService():void
+    {
+        super.preInitializeService();
+        // Initialization customization goes here
+    }
                
 }
 

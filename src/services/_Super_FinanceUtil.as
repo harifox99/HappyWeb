@@ -115,12 +115,19 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "financeUtil";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "financeUtil";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'getRiskMapByYear' operation. It returns an mx.rpc.AsyncToken whose 
@@ -136,8 +143,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getRiskMapByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getRiskMapByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -155,8 +161,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getEarningPowerByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getEarningPowerByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -174,8 +179,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getCashFlowByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getCashFlowByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -193,8 +197,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getNonOperatingAnalysisBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getNonOperatingAnalysisBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -212,8 +215,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getEarningPowerBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getEarningPowerBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -231,8 +233,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getPerShareBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getPerShareBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -250,8 +251,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getShortTermLiquidityByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getShortTermLiquidityByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -269,8 +269,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getLongTermInvestmentBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getLongTermInvestmentBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -288,8 +287,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getShortTermLiquidityBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getShortTermLiquidityBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -307,8 +305,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getPerShareByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getPerShareByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -326,8 +323,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getROEAnalysisByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getROEAnalysisByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -345,8 +341,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getCCCBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getCCCBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -364,8 +359,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getLongTermInvestmentByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getLongTermInvestmentByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -383,8 +377,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getEarningQualityBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getEarningQualityBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -402,8 +395,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getfinancialStructureAnalysisByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getfinancialStructureAnalysisByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -421,8 +413,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getEarningQualityByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getEarningQualityByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -440,8 +431,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getNonOperatingAnalysisByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getNonOperatingAnalysisByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -459,8 +449,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getCCCByYear(arg0:String, arg1:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getCCCByYear");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -478,8 +467,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getROEAnalysisBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getROEAnalysisBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      
@@ -497,8 +485,7 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getfinancialStructureAnalysisBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getfinancialStructureAnalysisBySeason");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      

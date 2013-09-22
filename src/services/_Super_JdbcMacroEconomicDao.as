@@ -68,12 +68,19 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "jdbcMacroEconomicDao";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "jdbcMacroEconomicDao";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'findByDate' operation. It returns an mx.rpc.AsyncToken whose 
@@ -89,8 +96,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function findByDate(arg0:Date, arg1:Date) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findByDate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -108,8 +114,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function afterPropertiesSet() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("afterPropertiesSet");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -127,8 +132,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function getSimpleJdbcTemplate() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getSimpleJdbcTemplate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -146,8 +150,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function getDataSource() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getDataSource");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -165,8 +168,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function getJdbcTemplate() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getJdbcTemplate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -184,8 +186,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function setJdbcTemplate(arg0:valueObjects.JdbcTemplate) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("setJdbcTemplate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -203,8 +204,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function findAll() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findAll");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -222,8 +222,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function setDataSource(arg0:valueObjects.DataSource) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("setDataSource");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -241,8 +240,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function getMessage() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getMessage");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -260,8 +258,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function insertBatch(arg0:ArrayCollection) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertBatch");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -279,8 +276,7 @@ internal class _Super_JdbcMacroEconomicDao extends com.adobe.fiber.services.wrap
     public function update(arg0:String, arg1:String, arg2:String, arg3:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("update");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3) ;
         return _internal_token;
     }
      

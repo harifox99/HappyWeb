@@ -41,12 +41,19 @@ internal class _Super_GetJournalMetaData extends com.adobe.fiber.services.wrappe
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "getJournalMetaData";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "getJournalMetaData";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'getAppoachList' operation. It returns an mx.rpc.AsyncToken whose 
@@ -62,8 +69,7 @@ internal class _Super_GetJournalMetaData extends com.adobe.fiber.services.wrappe
     public function getAppoachList() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getAppoachList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -81,8 +87,7 @@ internal class _Super_GetJournalMetaData extends com.adobe.fiber.services.wrappe
     public function getReasonList() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getReasonList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      

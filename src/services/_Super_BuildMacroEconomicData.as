@@ -46,12 +46,19 @@ internal class _Super_BuildMacroEconomicData extends com.adobe.fiber.services.wr
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "buildMacroEconomicData";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "buildMacroEconomicData";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'findAllList' operation. It returns an mx.rpc.AsyncToken whose 
@@ -67,8 +74,7 @@ internal class _Super_BuildMacroEconomicData extends com.adobe.fiber.services.wr
     public function findAllList() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findAllList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      
@@ -86,8 +92,7 @@ internal class _Super_BuildMacroEconomicData extends com.adobe.fiber.services.wr
     public function main(arg0:ArrayCollection) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("main");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -105,8 +110,7 @@ internal class _Super_BuildMacroEconomicData extends com.adobe.fiber.services.wr
     public function findListByDate(arg0:Date, arg1:Date) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findListByDate");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -124,8 +128,7 @@ internal class _Super_BuildMacroEconomicData extends com.adobe.fiber.services.wr
     public function insertBatch() : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertBatch");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send() ;
         return _internal_token;
     }
      

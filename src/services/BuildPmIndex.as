@@ -10,7 +10,14 @@ package services
 
 public class BuildPmIndex extends _Super_BuildPmIndex
 {
-
+    /**
+     * Override super.init() to provide any initialization customization if needed.
+     */
+    protected override function preInitializeService():void
+    {
+        super.preInitializeService();
+        // Initialization customization goes here
+    }
                
 }
 

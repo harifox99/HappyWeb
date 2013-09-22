@@ -38,12 +38,19 @@ internal class _Super_RoeAnalysis extends com.adobe.fiber.services.wrapper.Remot
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "roeAnalysis";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "roeAnalysis";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'getDemandROEList' operation. It returns an mx.rpc.AsyncToken whose 
@@ -59,8 +66,7 @@ internal class _Super_RoeAnalysis extends com.adobe.fiber.services.wrapper.Remot
     public function getDemandROEList(arg0:int, arg1:int, arg2:int) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getDemandROEList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }
      

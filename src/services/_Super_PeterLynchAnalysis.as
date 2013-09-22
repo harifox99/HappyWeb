@@ -37,12 +37,19 @@ internal class _Super_PeterLynchAnalysis extends com.adobe.fiber.services.wrappe
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "peterLynchAnalysis";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "peterLynchAnalysis";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'getPeterLynchAnalysis' operation. It returns an mx.rpc.AsyncToken whose 
@@ -58,8 +65,7 @@ internal class _Super_PeterLynchAnalysis extends com.adobe.fiber.services.wrappe
     public function getPeterLynchAnalysis(arg0:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getPeterLynchAnalysis");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      

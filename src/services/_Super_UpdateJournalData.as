@@ -47,12 +47,19 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
-        destination = "updateJournalData";
 
 
-
+         preInitializeService();
          model_internal::initialize();
     }
+    
+    //init initialization routine here, child class to override
+    protected function preInitializeService():void
+    {
+        destination = "updateJournalData";
+      
+    }
+    
 
     /**
       * This method is a generated wrapper used to call the 'closeJournalData' operation. It returns an mx.rpc.AsyncToken whose 
@@ -68,8 +75,7 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     public function closeJournalData(arg0:String, arg1:int) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("closeJournalData");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -87,8 +93,7 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     public function insertJournalData(arg0:valueObjects.JournalEntity) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertJournalData");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
@@ -106,8 +111,7 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     public function findJournal(arg0:String, arg1:int) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findJournal");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
         return _internal_token;
     }
      
@@ -125,8 +129,7 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     public function findJournalList(arg0:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findJournalList");
-        var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      
