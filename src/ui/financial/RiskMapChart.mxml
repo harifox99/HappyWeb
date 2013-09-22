@@ -121,7 +121,8 @@
 					<mx:DataGridColumn dataField="f" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
 					<mx:DataGridColumn dataField="g" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
 					<mx:DataGridColumn dataField="h" headerText="" itemRenderer="org.bear.util.PriceLabel"/>     
-					<mx:DataGridColumn dataField="i" headerText="" itemRenderer="org.bear.util.PriceLabel"/>  
+					<mx:DataGridColumn dataField="i" headerText="" itemRenderer="org.bear.util.PriceLabel"/> 
+					<mx:DataGridColumn dataField="j" headerText="" itemRenderer="org.bear.util.PriceLabel"/> 
 				</mx:columns>   
 			</mx:DataGrid>
 		</mx:VBox>
