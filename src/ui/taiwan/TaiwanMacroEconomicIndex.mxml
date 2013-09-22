@@ -204,7 +204,7 @@
 				<mx:CheckBox id="semiBox" label="半導體接單出貨比(*10)" selected="true" click="semiIndex_clickHandler(event)" enabled="false"/>
 				<mx:CheckBox id="overworkTimeBox" label="每月加班工時" selected="true" click="overworkTime_clickHandler(event)" enabled="false"/>
 				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="true"/>
-				<mx:CheckBox id="sixMonthIndex" label="6個月平滑化年變動率" click="sixMonthIndex_clickHandler(event)" enabled="false"/>
+				<mx:CheckBox id="sixMonthIndex" label="景氣領先指標年增率" click="sixMonthIndex_clickHandler(event)" enabled="true"/>
 				<mx:CheckBox id="demandDeposits" label="活期存款年增率" click="demandDeposits_clearHandler(event)" selected="true"/>
 			</mx:FormItem>
 			<mx:HRule width="100%"/>
@@ -281,8 +281,8 @@
 					</mx:LineSeries>
 					<mx:LineSeries id="sixMonthLeadChart"
 								   xField="year"
-								   yField="sixMonthLeadIndex"
-								   displayName="6個月平滑化年變動率">
+								   yField="generalIndexYoy"
+								   displayName="景氣領先指標年增率">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="sixMonthLeadAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
