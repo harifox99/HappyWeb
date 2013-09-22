@@ -25,7 +25,7 @@ package org.bear.entity {
         protected var _month:String;
         protected var _overworkTime:String;
         protected var _semiIndex:String;
-        protected var _sixMonthLeadIndex:String;
+        protected var _generalIndexYoy:String;
         protected var _stockMoneyIndex:Number;
         protected var _stockMoneyMoM:Number;
         protected var _stockMoneyNumber:int;
@@ -114,11 +114,11 @@ package org.bear.entity {
             return _semiIndex;
         }
 
-        public function set sixMonthLeadIndex(value:String):void {
-            _sixMonthLeadIndex = value;
+        public function set generalIndexYoy(value:String):void {
+            _generalIndexYoy = value;
         }
-        public function get sixMonthLeadIndex():String {
-            return _sixMonthLeadIndex;
+        public function get generalIndexYoy():String {
+            return _generalIndexYoy;
         }
 
         public function set stockMoneyIndex(value:Number):void {
@@ -203,7 +203,7 @@ package org.bear.entity {
             _month = input.readObject() as String;
             _overworkTime = input.readObject() as String;
             _semiIndex = input.readObject() as String;
-            _sixMonthLeadIndex = input.readObject() as String;
+            _generalIndexYoy = input.readObject() as String;
             _stockMoneyIndex = function(o:*):Number { return (o is Number ? o as Number : Number.NaN) } (input.readObject());
             _stockMoneyMoM = function(o:*):Number { return (o is Number ? o as Number : Number.NaN) } (input.readObject());
             _stockMoneyNumber = input.readObject() as int;
@@ -228,7 +228,7 @@ package org.bear.entity {
             output.writeObject(_month);
             output.writeObject(_overworkTime);
             output.writeObject(_semiIndex);
-            output.writeObject(_sixMonthLeadIndex);
+            output.writeObject(_generalIndexYoy);
             output.writeObject(_stockMoneyIndex);
             output.writeObject(_stockMoneyMoM);
             output.writeObject(_stockMoneyNumber);
