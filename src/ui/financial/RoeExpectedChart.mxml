@@ -24,7 +24,7 @@
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				response.token = this.roeAnalysis.getDemandROEList(parseInt(this.totalYear.text), 
-				parseInt(this.demandYear.text), parseInt(this.roe.text));
+				parseInt(this.demandYear.text), parseInt(this.roe.text), this.discountRate.text);
 			}
 
 			protected function callresponder_resultHandler(event:ResultEvent):void
@@ -86,6 +86,8 @@
 				<mx:Spacer width="30"/>
 				<mx:Label text="請輸入期望ROE(%)"/>
 				<s:TextInput id="roe" maxChars="6" width="65" text="15"/>
+				<mx:Label text="請輸入期望折線率(%，空白表示不期望)"/>
+				<s:TextInput id="discountRate" maxChars="6" width="65" text="15"/>
 				<mx:Spacer width="30"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 				<mx:Label text="共"/>
