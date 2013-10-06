@@ -83,12 +83,12 @@
 				<s:TextInput id="demandYear" maxChars="4" width="65" text="8"/>
 				<mx:Label text="總年度"/>
 				<s:TextInput id="totalYear" maxChars="2" width="65" text="10"/>				
-				<mx:Spacer width="30"/>
+				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望ROE(%)"/>
 				<s:TextInput id="roe" maxChars="6" width="65" text="15"/>
 				<mx:Label text="請輸入期望折線率(%，空白表示不期望)"/>
-				<s:TextInput id="discountRate" maxChars="6" width="65" text="15"/>
-				<mx:Spacer width="30"/>
+				<s:TextInput id="discountRate" maxChars="6" width="65" text=""/>
+				<mx:Spacer width="10"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 				<mx:Label text="共"/>
 				<mx:Label text="{this.listData.length}"/>
