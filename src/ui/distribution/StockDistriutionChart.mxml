@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.rpc.events.ResultEvent;
+			import mx.collections.*;
+			import mx.graphics.IFill;
+			import mx.graphics.SolidColor;
+			import mx.collections.ArrayCollection;
+			import mx.charts.ChartItem;
+			import mx.charts.series.items.ColumnSeriesItem;
+			[Bindable]
+			private var listData:ArrayCollection;
+			protected function distributionAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				
+			}
+			
+			protected function callresponder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+			}
+			
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = this.distributionAnalysis.getDistribution(this.stockID.text, parseInt(this.duration.text));
+				//this.distributionAnalysis_activateHandler(event);
+			}
+			
+			private function myFillFunction(element:ChartItem, index:Number):IFill
+			{
+				// Default to green.
+				var c:SolidColor = new SolidColor(0x00FF00);
+				var item:ColumnSeriesItem = ColumnSeriesItem(element);
+				var sales:Number = Number(item.yValue);
+				if (sales < 0) 
+				{
+					// The first column should be green, no matter the value.
+					return c;
+				} 
+				else 
+				{					
+					c.color = 0xFF0000;
+					return c;
+				}				
+			}
+			
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<services:DistributionAnalysis id="distributionAnalysis" activate="distributionAnalysis_activateHandler(event)" showBusyCursor="true"/>
+		<s:CallResponder id="response" result="callresponder_resultHandler(event)"/>
+	</fx:Declarations>
+	<mx:Panel title="籌碼分析">
+		<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
+			<s:TextInput id="stockID" maxChars="4" width="65" text="4702"/>
+			<mx:Label text="總月份（最多過去12個月）"/>
+			<s:TextInput id="duration" maxChars="2" width="65" text="10"/>
+			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+		</mx:FormItem>
+		<mx:HRule width="100%"/>
+		<mx:HBox>		
+			<mx:VBox>			
+				<mx:ColumnChart id="retailInvestorChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="retailInvestorColumn"
+							xField="yearMonth" 
+							yField="retailInvestor"
+							displayName="散戶(少於100張)" 
+							fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+				<mx:Legend dataProvider="{retailInvestorChart}"/>
+			</mx:VBox>
+			<mx:VBox>			
+				<mx:ColumnChart id="mediumInvestorChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="mediumInvestorColumn"
+										 xField="yearMonth" 
+										 yField="mediumInvestor"
+										 displayName="中實戶(100-400張)"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+				<mx:Legend dataProvider="{mediumInvestorChart}"/>
+			</mx:VBox>
+		</mx:HBox>
+		
+		<mx:HBox>		
+			<mx:VBox>			
+				<mx:ColumnChart id="majorInvestorChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="majorInvestorColumn"
+										 xField="yearMonth" 
+										 yField="majorInvestor"
+										 displayName="大戶(400-1000張)"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+			<mx:VBox>			
+				<mx:ColumnChart id="majorShareholdersChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="majorShareholdersColumn"
+										 xField="yearMonth" 
+										 yField="majorShareholders"
+										 displayName="大股東(600張以上)"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+		</mx:HBox>
+		
+		<mx:HBox>		
+			<mx:VBox>			
+				<mx:ColumnChart id="threeBigChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="threeBigColumn"
+										 xField="yearMonth" 
+										 yField="threeBig"
+										 displayName="三大法人"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+			<mx:VBox>			
+				<mx:ColumnChart id="strongStockHolderChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="strongStockHolderColumn"
+										 xField="yearMonth" 
+										 yField="strongStockHolder"
+										 displayName="10%大股東"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+		</mx:HBox>
+		
+		<mx:HBox>		
+			<mx:VBox>			
+				<mx:ColumnChart id="supervisorsChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="supervisorsColumn"
+										 xField="yearMonth" 
+										 yField="supervisors"
+										 displayName="董監持股"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+			<mx:VBox>			
+				<mx:ColumnChart id="managerChart"
+								dataProvider="{this.listData}"
+								showDataTips="true"
+								height="100%"
+								width="500">
+					<mx:horizontalAxis>
+						<mx:CategoryAxis categoryField="yearMonth"/>
+					</mx:horizontalAxis>
+					<mx:series>
+						<mx:ColumnSeries id="managerColumn"
+										 xField="yearMonth" 
+										 yField="manager"
+										 displayName="經理人"
+										 fillFunction="myFillFunction"/>
+					</mx:series>
+				</mx:ColumnChart>
+			</mx:VBox>
+		</mx:HBox>
+	</mx:Panel>
+</s:Group>
