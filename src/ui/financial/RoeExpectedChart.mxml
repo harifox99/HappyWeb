@@ -86,7 +86,7 @@
 				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望ROE(%)"/>
 				<s:TextInput id="roe" maxChars="6" width="65" text="15"/>
-				<mx:Label text="請輸入期望折線率(%，空白表示不期望)"/>
+				<mx:Label text="請輸入期望折現率(%，空白表示不期望)"/>
 				<s:TextInput id="discountRate" maxChars="6" width="65" text=""/>
 				<mx:Spacer width="10"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
