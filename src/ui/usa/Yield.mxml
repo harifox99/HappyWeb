@@ -110,7 +110,7 @@
 										  openField="spOpen" highField="spHigh" 
 										  lowField="spLow" closeField="spClose">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="spIndex" minimum="600" maximum="1600"/>
+							<mx:LinearAxis id="spIndex" minimum="600" maximum="1800"/>
 						</mx:verticalAxis>
 						<mx:fill>
 							<mx:SolidColor color="red"/>					
