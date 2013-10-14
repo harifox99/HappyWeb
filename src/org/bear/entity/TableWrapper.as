@@ -15,6 +15,15 @@ package org.bear.entity
 		private var _j:String;
 		private var _k:String;
 		private var _l:String;
+		private var _m:String;
+		private var _n:String;
+		private var _o:String;
+		private var _p:String;
+		private var _q:String;
+		private var _r:String;
+		private var _s:String;
+		private var _t:String;
+		private var _u:String;
 		/*
 		public function TableWrapper()
 		public function TableWrapper(a:String, b:String, c:String, 
@@ -56,6 +65,24 @@ package org.bear.entity
 				this._k = arrayList.getItemAt(10).toString();
 			if (arrayList.length > 11)
 				this._l = arrayList.getItemAt(11).toString();
+			if (arrayList.length > 12)
+				this._m = arrayList.getItemAt(12).toString();
+			if (arrayList.length > 13)
+				this._n = arrayList.getItemAt(13).toString();
+			if (arrayList.length > 14)
+				this._o = arrayList.getItemAt(14).toString();
+			if (arrayList.length > 15)
+				this._p = arrayList.getItemAt(15).toString();
+			if (arrayList.length > 16)
+				this._q = arrayList.getItemAt(16).toString();
+			if (arrayList.length > 17)
+				this._r = arrayList.getItemAt(17).toString();
+			if (arrayList.length > 18)
+				this._s = arrayList.getItemAt(18).toString();
+			if (arrayList.length > 19)
+				this._t = arrayList.getItemAt(19).toString();
+			if (arrayList.length > 20)
+				this._u = arrayList.getItemAt(20).toString();
 		}
 		public function set a(value:String):void {
 			_a = value;
@@ -128,6 +155,60 @@ package org.bear.entity
 		}
 		public function get l():String {
 			return _l;
+		}
+		public function set m(value:String):void {
+			_m = value;
+		}
+		public function get m():String {
+			return _m;
+		}
+		public function set n(value:String):void {
+			_n = value;
+		}
+		public function get n():String {
+			return _n;
+		}
+		public function set o(value:String):void {
+			_o = value;
+		}
+		public function get o():String {
+			return _o;
+		}
+		public function set p(value:String):void {
+			_p = value;
+		}
+		public function get p():String {
+			return _p;
+		}
+		public function set q(value:String):void {
+			_q = value;
+		}
+		public function get q():String {
+			return _q;
+		}
+		public function set r(value:String):void {
+			_r = value;
+		}
+		public function get r():String {
+			return _r;
+		}
+		public function set s(value:String):void {
+			_s = value;
+		}
+		public function get s():String {
+			return _s;
+		}
+		public function set t(value:String):void {
+			_t = value;
+		}
+		public function get t():String {
+			return _t;
+		}
+		public function set u(value:String):void {
+			_u = value;
+		}
+		public function get u():String {
+			return _u;
 		}
 	}
 }
