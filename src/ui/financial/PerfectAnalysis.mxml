@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" 
+		 creationComplete="creationCompleteHandler(event)">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.*;
+			import mx.events.FlexEvent;
+			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			public function creationCompleteHandler(event:FlexEvent):void
+			{
+				demandOperatingProfit.selectedIndex = 2;
+				demandPreTaxIncome.selectedIndex = 2;
+			}
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = this.perfectAnalysis.analysis(demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
+					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text));
+			}
+			protected function perfectAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+			}
+			
+			protected function response_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.convertData(listData);
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var dataList:ArrayList;
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					dataList = new ArrayList();
+					for (var j:int = 0; j < listData.getItemAt(i).length; j++)
+					{
+						dataList.addItem(listData.getItemAt(i).getItemAt(j));
+					}
+					tableData.addItem(new TableWrapper(dataList));
+				}
+				
+			}
+			
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<services:PerfectAnalysis id="perfectAnalysis" activate="perfectAnalysis_activateHandler(event)" showBusyCursor="true"/>
+		<s:CallResponder id="response" result="response_resultHandler(event)"/>
+	</fx:Declarations>
+	<mx:Panel title="終極股票分析">		
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="YoY連續成長月份" direction="horizontal" width="100%">
+				<mx:ComboBox id="demandYoy">
+					<mx:ArrayCollection>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+						<fx:Object label="5" data="5"/>
+						<fx:Object label="6" data="6"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+				<mx:Label text="營業利益率連續成長季數"/>
+				<mx:ComboBox id="demandOperatingProfit" >
+					<mx:ArrayCollection>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+				<mx:Label text="稅前淨利率連續成長季數"/>
+				<mx:ComboBox id="demandPreTaxIncome" >
+					<mx:ArrayCollection>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+			</mx:FormItem>
+			<mx:FormItem label="請輸入期望毛利率(%)" direction="horizontal" width="100%">
+				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="20"/>				
+				<mx:Spacer width="20"/>
+				<mx:Label text="請輸入期望營業利益率(%)"/>
+				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="10"/>
+				<mx:Label text="請輸入期望本益比"/>
+				<s:TextInput id="expectedPe" maxChars="6" width="65" text="12"/>
+				<mx:Spacer width="10"/>
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+			</mx:FormItem>
+			<mx:Spacer height="10"/>
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1800" height="1200">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="a" headerText=""/>     
+					<mx:DataGridColumn dataField="b" headerText=""/>     
+					<mx:DataGridColumn dataField="c" headerText=""/>  
+					<mx:DataGridColumn dataField="d" headerText=""/>     
+					<mx:DataGridColumn dataField="e" headerText=""/>     
+					<mx:DataGridColumn dataField="f" headerText=""/>  
+					<mx:DataGridColumn dataField="g" headerText=""/>     
+					<mx:DataGridColumn dataField="h" headerText=""/>     
+					<mx:DataGridColumn dataField="i" headerText=""/>  
+					<mx:DataGridColumn dataField="j" headerText=""/>  
+					<mx:DataGridColumn dataField="k" headerText=""/> 
+					<mx:DataGridColumn dataField="l" headerText=""/>  
+					<mx:DataGridColumn dataField="m" headerText=""/> 
+					<mx:DataGridColumn dataField="n" headerText=""/>  
+					<mx:DataGridColumn dataField="o" headerText=""/> 
+					<mx:DataGridColumn dataField="p" headerText=""/> 
+					<mx:DataGridColumn dataField="q" headerText=""/> 
+					<mx:DataGridColumn dataField="r" headerText=""/> 
+					<mx:DataGridColumn dataField="s" headerText=""/> 
+					<mx:DataGridColumn dataField="t" headerText=""/> 
+					<mx:DataGridColumn dataField="u" headerText=""/> 
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
