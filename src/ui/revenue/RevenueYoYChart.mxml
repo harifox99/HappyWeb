@@ -303,10 +303,10 @@
 			<mx:FormItem label="請輸入股票代碼" direction="horizontal">
 				<s:TextInput id="stockID"/>
 				<mx:CheckBox id="yoyBox" label="營業收入YoY" click="yoy_clickHandler(event)" selected="true"/>
-				<mx:CheckBox id="momBox" label="營業收入MoM" click="mom_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="momBox" label="營業收入MoM" click="mom_clickHandler(event)" selected="false"/>
 				<mx:CheckBox id="accumulationBox" label="累計營收" click="accumulation_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="turnoverRatioBox" label="週轉率" click="turnoverRatioBox_clickHandler(event)" selected="true"/>
-				<mx:CheckBox id="accumulationYearBox" label="年度累計營收" click="accumulationYearBox_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="accumulationYearBox" label="年度累計營收" click="accumulationYearBox_clickHandler(event)" selected="false"/>
 			</mx:FormItem>
 			<mx:HRule width="100%"/>
 			<mx:ColumnChart id="revenueIncreaseChart"
@@ -342,7 +342,7 @@
 					<mx:LineSeries id="accumulationYear"
 								   xField="yearMonth"
 								   yField="accumulationOneYear"
-								   displayName="年度累積營業收入">
+								   displayName="年度累積營業收入" visible="false">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="accumulationOneYearAxis"/>
 						</mx:verticalAxis>
@@ -350,7 +350,7 @@
 					<mx:LineSeries id="mom"
 								   xField="yearMonth"
 								   yField="momRevenue"
-								   displayName="營業收入MoM(%)">
+								   displayName="營業收入MoM(%)" visible="false">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="momAxis"/>
 						</mx:verticalAxis>
