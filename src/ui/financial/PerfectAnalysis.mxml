@@ -22,7 +22,8 @@
 			}
 			protected function button_clickHandler(event:MouseEvent):void
 			{
-				response.token = this.perfectAnalysis.analysis(demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
+				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, 
+					demandOperatingProfit.selectedItem.data, demandPreTaxIncome.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text));
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
@@ -64,13 +65,19 @@
 	<mx:Panel title="終極股票分析">		
 		<mx:VBox>
 			<mx:Spacer height="10"/>
-			<mx:FormItem label="YoY連續成長月份" direction="horizontal" width="100%">
-				<mx:ComboBox id="demandYoy">
+			<mx:FormItem label="YoY連續總月份數" direction="horizontal" width="100%">
+				<mx:ComboBox id="totalYoy">
 					<mx:ArrayCollection>
-						<fx:Object label="3" data="3"/>
 						<fx:Object label="4" data="4"/>
 						<fx:Object label="5" data="5"/>
 						<fx:Object label="6" data="6"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+				<mx:Label text="YoY期望成長月份數"/>
+				<mx:ComboBox id="demandYoy" >
+					<mx:ArrayCollection>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
 				<mx:Label text="營業利益率連續成長季數"/>
@@ -105,7 +112,7 @@
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
-			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1800" height="1200">
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1800" height="800">
 				<mx:columns>     
 					<mx:DataGridColumn dataField="a" headerText=""/>     
 					<mx:DataGridColumn dataField="b" headerText=""/>     
