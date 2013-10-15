@@ -183,7 +183,7 @@
 				{
 					functionViewStack.selectedIndex = 40; 
 				}
-				else if (leaf == "終極小聶選股法")
+				else if (leaf == "綜合選股法")
 				{
 					functionViewStack.selectedIndex = 41; 
 				}
@@ -246,7 +246,7 @@
 						<node label="巴菲特分析法"/>
 						<node label="林區/葛拉漢評價法"/>
 						<node label="連續年度ROE期望分析"/>
-						<node label="終極小聶選股法"/>
+						<node label="綜合選股法"/>
 					</class>	
 					<class label="投資心理">
 						<node label="交易賺錢時的正面結局與負面結局"/>
