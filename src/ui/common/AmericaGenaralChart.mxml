@@ -20,9 +20,13 @@
 			[Bindable]
 			public var field2:String;
 			[Bindable]
+			public var field3:String;
+			[Bindable]
 			public var name1:String; 
 			[Bindable]
 			public var name2:String;
+			[Bindable]
+			public var name3:String; 
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -69,12 +73,20 @@
 							<mx:LinearAxis id="axis2" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
+					<mx:LineSeries id="chart3"
+								   xField="date"
+								   yField="{this.field3}"
+								   displayName="{this.name3}">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis3" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
 					<mx:CandlestickSeries id="spIndexChart"   
 										  displayName="SP500"
 										  openField="spOpen" highField="spHigh" 
 										  lowField="spLow" closeField="spClose">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="spIndex" minimum="600" maximum="1800"/>
+							<mx:LinearAxis id="spIndex" minimum="400"/>
 						</mx:verticalAxis>
 						<mx:fill>
 							<mx:SolidColor color="red"/>					
