@@ -98,7 +98,7 @@
 								   dataFunction="dataFunc"
 								   displayName="實質利率">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="interestRateAxis" minimum="-4" maximum="6"/>
+							<mx:LinearAxis id="interestRateAxis" minimum="-4" maximum="10"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					<!--
@@ -117,7 +117,16 @@
 						<mx:verticalAxis>
 							<mx:LinearAxis id="crbAxis" minimum="100" maximum="480"/>
 						</mx:verticalAxis>
-					</mx:LineSeries>			
+					</mx:LineSeries>	
+					
+					<mx:LineSeries id="nominalInterestChart"
+								   xField="date"
+								   yField="tb3ms"
+								   displayName="名目短期利率（3個月國庫券）">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="nominalInterestAxis" minimum="-4" maximum="10"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>	
 				</mx:series>
 			</mx:ColumnChart>
 			<mx:Legend dataProvider="{realInterestRateChart}" fontSize="15"/>
