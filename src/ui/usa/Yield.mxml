@@ -95,14 +95,22 @@
 									 displayName="美國10年期公債-3個月國庫券殖利率利差"
 									 dataFunction="dataFunc">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="nfpAxis" minimum="-1" maximum="4"/>
+							<mx:LinearAxis id="nfpAxis"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="baaChart"
 								   displayName="BAA殖利率與10年期公債利差"
 								   dataFunction="dataFuncBaa">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="baaAxis" minimum="-1" maximum="4"/>
+							<mx:LinearAxis id="baaAxis"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					<mx:LineSeries id="HighYieldSpreadsChart"
+								   displayName="高收益債利差" 
+								   xField="date"
+								   yField="bamlh0a0hym2">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="highYieldSpreadsAxis"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:CandlestickSeries id="spIndexChart"   
@@ -110,7 +118,7 @@
 										  openField="spOpen" highField="spHigh" 
 										  lowField="spLow" closeField="spClose">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="spIndex" minimum="600" maximum="1800"/>
+							<mx:LinearAxis id="spIndex" minimum="400"/>
 						</mx:verticalAxis>
 						<mx:fill>
 							<mx:SolidColor color="red"/>					
