@@ -138,7 +138,7 @@
 					if (cpi.selected == true)					
 						dataArray.push(americanMacroEntity.cpi);
 					if (permitnsa.selected == true)
-						dataArray.push(americanMacroEntity.permitnsa);
+						dataArray.push(americanMacroEntity.permitnsaYoy);
 					if (neworder.selected == true)
 						dataArray.push(americanMacroEntity.neworder);
 					if (rsafs.selected == true)
@@ -250,7 +250,7 @@
 					</mx:LineSeries>
 					<mx:LineSeries id="permitnsaChart"
 								   xField="date"
-								   yField="permitnsa"
+								   yField="permitnsaYoy"
 								   displayName="建築許可年增率">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="permitnsaAxis" minimum="{this.min}" maximum="{this.max}"/>
@@ -277,7 +277,7 @@
 										  openField="spOpen" highField="spHigh" 
 										  lowField="spLow" closeField="spClose">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="spIndex" minimum="400" maximum="1800"/>
+							<mx:LinearAxis id="spIndex" minimum="400"/>
 						</mx:verticalAxis>
 						<mx:fill>
 							<mx:SolidColor color="red"/>					
