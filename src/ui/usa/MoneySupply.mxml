@@ -37,7 +37,8 @@
 	</fx:Declarations>
 	<common:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="M1"  
 								field1="m1sl" title="貨幣供給額" width="100%" height="100%"
-								field2="mzmsl" name2="MZM"/>
+								field2="mzmsl" name2="MZM"
+								field3="tb3ms" name3="名目短期利率（3個月國庫券）"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
 </mx:Module>
 
