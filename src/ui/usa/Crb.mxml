@@ -25,7 +25,8 @@
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
 				generalChart.index = index;
-				generalChart.textArea.text = "";
+				generalChart.textArea.text = "1. 原料商品大漲，是貨幣供給成長過速，低實質利率及強勢經濟成長的結果，這三項要素的完美組合，使通膨遭到推升!" +
+					"2. 當貨幣供給成長率走低、實質短期利率高升時，經濟情勢、通貨膨脹及原料商品走緩的情勢會更加明顯";
 			}
 			
 		]]>
