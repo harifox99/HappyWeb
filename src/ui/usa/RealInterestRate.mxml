@@ -46,6 +46,23 @@
 				
 			}
 			
+			private function dataBaselineFunc(series:Series, item:Object, fieldName:String):Object 
+			{
+				//trace("fieldName: " + fieldName);
+				const REAL_INTEREST_BASE:Number = 1.4;
+				if(fieldName == "yValue")
+				{
+					var cpi:int = item.baseline;
+					var yield:Number = cpi + REAL_INTEREST_BASE;
+					return yield;
+				}
+				else if(fieldName == "xValue")
+					return(item.date);
+				else
+					return null; 
+				
+			}
+			
 			private function dataWithZeroBaseFunc(series:Series, item:Object, fieldName:String):Object 
 			{
 				//trace("fieldName: " + fieldName);
@@ -133,6 +150,22 @@
 						<mx:verticalAxis>
 							<mx:LinearAxis id="nominalInterestAxis" minimum="-4" maximum="10"/>
 						</mx:verticalAxis>
+					</mx:LineSeries>	
+					
+					<mx:LineSeries id="baselineChart"
+								   xField="date"
+								   yField="baseline"
+								   dataFunction="dataBaselineFunc"
+								   displayName="實質利率基準線(1.4)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="baselineAxis" minimum="-4" maximum="10"/>
+						</mx:verticalAxis>
+						<mx:lineStroke>
+							<mx:SolidColorStroke 
+								color="0xFF0000" 
+								weight="2" 
+								alpha=".2"/>
+						</mx:lineStroke>      
 					</mx:LineSeries>	
 				</mx:series>
 			</mx:ColumnChart>
