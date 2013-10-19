@@ -20,6 +20,13 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
+				this.textArea.text = 
+					"當實質利率降到1.4以下，或名目短期利率明顯低於通貨膨脹的一倍，" +
+					"不管是任何國家，以下這些情況都可能發生：\n" +
+					"1.通膨走高! 2.原料商品價格上漲! 3.經濟成長疲弱! 4.房地產大漲! 5.短期利率飆升!\n" +
+					"然而，一旦短期實質利率回升至1.4以上或名目短期利率達到通貨膨脹的一倍以上，上述的現象將出現反轉!" +
+					"所以歷史經驗告訴我們，當通貨膨脹下跌，或維持低檔期間，股票會是最佳選擇；" +
+					"而硬式資產如房地產、原物料等，在通貨膨脹走高或維持高檔時，則提供較佳的報酬!";
 			}
 			private function dataFunc(series:Series, item:Object, fieldName:String):Object 
 			{
@@ -28,8 +35,8 @@
 				if(fieldName == "yValue" && series.id == "interestRateChart")
 				{
 					var cpi:String = item.cpi;
-					var gs10:String = item.gs10;
-					var yield:Number = parseFloat(gs10) - parseFloat(cpi);
+					var tb3ms:String = item.tb3ms;
+					var yield:Number = parseFloat(tb3ms) - parseFloat(cpi);
 					return yield;
 				}
 				else if(fieldName == "xValue" && series.id == "interestRateChart")
