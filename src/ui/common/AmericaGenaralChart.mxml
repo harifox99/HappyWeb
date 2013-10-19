@@ -7,6 +7,7 @@
 			import mx.collections.ArrayCollection;
 			import mx.controls.Alert;
 			import mx.rpc.events.ResultEvent;
+			import mx.charts.chartClasses.Series;
 			[Bindable]
 			public var index:ArrayCollection;
 			[Bindable]
@@ -22,11 +23,61 @@
 			[Bindable]
 			public var field3:String;
 			[Bindable]
+			public var field4:String;
+			[Bindable]
+			public var field5:String;
+			[Bindable]
 			public var name1:String; 
 			[Bindable]
 			public var name2:String;
 			[Bindable]
 			public var name3:String; 
+			[Bindable]
+			public var name4:String; 
+			[Bindable]
+			public var name5:String; 
+			[Bindable]
+			public var zerobase:Number;
+			[Bindable]
+			public var attributeName1:String;
+			[Bindable]
+			public var attributeName2:String;
+			private function dataFunc(series:Series, item:Object, fieldName:String):Object
+			{
+				//trace("fieldName: " + fieldName);
+				if (this.field4 == null)
+					return null;
+				else if(fieldName == "yValue")
+				{
+					var attribute1:String = item[attributeName1];
+					var attribute2:String = item[attributeName2];
+					var yield:Number = parseFloat(attribute1) - parseFloat(attribute2);
+					return yield;
+				}
+				else if(fieldName == "xValue")
+					return(item.date);
+				else
+					return null; 
+				
+			}
+			
+			private function dataBaselineFunc(series:Series, item:Object, fieldName:String):Object 
+			{
+				//trace("fieldName: " + fieldName);
+				if (this.field5 == null)
+					return null;
+				else if(fieldName == "yValue")
+				{
+					var baseline:String = item.baseline;
+					var yield:Number = parseFloat(baseline) + 10;
+					return yield;
+				}
+				else if(fieldName == "xValue")
+					return(item.date);
+				else
+					return null; 
+				
+			}
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -80,6 +131,32 @@
 						<mx:verticalAxis>
 							<mx:LinearAxis id="axis3" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
+					</mx:LineSeries>
+					
+					<mx:LineSeries id="chart4"
+								   xField="date"
+								   yField="{this.field4}"
+								   displayName="{this.name4}"
+								   dataFunction="dataFunc">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis4" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					
+					<mx:LineSeries id="chart5"
+								   xField="date"
+								   yField="{this.field5}"
+								   displayName="{this.name5}"
+								   dataFunction="dataBaselineFunc">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="axis5" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+						<mx:lineStroke>
+							<mx:SolidColorStroke 
+								color="0xFF0000" 
+								weight="3" 
+								alpha="0.2"/>
+						</mx:lineStroke>     
 					</mx:LineSeries>
 					<mx:CandlestickSeries id="spIndexChart"   
 										  displayName="SP500"
