@@ -11,7 +11,7 @@
 			[Bindable]
 			private var index:ArrayCollection;
 			[Bindable]
-			private var min:String = "-3";
+			private var min:String = "-4";
 			[Bindable]
 			private var max:String = "22";
 			protected function send_clickHandler(event:MouseEvent):void
@@ -25,7 +25,9 @@
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
 				generalChart.index = index;
-				generalChart.textArea.text = "";
+				generalChart.textArea.text = "當貨幣供給額成長率低於4，顯示當時貨幣政策必定非常緊縮，此時經濟成長非常疲弱，股市表示亦不理想。\n" + 
+					  						 "反過來說，貨幣供給額年增率超過10%，顯示貨幣政策相當寬鬆!\n" +
+											 "最重要的市場指標如下：1.短期利率水準 2.貨幣供給成長率 3.BAA債券與十年期公債殖利率差 4.殖利率曲線";
 			}
 			
 		]]>
@@ -38,7 +40,9 @@
 	<common:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" name1="M1"  
 								field1="m1sl" title="貨幣供給額" width="100%" height="100%"
 								field2="mzmsl" name2="MZM"
-								field3="tb3ms" name3="名目短期利率（3個月國庫券）"/>
+								field3="tb3ms" name3="名目短期利率（3個月國庫券） "
+								field4="cpi" name4="實質利率" attributeName1="tb3ms" attributeName2="cpi"
+								field5="baseline" name5="榮枯基準線"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
 </mx:Module>
 
