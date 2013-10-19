@@ -180,6 +180,21 @@
 							<mx:LinearAxis id="pmiAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
+					
+					<mx:LineSeries id="baselineChart"
+								   xField="date"
+								   yField="baseline"
+								   displayName="PMI Base Index">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="baselineAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+						<mx:lineStroke>
+							<mx:SolidColorStroke 
+								color="0xFF0000" 
+								weight="3" 
+								alpha="0.2"/>
+						</mx:lineStroke>      
+					</mx:LineSeries>	
 					<mx:CandlestickSeries id="spIndexChart"   
 										  displayName="SP500"
 										  openField="spOpen" highField="spHigh" 
