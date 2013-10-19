@@ -8,6 +8,7 @@
 			import mx.controls.Alert;
 			import mx.rpc.events.ResultEvent;
 			import mx.charts.chartClasses.Series;
+			import org.bear.constant.*;
 			[Bindable]
 			private var index:ArrayCollection;
 			protected function send_clickHandler(event:MouseEvent):void
@@ -26,7 +27,9 @@
 					"1.通膨走高! 2.原料商品價格上漲! 3.經濟成長疲弱! 4.房地產大漲! 5.短期利率飆升!\n" +
 					"然而，一旦短期實質利率回升至1.4以上或名目短期利率達到通貨膨脹的一倍以上，上述的現象將出現反轉!\n" +
 					"所以歷史經驗告訴我們，當通貨膨脹下跌，或維持低檔期間，股票會是最佳選擇；\n" +
-					"而硬式資產如房地產、原物料等，在通貨膨脹走高或維持高檔時，則提供較佳的報酬!";
+					"而硬式資產如房地產、原物料等，在通貨膨脹走高或維持高檔時，則提供較佳的報酬!" +
+					"另如果美國名目利率為5%，實質利率2%；墨西哥名目利率35%，實質利率30%，則墨西哥匯率風險較高，" +
+					"因為美國的利率是通膨的兩倍以上，但是墨西哥利率不到通膨的1.2倍";
 			}
 			private function dataFunc(series:Series, item:Object, fieldName:String):Object 
 			{
@@ -49,12 +52,9 @@
 			private function dataBaselineFunc(series:Series, item:Object, fieldName:String):Object 
 			{
 				//trace("fieldName: " + fieldName);
-				const REAL_INTEREST_BASE:Number = 1.4;
 				if(fieldName == "yValue")
 				{
-					var cpi:int = item.baseline;
-					var yield:Number = cpi + REAL_INTEREST_BASE;
-					return yield;
+					return ConstVar.REAL_INTEREST_BASE;
 				}
 				else if(fieldName == "xValue")
 					return(item.date);
