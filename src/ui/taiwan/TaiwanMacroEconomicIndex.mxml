@@ -14,7 +14,7 @@
 			import mx.graphics.*;
 			import mx.rpc.events.ResultEvent;
 			
-			import org.bear.entity.MacroEconomicEntity;
+			import valueObjects.MacroEconomicEntity;
 			[Bindable]
 			private var entity:MacroEconomicEntity;	
 			[Bindable]
