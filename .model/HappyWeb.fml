@@ -1,136 +1,8 @@
-<?xml version="1.0" encoding="UTF-8"?>
 
 <model xmlns="http://ns.adobe.com/Fiber/1.0">
   <annotation name="ActionScriptGeneration">
     <item name="FullyQualifyReferences">true</item>
   </annotation>
-  <service name="UpdateJournalData">
-    <annotation name="ActionScriptGeneration">
-      <item name="ServiceType">RemoteObject</item>
-      <item name="Package">services</item>
-      <item name="Destination">updateJournalData</item>
-    </annotation>
-    <annotation name="ServiceConfig">
-      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
-      <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="LINKED_FILE"></item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
-    </annotation>
-    <annotation name="ServiceTypeGroup">
-      <item name="ServiceBackendType">BlazeDS</item>
-    </annotation>
-    <function name="closeJournalData" arguments="arg0:string,arg1:integer" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string,integer</item>
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="insertJournalData" arguments="arg0:JournalEntity" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">JournalEntity</item>
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="findJournal" arguments="arg0:string,arg1:integer" return-type="JournalEntity">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string,integer</item>
-        <item name="returnType">JournalEntity</item>
-      </annotation>
-    </function>
-    <function name="findJournalList" arguments="arg0:string" return-type="JournalEntity[]">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-        <item name="returnType">JournalEntity</item>
-      </annotation>
-    </function>
-  </service>
-  <entity name="JournalEntity">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">JournalEntity</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.journal.wrapper.JournalEntity</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">UpdateJournalData</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="serialNo" type="integer"/>
-    <property name="category" type="integer"/>
-    <property name="status" type="string"/>
-    <property name="signal" type="string"/>
-    <property name="comment" type="string"/>
-    <property name="transactionID" type="string"/>
-    <property name="date" type="string"/>
-    <property name="investment" type="string"/>
-  </entity>
-  <service name="BuffettAnalysis">
-    <annotation name="ActionScriptGeneration">
-      <item name="ServiceType">RemoteObject</item>
-      <item name="Package">services</item>
-      <item name="Destination">buffettAnalysis</item>
-    </annotation>
-    <annotation name="ServiceConfig">
-      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
-      <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
-    </annotation>
-    <annotation name="ServiceTypeGroup">
-      <item name="ServiceBackendType">BlazeDS</item>
-    </annotation>
-    <function name="getBuffettAnalysis" arguments="arg0:string" return-type="BuffettAnalysisWrapper">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-        <item name="returnType">BuffettAnalysisWrapper</item>
-      </annotation>
-    </function>
-  </service>
-  <entity name="BuffettAnalysisWrapper">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">BuffettAnalysisWrapper</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.entity.BuffettAnalysisWrapper</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">BuffettAnalysis</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="reasonablePrice" type="double"/>
-    <property name="lowerBound" type="double"/>
-    <property name="reinvestmentRate" type="double"/>
-    <property name="price" type="double"/>
-    <property name="seasons" type="string"/>
-    <property name="pbr" type="double"/>
-    <property name="nav" type="double"/>
-    <property name="year" type="string"/>
-    <property name="roe" type="double"/>
-    <property name="upperBound" type="double"/>
-    <property name="stockID" type="string"/>
-  </entity>
   <service name="FinanceUtil">
     <annotation name="ActionScriptGeneration">
       <item name="ServiceType">RemoteObject</item>
@@ -140,13 +12,13 @@
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
     </annotation>
-    <function name="getRiskMapByYear" arguments="arg0:string,arg1:string" return-type="RiskMapWrapper[]">
+    <function name="getRiskMapByYear" return-type="RiskMapWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -154,8 +26,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">RiskMapWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getEarningPowerByYear" arguments="arg0:string,arg1:string" return-type="EarningPowerWrapper[]">
+    <function name="getEarningPowerByYear" return-type="EarningPowerWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -163,8 +37,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">EarningPowerWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getCashFlowByYear" arguments="arg0:string,arg1:string" return-type="CashFlowsWrapper[]">
+    <function name="getCashFlowByYear" return-type="CashFlowsWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -172,8 +48,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">CashFlowsWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getNonOperatingAnalysisBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="NonOperatingAnalysisWrapper[]">
+    <function name="getNonOperatingAnalysisBySeason" return-type="NonOperatingAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -181,8 +59,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">NonOperatingAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getEarningPowerBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="EarningPowerWrapper[]">
+    <function name="getEarningPowerBySeason" return-type="EarningPowerWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -190,8 +71,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">EarningPowerWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getPerShareBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="PerShareWrapper[]">
+    <function name="getPerShareBySeason" return-type="PerShareWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -199,8 +83,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">PerShareWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getShortTermLiquidityByYear" arguments="arg0:string,arg1:string" return-type="ShortTermLiquidityWrapper[]">
+    <function name="getShortTermLiquidityByYear" return-type="ShortTermLiquidityWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -208,8 +95,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">ShortTermLiquidityWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getLongTermInvestmentBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="LongTermInvestmentWrapper[]">
+    <function name="getLongTermInvestmentBySeason" return-type="LongTermInvestmentWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -217,8 +106,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">LongTermInvestmentWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getShortTermLiquidityBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="ShortTermLiquidityWrapper[]">
+    <function name="getShortTermLiquidityBySeason" return-type="ShortTermLiquidityWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -226,8 +118,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">ShortTermLiquidityWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getPerShareByYear" arguments="arg0:string,arg1:string" return-type="PerShareWrapper[]">
+    <function name="getPerShareByYear" return-type="PerShareWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -235,8 +130,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">PerShareWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getROEAnalysisByYear" arguments="arg0:string,arg1:string" return-type="ROEAnalysisWrapper[]">
+    <function name="getROEAnalysisByYear" return-type="ROEAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -244,8 +141,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">ROEAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getCCCBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="CashConversionCycleWrapper[]">
+    <function name="getCCCBySeason" return-type="CashConversionCycleWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -253,8 +152,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">CashConversionCycleWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getLongTermInvestmentByYear" arguments="arg0:string,arg1:string" return-type="LongTermInvestmentWrapper[]">
+    <function name="getLongTermInvestmentByYear" return-type="LongTermInvestmentWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -262,8 +164,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">LongTermInvestmentWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getEarningQualityBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="EarningQualityWrapper[]">
+    <function name="getEarningQualityBySeason" return-type="EarningQualityWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -271,8 +175,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">EarningQualityWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getfinancialStructureAnalysisByYear" arguments="arg0:string,arg1:string" return-type="FinancialStructureAnalysisWrapper[]">
+    <function name="getfinancialStructureAnalysisByYear" return-type="FinancialStructureAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -280,8 +187,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">FinancialStructureAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getEarningQualityByYear" arguments="arg0:string,arg1:string" return-type="EarningQualityWrapper[]">
+    <function name="getEarningQualityByYear" return-type="EarningQualityWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -289,8 +198,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">EarningQualityWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getNonOperatingAnalysisByYear" arguments="arg0:string,arg1:string" return-type="NonOperatingAnalysisWrapper[]">
+    <function name="getNonOperatingAnalysisByYear" return-type="NonOperatingAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -298,8 +209,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">NonOperatingAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getCCCByYear" arguments="arg0:string,arg1:string" return-type="CashConversionCycleWrapper[]">
+    <function name="getCCCByYear" return-type="CashConversionCycleWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -307,8 +220,10 @@
         <item name="inputParams">string,string</item>
         <item name="returnType">CashConversionCycleWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
     </function>
-    <function name="getROEAnalysisBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="ROEAnalysisWrapper[]">
+    <function name="getROEAnalysisBySeason" return-type="ROEAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -316,8 +231,11 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">ROEAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
-    <function name="getfinancialStructureAnalysisBySeason" arguments="arg0:string,arg1:string,arg2:string" return-type="FinancialStructureAnalysisWrapper[]">
+    <function name="getfinancialStructureAnalysisBySeason" return-type="FinancialStructureAnalysisWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -325,6 +243,9 @@
         <item name="inputParams">string,string,string</item>
         <item name="returnType">FinancialStructureAnalysisWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
     </function>
   </service>
   <entity name="ROEAnalysisWrapper">
@@ -364,14 +285,14 @@
       <item name="Package">valueObjects</item>
     </annotation>
     <property name="inventoryTurnover" type="double"/>
-    <property name="averageAccountsPayableDays" type="double"/>
     <property name="averageCollctionPeriod" type="double"/>
+    <property name="averageAccountsPayableDays" type="double"/>
     <property name="seasons" type="string"/>
     <property name="receivableTurnover" type="double"/>
     <property name="ccc" type="double"/>
     <property name="year" type="string"/>
-    <property name="inventoryDays" type="double"/>
     <property name="accountsPayableTurnover" type="double"/>
+    <property name="inventoryDays" type="double"/>
     <property name="stockID" type="string"/>
   </entity>
   <entity name="RiskMapWrapper">
@@ -428,8 +349,8 @@
     <property name="seasons" type="string"/>
     <property name="beginningCash" type="integer"/>
     <property name="freeCashFlow" type="integer"/>
-    <property name="year" type="string"/>
     <property name="endingCash" type="integer"/>
+    <property name="year" type="string"/>
     <property name="incomeSummary" type="integer"/>
     <property name="stockID" type="string"/>
   </entity>
@@ -454,35 +375,6 @@
     <property name="year" type="string"/>
     <property name="stockID" type="string"/>
   </entity>
-  <entity name="EarningQualityWrapper">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">EarningQualityWrapper</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.entity.EarningQualityWrapper</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">FinanceUtil</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="receivableIndex" type="double"/>
-    <property name="inventoryIndex" type="double"/>
-    <property name="grossProfitRatio" type="double"/>
-    <property name="accountsPayableRatio" type="double"/>
-    <property name="accountsPayableIndex" type="double"/>
-    <property name="seasons" type="string"/>
-    <property name="operatingExpensesRatio" type="double"/>
-    <property name="grossProfitIndex" type="double"/>
-    <property name="year" type="string"/>
-    <property name="inventoryRatio" type="double"/>
-    <property name="operatingExpensesIndex" type="double"/>
-    <property name="receivableRatio" type="double"/>
-    <property name="stockID" type="string"/>
-    <property name="operatingRevenueRatio" type="double"/>
-  </entity>
   <entity name="EarningPowerWrapper">
     <annotation name="EntityProperties">
       <item name="EntityOriginalName">EarningPowerWrapper</item>
@@ -503,6 +395,35 @@
     <property name="year" type="string"/>
     <property name="operatingProfitRatio" type="double"/>
     <property name="stockID" type="string"/>
+  </entity>
+  <entity name="EarningQualityWrapper">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">EarningQualityWrapper</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.EarningQualityWrapper</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">FinanceUtil</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="inventoryIndex" type="double"/>
+    <property name="receivableIndex" type="double"/>
+    <property name="grossProfitRatio" type="double"/>
+    <property name="accountsPayableRatio" type="double"/>
+    <property name="accountsPayableIndex" type="double"/>
+    <property name="seasons" type="string"/>
+    <property name="operatingExpensesRatio" type="double"/>
+    <property name="grossProfitIndex" type="double"/>
+    <property name="year" type="string"/>
+    <property name="inventoryRatio" type="double"/>
+    <property name="receivableRatio" type="double"/>
+    <property name="operatingExpensesIndex" type="double"/>
+    <property name="stockID" type="string"/>
+    <property name="operatingRevenueRatio" type="double"/>
   </entity>
   <entity name="NonOperatingAnalysisWrapper">
     <annotation name="EntityProperties">
@@ -587,55 +508,66 @@
     <property name="longTermCapitalRatio" type="double"/>
     <property name="stockID" type="string"/>
   </entity>
-  <service name="PeterLynchAnalysis">
+  <service name="DistributionAnalysis">
     <annotation name="ActionScriptGeneration">
       <item name="ServiceType">RemoteObject</item>
       <item name="Package">services</item>
-      <item name="Destination">peterLynchAnalysis</item>
+      <item name="Destination">distributionAnalysis</item>
     </annotation>
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="LINKED_FILE"></item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
     </annotation>
-    <function name="getPeterLynchAnalysis" arguments="arg0:string" return-type="PeterLynchWrapper">
+    <function name="getDistribution" return-type="DistributionWrapper[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,integer</item>
+        <item name="returnType">DistributionWrapper</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="integer"/>
+    </function>
+    <function name="main" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">string</item>
-        <item name="returnType">PeterLynchWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string[]"/>
     </function>
   </service>
-  <entity name="PeterLynchWrapper">
+  <entity name="DistributionWrapper">
     <annotation name="EntityProperties">
-      <item name="EntityOriginalName">PeterLynchWrapper</item>
+      <item name="EntityOriginalName">DistributionWrapper</item>
     </annotation>
     <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.entity.PeterLynchWrapper</item>
+      <item name="RemoteClass">org.bear.journal.wrapper.DistributionWrapper</item>
       <item name="IncludeRemoteClass">nonempty</item>
     </annotation>
     <annotation name="service Group">
-      <item name="service">PeterLynchAnalysis</item>
+      <item name="service">DistributionAnalysis</item>
     </annotation>
     <annotation name="ActionScriptGeneration">
       <item name="Package">valueObjects</item>
     </annotation>
-    <property name="grahamResult" type="double"/>
-    <property name="cashDiv" type="double"/>
-    <property name="price" type="double"/>
-    <property name="per" type="double"/>
-    <property name="seasons" type="string"/>
-    <property name="pbr" type="double"/>
-    <property name="peterLynchResult" type="double"/>
-    <property name="year" type="string"/>
-    <property name="earningsGrowthRate" type="double"/>
-    <property name="stockID" type="string"/>
+    <property name="yearMonth" type="string"/>
+    <property name="manager" type="long"/>
+    <property name="threeBig" type="long"/>
+    <property name="supervisors" type="long"/>
+    <property name="mediumInvestor" type="long"/>
+    <property name="strongStockHolder" type="long"/>
+    <property name="retailInvestor" type="long"/>
+    <property name="majorShareholders" type="long"/>
+    <property name="majorInvestor" type="long"/>
   </entity>
   <service name="JdbcMacroEconomicDao">
     <annotation name="ActionScriptGeneration">
@@ -646,13 +578,13 @@
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
     </annotation>
-    <function name="findByDate" arguments="arg0:date,arg1:date" return-type="MacroEconomicEntity[]">
+    <function name="findByDate" return-type="MacroEconomicEntity[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -660,6 +592,8 @@
         <item name="inputParams">date,date</item>
         <item name="returnType">MacroEconomicEntity</item>
       </annotation>
+      <parameter name="arg0" type="date"/>
+      <parameter name="arg1" type="date"/>
     </function>
     <function name="afterPropertiesSet" return-type="void">
       <annotation name="analyze group">
@@ -690,13 +624,14 @@
         <item name="returnType">JdbcTemplate</item>
       </annotation>
     </function>
-    <function name="setJdbcTemplate" arguments="arg0:JdbcTemplate" return-type="void">
+    <function name="setJdbcTemplate" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">JdbcTemplate</item>
       </annotation>
+      <parameter name="arg0" type="JdbcTemplate"/>
     </function>
     <function name="findAll" return-type="MacroEconomicEntity[]">
       <annotation name="analyze group">
@@ -706,13 +641,14 @@
         <item name="returnType">MacroEconomicEntity</item>
       </annotation>
     </function>
-    <function name="setDataSource" arguments="arg0:DataSource" return-type="void">
+    <function name="setDataSource" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">DataSource</item>
       </annotation>
+      <parameter name="arg0" type="DataSource"/>
     </function>
     <function name="getMessage" return-type="string">
       <annotation name="analyze group">
@@ -722,13 +658,27 @@
         <item name="returnType">string</item>
       </annotation>
     </function>
-    <function name="insertBatch" arguments="arg0:MacroEconomicEntity[]" return-type="void">
+    <function name="insertBatch" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">MacroEconomicEntity</item>
       </annotation>
+      <parameter name="arg0" type="MacroEconomicEntity[]"/>
+    </function>
+    <function name="update" return-type="integer">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,string,string,string</item>
+        <item name="returnType">integer</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="string"/>
+      <parameter name="arg2" type="string"/>
+      <parameter name="arg3" type="string"/>
     </function>
   </service>
   <entity name="ResultSet">
@@ -791,6 +741,31 @@
     <property name="warnings" type="SQLWarning"/>
     <property name="generatedKeys" type="ResultSet"/>
   </entity>
+  <entity name="JdbcTemplate">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">JdbcTemplate</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.springframework.jdbc.core.JdbcTemplate</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">JdbcMacroEconomicDao</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="fetchSize" type="integer"/>
+    <property name="lazyInit" type="boolean"/>
+    <property name="dataSource" type="DataSource"/>
+    <property name="exceptionTranslator" type="SQLExceptionTranslator"/>
+    <property name="ignoreWarnings" type="boolean"/>
+    <property name="resultsMapCaseInsensitive" type="boolean"/>
+    <property name="queryTimeout" type="integer"/>
+    <property name="maxRows" type="integer"/>
+    <property name="skipResultsProcessing" type="boolean"/>
+    <property name="nativeJdbcExtractor" type="NativeJdbcExtractor"/>
+  </entity>
   <entity name="SimpleJdbcTemplate">
     <annotation name="EntityProperties">
       <item name="EntityOriginalName">SimpleJdbcTemplate</item>
@@ -807,31 +782,6 @@
     </annotation>
     <property name="jdbcOperations" type="JdbcOperations"/>
     <property name="namedParameterJdbcOperations" type="NamedParameterJdbcOperations"/>
-  </entity>
-  <entity name="JdbcTemplate">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">JdbcTemplate</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">org.springframework.jdbc.core.JdbcTemplate</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">JdbcMacroEconomicDao</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="fetchSize" type="integer"/>
-    <property name="exceptionTranslator" type="SQLExceptionTranslator"/>
-    <property name="lazyInit" type="boolean"/>
-    <property name="dataSource" type="DataSource"/>
-    <property name="ignoreWarnings" type="boolean"/>
-    <property name="resultsMapCaseInsensitive" type="boolean"/>
-    <property name="queryTimeout" type="integer"/>
-    <property name="maxRows" type="integer"/>
-    <property name="skipResultsProcessing" type="boolean"/>
-    <property name="nativeJdbcExtractor" type="NativeJdbcExtractor"/>
   </entity>
   <entity name="Connection">
     <annotation name="EntityProperties">
@@ -875,8 +825,8 @@
     <property name="fileName" type="string"/>
     <property name="lineNumber" type="integer"/>
     <property name="className" type="string"/>
-    <property name="nativeMethod" type="boolean"/>
     <property name="methodName" type="string"/>
+    <property name="nativeMethod" type="boolean"/>
   </entity>
   <entity name="DataSource">
     <annotation name="EntityProperties">
@@ -967,8 +917,8 @@
     <property name="JDBCMajorVersion" type="integer"/>
     <property name="databaseMinorVersion" type="integer"/>
     <property name="maxProcedureNameLength" type="integer"/>
-    <property name="maxTableNameLength" type="integer"/>
     <property name="maxTablesInSelect" type="integer"/>
+    <property name="maxTableNameLength" type="integer"/>
     <property name="driverMinorVersion" type="integer"/>
     <property name="maxCharLiteralLength" type="integer"/>
     <property name="maxIndexLength" type="integer"/>
@@ -1010,8 +960,31 @@
     <annotation name="ActionScriptGeneration">
       <item name="Package">valueObjects</item>
     </annotation>
+    <property name="message" type="string"/>
+    <property name="SQLState" type="string"/>
+    <property name="localizedMessage" type="string"/>
+    <property name="cause" type="Throwable"/>
+    <property name="errorCode" type="integer"/>
+    <property name="nextException" type="SQLException"/>
+    <property name="stackTrace" type="StackTraceElement[]"/>
+  </entity>
+  <entity name="SQLWarning">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">SQLWarning</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">java.sql.SQLWarning</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">JdbcMacroEconomicDao</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
     <property name="SQLState" type="string"/>
     <property name="message" type="string"/>
+    <property name="nextWarning" type="SQLWarning"/>
     <property name="localizedMessage" type="string"/>
     <property name="cause" type="Throwable"/>
     <property name="errorCode" type="integer"/>
@@ -1048,29 +1021,6 @@
     <annotation name="ActionScriptGeneration">
       <item name="Package">valueObjects</item>
     </annotation>
-  </entity>
-  <entity name="SQLWarning">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">SQLWarning</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">java.sql.SQLWarning</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">JdbcMacroEconomicDao</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="message" type="string"/>
-    <property name="SQLState" type="string"/>
-    <property name="localizedMessage" type="string"/>
-    <property name="nextWarning" type="SQLWarning"/>
-    <property name="cause" type="Throwable"/>
-    <property name="errorCode" type="integer"/>
-    <property name="nextException" type="SQLException"/>
-    <property name="stackTrace" type="StackTraceElement[]"/>
   </entity>
   <entity name="Throwable">
     <annotation name="EntityProperties">
@@ -1109,175 +1059,57 @@
     <property name="nativeConnectionNecessaryForNativePreparedStatements" type="boolean"/>
     <property name="nativeConnectionNecessaryForNativeStatements" type="boolean"/>
   </entity>
-  <service name="BuildAmericanMacroData">
+  <service name="BuffettAnalysis">
     <annotation name="ActionScriptGeneration">
       <item name="ServiceType">RemoteObject</item>
       <item name="Package">services</item>
-      <item name="Destination">buildAmericanMacroData</item>
+      <item name="Destination">buffettAnalysis</item>
     </annotation>
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
     </annotation>
-    <function name="main" arguments="arg0:string[]" return-type="void">
+    <function name="getBuffettAnalysis" return-type="BuffettAnalysisWrapper">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">string</item>
+        <item name="returnType">BuffettAnalysisWrapper</item>
       </annotation>
-    </function>
-    <function name="findAllList" return-type="AmericanMacroPantherEntity[]">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">AmericanMacroPantherEntity</item>
-      </annotation>
-    </function>
-    <function name="insertBatch" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-    </function>
-    <function name="findListByDate" arguments="arg0:date,arg1:date" return-type="AmericanMacroPantherEntity[]">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">date,date</item>
-        <item name="returnType">AmericanMacroPantherEntity</item>
-      </annotation>
+      <parameter name="arg0" type="string"/>
     </function>
   </service>
-  <entity name="AmericanMacroPantherEntity">
+  <entity name="BuffettAnalysisWrapper">
     <annotation name="EntityProperties">
-      <item name="EntityOriginalName">AmericanMacroPantherEntity</item>
+      <item name="EntityOriginalName">BuffettAnalysisWrapper</item>
     </annotation>
     <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.entity.AmericanMacroPantherEntity</item>
+      <item name="RemoteClass">org.bear.entity.BuffettAnalysisWrapper</item>
       <item name="IncludeRemoteClass">nonempty</item>
     </annotation>
     <annotation name="service Group">
-      <item name="service">BuildAmericanMacroData</item>
+      <item name="service">BuffettAnalysis</item>
     </annotation>
     <annotation name="ActionScriptGeneration">
       <item name="Package">valueObjects</item>
     </annotation>
-    <property name="umcsent" type="string"/>
-    <property name="rsafs" type="string"/>
-    <property name="houst" type="string"/>
-    <property name="indproRate" type="string"/>
-    <property name="date" type="string"/>
-    <property name="tcuRate" type="string"/>
-    <property name="isRatio" type="string"/>
-    <property name="crb" type="string"/>
-    <property name="sp500" type="string"/>
-    <property name="spClose" type="string"/>
+    <property name="reasonablePrice" type="double"/>
+    <property name="lowerBound" type="double"/>
+    <property name="reinvestmentRate" type="double"/>
+    <property name="price" type="double"/>
+    <property name="seasons" type="string"/>
+    <property name="pbr" type="double"/>
+    <property name="nav" type="double"/>
     <property name="year" type="string"/>
-    <property name="permitnsa" type="string"/>
-    <property name="cpi" type="string"/>
-    <property name="unrate" type="string"/>
-    <property name="indpro" type="string"/>
-    <property name="gs3m" type="string"/>
-    <property name="tb3ms" type="string"/>
-    <property name="awotman" type="string"/>
-    <property name="gs10" type="string"/>
-    <property name="awhman" type="string"/>
-    <property name="m1" type="string"/>
-    <property name="spHigh" type="string"/>
-    <property name="neworder" type="string"/>
-    <property name="nfp" type="string"/>
-    <property name="baa" type="string"/>
-    <property name="mzm" type="string"/>
-    <property name="payems" type="string"/>
-    <property name="yearMonth" type="date"/>
-    <property name="rsxfs" type="string"/>
-    <property name="spOpen" type="string"/>
-    <property name="spLow" type="string"/>
-    <property name="icsa" type="string"/>
-    <property name="cfp3m" type="string"/>
-    <property name="tcu" type="string"/>
-    <property name="dgOrder" type="string"/>
-  </entity>
-  <service name="BuildPmIndex">
-    <annotation name="ActionScriptGeneration">
-      <item name="ServiceType">RemoteObject</item>
-      <item name="Package">services</item>
-      <item name="Destination">buildPmIndex</item>
-    </annotation>
-    <annotation name="ServiceConfig">
-      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
-      <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
-    </annotation>
-    <annotation name="ServiceTypeGroup">
-      <item name="ServiceBackendType">BlazeDS</item>
-    </annotation>
-    <function name="findAllList" return-type="PMIndexEntity[]">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">PMIndexEntity</item>
-      </annotation>
-    </function>
-    <function name="main" arguments="arg0:string[]" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="findListByDate" arguments="arg0:date,arg1:date" return-type="PMIndexEntity[]">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">date,date</item>
-        <item name="returnType">PMIndexEntity</item>
-      </annotation>
-    </function>
-    <function name="insertBatch" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-    </function>
-  </service>
-  <entity name="PMIndexEntity">
-    <annotation name="EntityProperties">
-      <item name="EntityOriginalName">PMIndexEntity</item>
-    </annotation>
-    <annotation name="ServerProperties">
-      <item name="RemoteClass">org.bear.entity.PMIndexEntity</item>
-      <item name="IncludeRemoteClass">nonempty</item>
-    </annotation>
-    <annotation name="service Group">
-      <item name="service">BuildPmIndex</item>
-    </annotation>
-    <annotation name="ActionScriptGeneration">
-      <item name="Package">valueObjects</item>
-    </annotation>
-    <property name="employment" type="string"/>
-    <property name="newOrders" type="string"/>
-    <property name="spHigh" type="string"/>
-    <property name="date" type="string"/>
-    <property name="production" type="string"/>
-    <property name="yearMonth" type="date"/>
-    <property name="pmi" type="string"/>
-    <property name="inventories" type="string"/>
-    <property name="spOpen" type="string"/>
-    <property name="spLow" type="string"/>
-    <property name="spClose" type="string"/>
-    <property name="year" type="string"/>
-    <property name="deliveries" type="string"/>
+    <property name="upperBound" type="double"/>
+    <property name="roe" type="double"/>
+    <property name="stockID" type="string"/>
   </entity>
   <service name="BuildMacroEconomicData">
     <annotation name="ActionScriptGeneration">
@@ -1288,8 +1120,8 @@
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
@@ -1302,15 +1134,16 @@
         <item name="returnType">MacroEconomicEntity</item>
       </annotation>
     </function>
-    <function name="main" arguments="arg0:string[]" return-type="void">
+    <function name="main" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">string</item>
       </annotation>
+      <parameter name="arg0" type="string[]"/>
     </function>
-    <function name="findListByDate" arguments="arg0:date,arg1:date" return-type="MacroEconomicEntity[]">
+    <function name="findListByDate" return-type="MacroEconomicEntity[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -1318,6 +1151,8 @@
         <item name="inputParams">date,date</item>
         <item name="returnType">MacroEconomicEntity</item>
       </annotation>
+      <parameter name="arg0" type="date"/>
+      <parameter name="arg1" type="date"/>
     </function>
     <function name="insertBatch" return-type="void">
       <annotation name="analyze group">
@@ -1347,14 +1182,15 @@
     <property name="twseLow" type="string"/>
     <property name="lightSignal" type="string"/>
     <property name="overworkTime" type="string"/>
+    <property name="generalIndexYoy" type="string"/>
     <property name="twseHigh" type="string"/>
     <property name="m2End" type="string"/>
-    <property name="stockMoneyYoY" type="double"/>
     <property name="twseOpen" type="string"/>
     <property name="yearMonth" type="date"/>
+    <property name="stockMoneyYoY" type="double"/>
     <property name="demandDeposits" type="string"/>
-    <property name="m1bEnd" type="string"/>
     <property name="m1bAverage" type="string"/>
+    <property name="m1bEnd" type="string"/>
     <property name="sixMonthLeadIndex" type="string"/>
     <property name="month" type="string"/>
     <property name="stockMoneyMoM" type="double"/>
@@ -1362,374 +1198,6 @@
     <property name="semiIndex" type="string"/>
     <property name="stockMoneyNumber" type="integer"/>
   </entity>
-  <service name="MacroEconomicEntity1">
-    <annotation name="ActionScriptGeneration">
-      <item name="ServiceType">RemoteObject</item>
-      <item name="Package">services</item>
-      <item name="Destination">macroEconomicEntity</item>
-    </annotation>
-    <annotation name="ServiceConfig">
-      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
-      <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
-    </annotation>
-    <annotation name="ServiceTypeGroup">
-      <item name="ServiceBackendType">BlazeDS</item>
-    </annotation>
-    <function name="getStockMoneyMoM" return-type="double">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">double</item>
-      </annotation>
-    </function>
-    <function name="getM1bAverage" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setGeneralIndex" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getStockMoneyNumber" return-type="integer">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">integer</item>
-      </annotation>
-    </function>
-    <function name="getSemiIndex" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getGeneralIndex" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setM2Average" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getLightSignal" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getMonth" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setStockMoneyIndex" arguments="arg0:double" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">double</item>
-      </annotation>
-    </function>
-    <function name="getM1bEnd" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getTwseClose" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setTwseHigh" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getTwseHigh" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setOverworkTime" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setMonth" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setSemiIndex" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setStockMoneyNumber" arguments="arg0:integer" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">integer</item>
-      </annotation>
-    </function>
-    <function name="getM2Average" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setM1bAverage" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setStockMoneyMoM" arguments="arg0:double" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">double</item>
-      </annotation>
-    </function>
-    <function name="getStockMoneyYoY" return-type="double">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">double</item>
-      </annotation>
-    </function>
-    <function name="getDemandDeposits" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getM2End" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getSixMonthLeadIndex" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setM1bEnd" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setTwseOpen" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setTwseLow" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getTwseLow" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setYearMonth" arguments="arg0:date" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">date</item>
-      </annotation>
-    </function>
-    <function name="getYear" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setTwseClose" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setLightSignal" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setSixMonthLeadIndex" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getStockMoneyIndex" return-type="double">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">double</item>
-      </annotation>
-    </function>
-    <function name="setM2End" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getOverworkTime" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="getTwseOpen" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setInventoryIndex" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setYear" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="getYearMonth" return-type="date">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">date</item>
-      </annotation>
-    </function>
-    <function name="getInventoryIndex" return-type="string">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="returnType">string</item>
-      </annotation>
-    </function>
-    <function name="setDemandDeposits" arguments="arg0:string" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">string</item>
-      </annotation>
-    </function>
-    <function name="setStockMoneyYoY" arguments="arg0:double" return-type="void">
-      <annotation name="analyze group">
-        <item name="analyzed">true</item>
-      </annotation>
-      <annotation name="original signature">
-        <item name="inputParams">double</item>
-      </annotation>
-    </function>
-  </service>
   <service name="BuildRevenueData">
     <annotation name="ActionScriptGeneration">
       <item name="ServiceType">RemoteObject</item>
@@ -1739,13 +1207,13 @@
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
     </annotation>
-    <function name="findLongTermByDate" arguments="arg0:string,arg1:date,arg2:date" return-type="LongTermRevenueWrapper[]">
+    <function name="findLongTermByDate" return-type="LongTermRevenueWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -1753,21 +1221,25 @@
         <item name="inputParams">string,date,date</item>
         <item name="returnType">LongTermRevenueWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="date"/>
+      <parameter name="arg2" type="date"/>
     </function>
     <function name="insertNewRevenue" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
     </function>
-    <function name="main" arguments="arg0:string[]" return-type="void">
+    <function name="main" return-type="void">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
       <annotation name="original signature">
         <item name="inputParams">string</item>
       </annotation>
+      <parameter name="arg0" type="string[]"/>
     </function>
-    <function name="findListByDate" arguments="arg0:string,arg1:date,arg2:date" return-type="RevenueIncreaseWrapper[]">
+    <function name="findListByDate" return-type="RevenueIncreaseWrapper[]">
       <annotation name="analyze group">
         <item name="analyzed">true</item>
       </annotation>
@@ -1775,6 +1247,9 @@
         <item name="inputParams">string,date,date</item>
         <item name="returnType">RevenueIncreaseWrapper</item>
       </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="date"/>
+      <parameter name="arg2" type="date"/>
     </function>
     <function name="insertBatchList" return-type="void">
       <annotation name="analyze group">
@@ -1803,9 +1278,9 @@
     <property name="turnoverRatio" type="double"/>
     <property name="openIndex" type="string"/>
     <property name="closeIndex" type="string"/>
+    <property name="yoyRevenue" type="double"/>
     <property name="accumulation" type="double"/>
     <property name="accumulationOneYear" type="double"/>
-    <property name="yoyRevenue" type="double"/>
   </entity>
   <entity name="LongTermRevenueWrapper">
     <annotation name="EntityProperties">
@@ -1822,13 +1297,201 @@
       <item name="Package">valueObjects</item>
     </annotation>
     <property name="difference" type="integer"/>
-    <property name="highIndex" type="string"/>
     <property name="lowIndex" type="string"/>
+    <property name="highIndex" type="string"/>
     <property name="yearMonth" type="string"/>
     <property name="openIndex" type="string"/>
     <property name="threeAverage" type="integer"/>
     <property name="closeIndex" type="string"/>
     <property name="twelveAverage" type="integer"/>
+  </entity>
+  <service name="PeterLynchAnalysis">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">peterLynchAnalysis</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="getPeterLynchAnalysis" return-type="PeterLynchWrapper">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string</item>
+        <item name="returnType">PeterLynchWrapper</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+    </function>
+  </service>
+  <entity name="PeterLynchWrapper">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">PeterLynchWrapper</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.PeterLynchWrapper</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">PeterLynchAnalysis</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="grahamResult" type="double"/>
+    <property name="cashDiv" type="double"/>
+    <property name="price" type="double"/>
+    <property name="per" type="double"/>
+    <property name="seasons" type="string"/>
+    <property name="pbr" type="double"/>
+    <property name="year" type="string"/>
+    <property name="peterLynchResult" type="double"/>
+    <property name="earningsGrowthRate" type="double"/>
+    <property name="stockID" type="string"/>
+  </entity>
+  <service name="RoeAnalysis">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">roeAnalysis</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="LINKED_FILE"></item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="getDemandROEList" return-type="RoeYearWrapper[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">integer,integer,integer,string</item>
+        <item name="returnType">RoeYearWrapper</item>
+      </annotation>
+      <parameter name="arg0" type="integer"/>
+      <parameter name="arg1" type="integer"/>
+      <parameter name="arg2" type="integer"/>
+      <parameter name="arg3" type="string"/>
+    </function>
+  </service>
+  <entity name="RoeYearWrapper">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">RoeYearWrapper</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.RoeYearWrapper</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">RoeAnalysis</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="roeList" type="double[]"/>
+    <property name="roeSize" type="integer"/>
+    <property name="year" type="string"/>
+    <property name="stockID" type="string"/>
+  </entity>
+  <service name="BuildPmIndex">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">buildPmIndex</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="findAllList" return-type="PMIndexEntity[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="returnType">PMIndexEntity</item>
+      </annotation>
+    </function>
+    <function name="main" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string</item>
+      </annotation>
+      <parameter name="arg0" type="string[]"/>
+    </function>
+    <function name="findListByDate" return-type="PMIndexEntity[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">date,date</item>
+        <item name="returnType">PMIndexEntity</item>
+      </annotation>
+      <parameter name="arg0" type="date"/>
+      <parameter name="arg1" type="date"/>
+    </function>
+    <function name="insertBatch" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+    </function>
+    <function name="insertByFredApi" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,FredEconomicUrl,opaque</item>
+      </annotation>
+      <parameter name="arg0" type="string[]"/>
+      <parameter name="arg1" type="FredEconomicUrl"/>
+      <parameter name="arg2" type="opaque"/>
+    </function>
+  </service>
+  <entity name="PMIndexEntity">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">PMIndexEntity</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.PMIndexEntity</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">BuildPmIndex</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="employment" type="string"/>
+    <property name="newOrders" type="string"/>
+    <property name="spHigh" type="string"/>
+    <property name="date" type="string"/>
+    <property name="production" type="string"/>
+    <property name="yearMonth" type="date"/>
+    <property name="pmi" type="string"/>
+    <property name="spOpen" type="string"/>
+    <property name="inventories" type="string"/>
+    <property name="spLow" type="string"/>
+    <property name="spClose" type="string"/>
+    <property name="year" type="string"/>
+    <property name="deliveries" type="string"/>
   </entity>
   <service name="GetJournalMetaData">
     <annotation name="ActionScriptGeneration">
@@ -1839,8 +1502,8 @@
     <annotation name="ServiceConfig">
       <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
       <item name="contextRoot">FinanceService</item>
-      <item name="rootUrl">http://localhost:8400/FinanceService/</item>
-      <item name="ABSOLUTE_ENDPOINT">http://localhost:8400/FinanceService/messagebroker/amf</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
     </annotation>
     <annotation name="ServiceTypeGroup">
       <item name="ServiceBackendType">BlazeDS</item>
@@ -1878,5 +1541,307 @@
     </annotation>
     <property name="id" type="integer"/>
     <property name="name" type="string"/>
+  </entity>
+  <service name="RedRabbitAnalysis">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">redRabbitAnalysis</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="getRedRabbit" return-type="RedRabbitWrapper[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="returnType">RedRabbitWrapper</item>
+      </annotation>
+    </function>
+  </service>
+  <entity name="RedRabbitWrapper">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">RedRabbitWrapper</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.RedRabbitWrapper</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">RedRabbitAnalysis</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="consecutive3MYoyGrow" type="integer"/>
+    <property name="consecutive3MAccumuYoyGrow" type="integer"/>
+    <property name="consecutive3MRevenueGrow" type="integer"/>
+    <property name="sixYearLowYoy" type="integer"/>
+    <property name="sixYearHighYoy" type="integer"/>
+    <property name="oneYearHigh" type="integer"/>
+    <property name="sixYearHigh" type="integer"/>
+    <property name="sixYearHighYoyLastMonth" type="integer"/>
+    <property name="momGrow" type="integer"/>
+    <property name="sixYearAccumulationYoyHigh" type="integer"/>
+    <property name="stockID" type="string"/>
+    <property name="sixYearAccumulationHigh" type="integer"/>
+    <property name="monthSize" type="integer"/>
+  </entity>
+  <service name="UpdateJournalData">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">updateJournalData</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="LINKED_FILE"></item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="closeJournalData" return-type="string">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,integer</item>
+        <item name="returnType">string</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="integer"/>
+    </function>
+    <function name="insertJournalData" return-type="string">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">JournalEntity</item>
+        <item name="returnType">string</item>
+      </annotation>
+      <parameter name="arg0" type="JournalEntity"/>
+    </function>
+    <function name="findJournal" return-type="JournalEntity">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,integer</item>
+        <item name="returnType">JournalEntity</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+      <parameter name="arg1" type="integer"/>
+    </function>
+    <function name="findJournalList" return-type="JournalEntity[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string</item>
+        <item name="returnType">JournalEntity</item>
+      </annotation>
+      <parameter name="arg0" type="string"/>
+    </function>
+  </service>
+  <entity name="JournalEntity">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">JournalEntity</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.journal.wrapper.JournalEntity</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">UpdateJournalData</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="serialNo" type="integer"/>
+    <property name="category" type="integer"/>
+    <property name="status" type="string"/>
+    <property name="signal" type="string"/>
+    <property name="comment" type="string"/>
+    <property name="transactionID" type="string"/>
+    <property name="date" type="string"/>
+    <property name="investment" type="string"/>
+  </entity>
+  <service name="PerfectAnalysis">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">perfectAnalysis</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="LINKED_FILE"></item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="analysis" return-type="opaque[]">
+      <annotation name="original signature">
+        <item name="inputParams">integer,integer,integer,integer,integer,integer,integer</item>
+        <item name="returnType">opaque</item>
+      </annotation>
+      <annotation name="analyze group">
+        <item name="analyzed">false</item>
+      </annotation>
+      <parameter name="arg0" type="integer"/>
+      <parameter name="arg1" type="integer"/>
+      <parameter name="arg2" type="integer"/>
+      <parameter name="arg3" type="integer"/>
+      <parameter name="arg4" type="integer"/>
+      <parameter name="arg5" type="integer"/>
+      <parameter name="arg6" type="integer"/>
+    </function>
+  </service>
+  <service name="BuildAmericanMacroData">
+    <annotation name="ActionScriptGeneration">
+      <item name="ServiceType">RemoteObject</item>
+      <item name="Package">services</item>
+      <item name="Destination">buildAmericanMacroData</item>
+    </annotation>
+    <annotation name="ServiceConfig">
+      <item name="DEFAULT_ENTITY_PACKAGE">valueObjects</item>
+      <item name="contextRoot">FinanceService</item>
+      <item name="rootUrl">http://localhost/FinanceService/</item>
+      <item name="LINKED_FILE"></item>
+      <item name="ABSOLUTE_ENDPOINT">http://localhost/FinanceService/messagebroker/amf</item>
+    </annotation>
+    <annotation name="ServiceTypeGroup">
+      <item name="ServiceBackendType">BlazeDS</item>
+    </annotation>
+    <function name="main" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string</item>
+      </annotation>
+      <parameter name="arg0" type="string[]"/>
+    </function>
+    <function name="findAllList" return-type="AmericanMacroPantherEntity[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="returnType">AmericanMacroPantherEntity</item>
+      </annotation>
+    </function>
+    <function name="insertBatch" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+    </function>
+    <function name="insertByFredApi" return-type="void">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">string,FredEconomicUrl,opaque</item>
+      </annotation>
+      <parameter name="arg0" type="string[]"/>
+      <parameter name="arg1" type="FredEconomicUrl"/>
+      <parameter name="arg2" type="opaque"/>
+    </function>
+    <function name="findListByDate" return-type="AmericanMacroPantherEntity[]">
+      <annotation name="analyze group">
+        <item name="analyzed">true</item>
+      </annotation>
+      <annotation name="original signature">
+        <item name="inputParams">date,date</item>
+        <item name="returnType">AmericanMacroPantherEntity</item>
+      </annotation>
+      <parameter name="arg0" type="date"/>
+      <parameter name="arg1" type="date"/>
+    </function>
+  </service>
+  <entity name="FredEconomicUrl">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">FredEconomicUrl</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.parser.fred.FredEconomicUrl</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">BuildPmIndex,BuildAmericanMacroData</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="limit" type="string"/>
+    <property name="observation_init" type="string"/>
+    <property name="observation_end" type="string"/>
+    <property name="api_key" type="string"/>
+    <property name="observation_start" type="string"/>
+    <property name="file_type" type="string"/>
+  </entity>
+  <entity name="AmericanMacroPantherEntity">
+    <annotation name="EntityProperties">
+      <item name="EntityOriginalName">AmericanMacroPantherEntity</item>
+    </annotation>
+    <annotation name="ServerProperties">
+      <item name="RemoteClass">org.bear.entity.AmericanMacroPantherEntity</item>
+      <item name="IncludeRemoteClass">nonempty</item>
+    </annotation>
+    <annotation name="service Group">
+      <item name="service">BuildAmericanMacroData</item>
+    </annotation>
+    <annotation name="ActionScriptGeneration">
+      <item name="Package">valueObjects</item>
+    </annotation>
+    <property name="rsafs" type="string"/>
+    <property name="umcsent" type="string"/>
+    <property name="houst" type="string"/>
+    <property name="indproYoy" type="string"/>
+    <property name="bamlh0a0hym2" type="string"/>
+    <property name="date" type="string"/>
+    <property name="tcuRate" type="string"/>
+    <property name="isRatio" type="string"/>
+    <property name="cpf3m" type="string"/>
+    <property name="crb" type="string"/>
+    <property name="sp500" type="string"/>
+    <property name="spClose" type="string"/>
+    <property name="businv" type="string"/>
+    <property name="permitnsa" type="string"/>
+    <property name="year" type="string"/>
+    <property name="cpi" type="string"/>
+    <property name="unrate" type="string"/>
+    <property name="m1sl" type="string"/>
+    <property name="gs3m" type="string"/>
+    <property name="indpro" type="string"/>
+    <property name="tb3ms" type="string"/>
+    <property name="mzmsl" type="string"/>
+    <property name="awotman" type="string"/>
+    <property name="gs10" type="string"/>
+    <property name="spHigh" type="string"/>
+    <property name="awhman" type="string"/>
+    <property name="neworder" type="string"/>
+    <property name="nfp" type="string"/>
+    <property name="permitnsaYoy" type="string"/>
+    <property name="baa" type="string"/>
+    <property name="payems" type="string"/>
+    <property name="rsxfs" type="string"/>
+    <property name="yearMonth" type="date"/>
+    <property name="spOpen" type="string"/>
+    <property name="spLow" type="string"/>
+    <property name="icsa" type="string"/>
+    <property name="tcu" type="string"/>
+    <property name="dgOrder" type="string"/>
   </entity>
 </model>
