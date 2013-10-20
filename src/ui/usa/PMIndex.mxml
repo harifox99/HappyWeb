@@ -24,10 +24,11 @@
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
 			    //this.convert2MinusFifty();
-				textArea.text = "指數大於50表示擴張，小於50表示衰退！\n" +
+				textArea.text = "指數大於50表示擴張，小於50表示衰退！" +
 								"ISM製造業指數中，新訂單和供應商交貨速度是領先指標，生產和雇用狀況是同時指標，存貨則是落後指標，\n" +
-								"所以組合而成的ISM製造業指數會起起伏伏！ISM指數是以百分比來表示，以50%作為製造業景氣強弱的分界線，\n" + 
-								"並以41.1%作為整體景氣強弱的分界點線。當指數大於50%時，被認為是景氣擴張的訊號。";
+								"所以組合而成的ISM製造業指數會起起伏伏！ISM指數是以百分比來表示，以50%作為製造業景氣強弱的分界線，" + 
+								"並以41.1%作為整體景氣強弱的分界點線。當指數大於50%時，被認為是景氣擴張的訊號。" +
+								"PMI出現高檔滑落或轉負，可能是景氣趨緩信號";
 
 			}
 			
@@ -131,7 +132,21 @@
 					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
 					<mx:AxisRenderer placement="right" axis="{newOrdersAxis}"/>
 				</mx:verticalAxisRenderers>
-				<mx:series>
+				<mx:series>	
+					<mx:LineSeries id="baselineChart"
+								   xField="date"
+								   yField="baseline"
+								   displayName="PMI Base Index">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="baselineAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+						<mx:lineStroke>
+							<mx:SolidColorStroke 
+								color="0xFF0000" 
+								weight="1" 
+								alpha="0.2"/>
+						</mx:lineStroke>      
+					</mx:LineSeries>	
 					<mx:LineSeries id="newOrdersChart"
 									 xField="date"
 									 yField="newOrders"
@@ -181,20 +196,6 @@
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					
-					<mx:LineSeries id="baselineChart"
-								   xField="date"
-								   yField="baseline"
-								   displayName="PMI Base Index">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="baselineAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
-						<mx:lineStroke>
-							<mx:SolidColorStroke 
-								color="0xFF0000" 
-								weight="3" 
-								alpha="0.2"/>
-						</mx:lineStroke>      
-					</mx:LineSeries>	
 					<mx:CandlestickSeries id="spIndexChart"   
 										  displayName="SP500"
 										  openField="spOpen" highField="spHigh" 
