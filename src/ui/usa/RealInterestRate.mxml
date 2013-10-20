@@ -117,13 +117,13 @@
 					<mx:AxisRenderer placement="left" axis="{interestRateAxis}"/>
 					<mx:AxisRenderer placement="right" axis="{crbAxis}"/>
 				</mx:verticalAxisRenderers>
+				<mx:verticalAxis>
+					<mx:LinearAxis id="interestRateAxis" minimum="-4" maximum="10"/>
+				</mx:verticalAxis>
 				<mx:series>
 					<mx:LineSeries id="interestRateChart"
 								   dataFunction="dataFunc"
 								   displayName="實質利率">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="interestRateAxis" minimum="-4" maximum="10"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<!--
 					<mx:LineSeries id="interestRateChartZeroBase"
@@ -147,9 +147,6 @@
 								   xField="date"
 								   yField="tb3ms"
 								   displayName="名目短期利率（3個月國庫券）">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="nominalInterestAxis" minimum="-4" maximum="10"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>	
 					
 					<mx:LineSeries id="baselineChart"
@@ -157,9 +154,7 @@
 								   yField="baseline"
 								   dataFunction="dataBaselineFunc"
 								   displayName="實質利率基準線(1.4)">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="baselineAxis" minimum="-4" maximum="10"/>
-						</mx:verticalAxis>
+						
 						<mx:lineStroke>
 							<mx:SolidColorStroke 
 								color="0xFF0000" 
