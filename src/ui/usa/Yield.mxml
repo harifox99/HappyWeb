@@ -23,19 +23,27 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
+				textArea.text = "1. 當經濟成長步調開始放緩的時候，而且所有徵兆都顯示經濟成長將繼續走緩，" +
+					"貨幣供給成長率繼續下降，主要領先指標走勢也明確下滑，通膨已趨緩或下降，債券價格將開始上漲。\n" +
+					"反之，當通膨威脅明顯，貨幣供給成長率繼續攀升，整個經濟表現非常強勁，就不是投資債券的好時機\n。" +
+					"2. 當高收益債利差擴大表示經濟疲弱，所以秉持危機入市原則，要在高收益債利差高檔反轉時進場。\n" +
+					"3. 美國10年期公債-3個月國庫券殖利率利差如果跌破0軸，通常表示即將高點反轉!\n" +
+					"4. BAA殖利率與10年期公債比率如果從低點反轉向上，大概就會出現一個波段高點!\n" +
+					"5. 債券殖利率有季節效應，11月到5月，債券殖利率具有上升趨勢；6月到11月，債券殖利率趨於穩定或下降!" +
+					"6. 如果利率上升，投資人應該預先把長期債券轉換為短期交易工具，等到利率恢復下降走勢，再把資金轉回長期債券!";
 			}
 			private function dataFunc(series:Series, item:Object, fieldName:String):Object 
 			{
 				//trace("fieldName: " + fieldName);
 				
-				if(fieldName == "yValue" && series.id == "nfpChart")
+				if(fieldName == "yValue" && series.id == "interestDiffChart")
 				{
 					var gs10:String = item.gs10;
 					var tb3ms:String = item.tb3ms;
 					var yield:Number = parseFloat(gs10) - parseFloat(tb3ms);
 					return yield;
 				}
-				else if(fieldName == "xValue" && series.id == "nfpChart")
+				else if(fieldName == "xValue" && series.id == "interestDiffChart")
 					return(item.date);
 				else
 					return null; 
@@ -45,19 +53,55 @@
 			{
 				//trace("fieldName: " + fieldName);
 				
-				if(fieldName == "yValue" && series.id == "baaChart")
+				if(fieldName == "yValue" && series.id == "baaDiffChart")
 				{
 					var gs10:String = item.gs10;
 					var baa:String = item.baa;
 					var yield:Number = parseFloat(baa) / parseFloat(gs10);
-					return yield;
+					return yield*5;
 				}
-				else if(fieldName == "xValue" && series.id == "baaChart")
+				else if(fieldName == "xValue" && series.id == "baaDiffChart")
 					return(item.date);
 				else
 					return null; 
 				
 			}
+
+			protected function baa_clickHandler(event:MouseEvent):void
+			{
+				if (this.baa.selected == true)
+					this.baaChart.visible = true;
+				else
+					this.baaChart.visible = false;
+			}
+
+
+			protected function highYieldSpreads_clickHandler(event:MouseEvent):void
+			{
+				if (this.highYieldSpreads.selected == true)
+					this.highYieldSpreadsChart.visible = true;
+				else
+					this.highYieldSpreadsChart.visible = false;
+			}
+
+
+			protected function interestDiffChart_clickHandler(event:MouseEvent):void
+			{
+				if (this.interestDiff.selected == true)
+					this.interestDiffChart.visible = true;
+				else
+					this.interestDiffChart.visible = false;
+			}
+
+
+			protected function baaDiff_clickHandler(event:MouseEvent):void
+			{
+				if (this.baaDiff.selected == true)
+					this.baaDiffChart.visible = true;
+				else
+					this.baaDiffChart.visible = false;
+			}
+
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -77,6 +121,13 @@
 				<mx:Button id="send" label="送出" click="send_clickHandler(event); send_clickHandler(event)"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="請選擇指標" direction="horizontal">
+				<mx:CheckBox id="baa" label="BAA公司債殖利率" click="baa_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="highYieldSpreads" label="高收益債利差" click="highYieldSpreads_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="interestDiff" label="美國10年期公債-3個月國庫券殖利率利差" click="interestDiffChart_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="baaDiff" label="BAA殖利率與10年期公債比率(*5)" click="baaDiff_clickHandler(event)" selected="true"/>
+			</mx:FormItem>
 			<mx:ColumnChart id="yieldChart"
 							dataProvider="{this.index}"
 							showDataTips="true"
@@ -88,31 +139,12 @@
 				</mx:horizontalAxis>
 				<mx:verticalAxisRenderers>
 					<mx:AxisRenderer placement="left" axis="{spIndex}"/>
-					<mx:AxisRenderer placement="right" axis="{nfpAxis}"/>
+					<mx:AxisRenderer placement="right" axis="{interestDiffAxis}"/>
 				</mx:verticalAxisRenderers>
+				<mx:verticalAxis>
+					<mx:LinearAxis minimum="-1" maximum="20.5" id="interestDiffAxis"/>
+				</mx:verticalAxis>
 				<mx:series>
-					<mx:LineSeries id="nfpChart"
-									 displayName="美國10年期公債-3個月國庫券殖利率利差"
-									 dataFunction="dataFunc">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="nfpAxis"/>
-						</mx:verticalAxis>
-					</mx:LineSeries>
-					<mx:LineSeries id="baaChart"
-								   displayName="BAA殖利率與10年期公債利差"
-								   dataFunction="dataFuncBaa">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="baaAxis"/>
-						</mx:verticalAxis>
-					</mx:LineSeries>
-					<mx:LineSeries id="HighYieldSpreadsChart"
-								   displayName="高收益債利差" 
-								   xField="date"
-								   yField="bamlh0a0hym2">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="highYieldSpreadsAxis"/>
-						</mx:verticalAxis>
-					</mx:LineSeries>
 					<mx:CandlestickSeries id="spIndexChart"   
 										  displayName="SP500"
 										  openField="spOpen" highField="spHigh" 
@@ -126,7 +158,37 @@
 						<mx:declineFill>					
 							<mx:SolidColor color="green"/>					
 						</mx:declineFill>
-					</mx:CandlestickSeries>					
+					</mx:CandlestickSeries>	
+					<mx:LineSeries id="baselineChart"
+								   xField="date"
+								   yField="baseline"
+								   displayName="利率0軸線">
+						<mx:lineStroke>
+							<mx:SolidColorStroke 
+								color="0xFF0000" 
+								weight="1" 
+								alpha="0.2"/>
+						</mx:lineStroke>      
+					</mx:LineSeries>	
+					<mx:LineSeries id="interestDiffChart"
+									 displayName="美國10年期公債-3個月國庫券殖利率利差"
+									 dataFunction="dataFunc">
+					</mx:LineSeries>
+					<mx:LineSeries id="baaDiffChart"
+								   displayName="BAA殖利率與10年期公債比率(*5)"
+								   dataFunction="dataFuncBaa">
+					</mx:LineSeries>
+					<mx:LineSeries id="highYieldSpreadsChart"
+								   displayName="高收益債利差" 
+								   xField="date"
+								   yField="bamlh0a0hym2">						
+					</mx:LineSeries>
+					<mx:LineSeries id="baaChart"
+								   displayName="BAA殖利率" 
+								   xField="date"
+								   yField="baa">						
+					</mx:LineSeries>
+									
 				</mx:series>
 			</mx:ColumnChart>
 			<mx:Legend dataProvider="{yieldChart}" fontSize="15"/>
