@@ -86,14 +86,14 @@
 					<mx:AxisRenderer placement="right" axis="{confidenceAxis}"/>
 				</mx:verticalAxisRenderers>
 				<mx:verticalAxis>
-					<mx:LinearAxis id="confidenceAxis" minimum="39" maximum="110"/>
+					<mx:LinearAxis id="confidenceAxis" minimum="38" maximum="110"/>
 				</mx:verticalAxis>
 				<mx:series>
 					
 					<mx:LineSeries id="confidenceChart"
 								   xField="year"
 								   yField="confidence"
-								   displayName="股票投資信心指數">
+								   displayName="股票投資人信心指數">
 						
 					</mx:LineSeries>
 					<mx:LineSeries id="generalIndexChart"
