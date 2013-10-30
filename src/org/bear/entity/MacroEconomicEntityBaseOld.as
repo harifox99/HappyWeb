@@ -12,7 +12,7 @@ package org.bear.entity {
     import flash.utils.IExternalizable;
 
     [Bindable]
-    public class MacroEconomicEntityBase implements IExternalizable {
+    public class MacroEconomicEntityBaseOld implements IExternalizable {
 
         protected var _demandDeposits:String;
         protected var _generalIndex:String;

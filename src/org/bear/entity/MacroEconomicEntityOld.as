@@ -9,6 +9,6 @@ package org.bear.entity {
 
     [Bindable]
     [RemoteClass(alias="org.bear.entity.MacroEconomicEntity")]
-    public class MacroEconomicEntity extends MacroEconomicEntityBase {
+    public class MacroEconomicEntityOld extends MacroEconomicEntityBaseOld {
     }
 }
