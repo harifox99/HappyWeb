@@ -80,14 +80,14 @@
 		<mx:VBox>
 			<mx:Spacer height="10"/>
 			<mx:FormItem label="請輸入期望符合年度" direction="horizontal" width="100%">
-				<s:TextInput id="demandYear" maxChars="4" width="65" text="8"/>
+				<s:TextInput id="demandYear" maxChars="4" width="65" text="7"/>
 				<mx:Label text="總年度"/>
-				<s:TextInput id="totalYear" maxChars="2" width="65" text="10"/>				
+				<s:TextInput id="totalYear" maxChars="2" width="65" text="8"/>				
 				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望ROE(%)"/>
 				<s:TextInput id="roe" maxChars="6" width="65" text="15"/>
 				<mx:Label text="請輸入期望折現率(%，空白表示不期望)"/>
-				<s:TextInput id="discountRate" maxChars="6" width="65" text=""/>
+				<s:TextInput id="discountRate" maxChars="6" width="65" text="15"/>
 				<mx:Spacer width="10"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 				<mx:Label text="共"/>
