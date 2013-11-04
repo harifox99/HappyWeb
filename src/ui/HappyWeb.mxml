@@ -71,10 +71,6 @@
 				{
 					functionViewStack.selectedIndex = 13; 
 				}
-				else if (leaf == "現金轉換循環")
-				{
-					functionViewStack.selectedIndex = 13; 
-				}
 				else if (leaf == "投資風險地圖")
 				{
 					functionViewStack.selectedIndex = 14; 
@@ -240,7 +236,8 @@
 						<node label="盈餘品質分析"/>
 						<node label="ROE細部分析"/>
 						<node label="現金流量分析"/>
-						<node label="投資風險地圖"/>						
+						<node label="投資風險地圖"/>	
+						<node label="現金轉換循環"/>	
 					</class>
 					<class label="選股方法">
 						<node label="巴菲特分析法"/>
