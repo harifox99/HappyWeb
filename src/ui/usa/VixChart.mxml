@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:comp="ui.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" xmlns:common="ui.common.*">
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<fx:Script>
+		import mx.controls.Alert;
+		import mx.rpc.events.ResultEvent;
+		import mx.collections.ArrayCollection;
+		[Bindable]
+		private var index:ArrayCollection;
+		[Bindable]
+		private var min:String = "0";
+		[Bindable]
+		private var max:String = "100";
+		protected function send_clickHandler(event:MouseEvent):void
+		{
+			findListByDateResult.token = buildAmericanMacroData.findListByDate(generalChart.start.selectedDate, generalChart.end.selectedDate);
+		}			
+		
+		protected function findListByDateResult_resultHandler(event:ResultEvent):void
+		{
+			// TODO Auto-generated method stub
+			var arrayList:ArrayCollection = event.result as ArrayCollection;
+			index = arrayList;
+			generalChart.index = index;
+			generalChart.textArea.text = 
+			"通常 VIX 指數超過 40 時，表示市場對未來的非理性恐慌，可能於短期內出現反彈。相對的，當 VIX 指數低於 15，表示市場出現非理性繁榮，可能會伴隨著賣壓殺盤。";
+		}
+	</fx:Script>
+	<fx:Declarations>
+		<s:CallResponder id="findListByDateResult" result="findListByDateResult_resultHandler(event)"/>
+		<services:BuildAmericanMacroData id="buildAmericanMacroData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<common:AmericaGenaralChart id="generalChart" min="{this.min}" max="{this.max}" 
+								name1="VIX恐慌指數（高）" field1="vixHigh" title="VIX恐慌指數"
+								name2="VIX恐慌指數（低）" field2="vixLow"
+								width="100%" height="100%"/>
+	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>
+</s:Group>
