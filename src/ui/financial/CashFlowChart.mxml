@@ -25,7 +25,7 @@
 			private var rightMin:Number = -100;
 			protected function button_clickHandler(event:MouseEvent):void
 			{
-				getCashFlowByYearResult.token = financeUtil.getCashFlowByYear(this.stockID.text, this.year.text);
+				getCashFlowByYearResult.token = financeUtil.getCashFlowByYear(this.stockID.text, this.year.text, this.season.text);
 			}
 			
 			protected function seasonRadio_clickHandler(event:MouseEvent):void
