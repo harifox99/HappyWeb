@@ -183,6 +183,10 @@
 				{
 					functionViewStack.selectedIndex = 41; 
 				}
+				else if (leaf == "VIX恐慌指數")
+				{
+					functionViewStack.selectedIndex = 42; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -214,6 +218,7 @@
 							<node label="貨幣供給額"/>
 							<node label="年增率"/>
 							<node label="實質利率"/>
+							<node label="VIX恐慌指數"/>
 						</node>
 						<node label="台灣指標">
 							<node label="台灣綜合指標"/>
@@ -393,6 +398,9 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<financial:PerfectAnalysis id="perfectAnalysis" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<usa:VixChart id="vixChart" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
