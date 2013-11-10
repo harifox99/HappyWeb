@@ -22,7 +22,7 @@
 			[Bindable]
 			private var max:String = "48";
 			[Bindable]
-			private var min:String = "-20";
+			private var min:String = "-25";
 			public function creationCompleteHandler(event:Event):void
 			{
 				m1bAverage.selected = false;
@@ -201,7 +201,7 @@
 				<mx:CheckBox id="m1bEnd" label="M1b月底" click="m1bEnd_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="m2Average" label="M2平均" click="m2Average_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="m2End" label="M2b月底" click="m2End_clickHandler(event)" selected="true"/>
-				<mx:CheckBox id="exportOrder" label="外銷訂單" selected="true" click="exportOrder_clickHandler(event)" enabled="true"/>
+				<mx:CheckBox id="exportOrder" label="外銷訂單年增率" selected="true" click="exportOrder_clickHandler(event)" enabled="true"/>
 				<mx:CheckBox id="overworkTimeBox" label="每月加班工時" selected="true" click="overworkTime_clickHandler(event)" enabled="false"/>
 				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="sixMonthIndex" label="景氣領先指標年增率" click="sixMonthIndex_clickHandler(event)" enabled="true"/>
@@ -225,6 +225,20 @@
 					<mx:LinearAxis id="m1bEndAxis" minimum="{this.min}" maximum="{this.max}"/>
 				</mx:verticalAxis>
 				<mx:series>
+					<mx:CandlestickSeries id="twseIndexChart"   
+										  displayName="大盤指數"
+										  openField="twseOpen" highField="twseHigh" 
+										  lowField="twseLow" closeField="twseClose">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="twseIndex" minimum="3500" maximum="10500"/>
+						</mx:verticalAxis>
+						<mx:fill>
+							<mx:SolidColor color="red"/>					
+						</mx:fill>					
+						<mx:declineFill>					
+							<mx:SolidColor color="green"/>					
+						</mx:declineFill>
+					</mx:CandlestickSeries>	
 					<mx:PlotSeries id="lightSignalIndex"
 								   xField="year"
 								   yField="lightSignal"
@@ -271,20 +285,7 @@
 								   yField="demandDeposits"
 								   displayName="活期存款年增率">
 					</mx:LineSeries>
-					<mx:CandlestickSeries id="twseIndexChart"   
-										  displayName="大盤指數"
-										  openField="twseOpen" highField="twseHigh" 
-										  lowField="twseLow" closeField="twseClose">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="twseIndex" minimum="3500" maximum="10000"/>
-						</mx:verticalAxis>
-						<mx:fill>
-							<mx:SolidColor color="red"/>					
-						</mx:fill>					
-						<mx:declineFill>					
-							<mx:SolidColor color="green"/>					
-						</mx:declineFill>
-					</mx:CandlestickSeries>					
+									
 				</mx:series>
 			</mx:ColumnChart>
 			<mx:Legend dataProvider="{economicIndexChart}" fontSize="15"/>
