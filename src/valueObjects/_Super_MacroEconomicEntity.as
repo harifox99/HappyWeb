@@ -60,28 +60,29 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
      */
     private var _internal_stockMoneyIndex : Number;
     private var _internal_twseClose : String;
+    private var _internal_exportOrder : String;
     private var _internal_generalIndex : String;
     private var _internal_inventoryIndex : String;
-    private var _internal_m2Average : String;
-    private var _internal_twseLow : String;
-    private var _internal_confidence : String;
     private var _internal_lightSignal : String;
     private var _internal_overworkTime : String;
-    private var _internal_generalIndexYoy : String;
     private var _internal_twseHigh : String;
-    private var _internal_m2End : String;
-    private var _internal_twseOpen : String;
-    private var _internal_yearMonth : Date;
-    private var _internal_stockMoneyYoY : Number;
+    private var _internal_generalIndexYoy : String;
     private var _internal_demandDeposits : String;
-    private var _internal_m1bAverage : String;
     private var _internal_m1bEnd : String;
     private var _internal_sixMonthLeadIndex : String;
-    private var _internal_stockMoneyMoM : Number;
-    private var _internal_month : String;
     private var _internal_year : String;
     private var _internal_semiIndex : String;
     private var _internal_stockMoneyNumber : int;
+    private var _internal_twseLow : String;
+    private var _internal_m2Average : String;
+    private var _internal_confidence : String;
+    private var _internal_m2End : String;
+    private var _internal_yearMonth : Date;
+    private var _internal_twseOpen : String;
+    private var _internal_stockMoneyYoY : Number;
+    private var _internal_m1bAverage : String;
+    private var _internal_stockMoneyMoM : Number;
+    private var _internal_month : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -120,6 +121,12 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
+    public function get exportOrder() : String
+    {
+        return _internal_exportOrder;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get generalIndex() : String
     {
         return _internal_generalIndex;
@@ -129,24 +136,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     public function get inventoryIndex() : String
     {
         return _internal_inventoryIndex;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get m2Average() : String
-    {
-        return _internal_m2Average;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get twseLow() : String
-    {
-        return _internal_twseLow;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get confidence() : String
-    {
-        return _internal_confidence;
     }
 
     [Bindable(event="propertyChange")]
@@ -162,51 +151,21 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get generalIndexYoy() : String
-    {
-        return _internal_generalIndexYoy;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get twseHigh() : String
     {
         return _internal_twseHigh;
     }
 
     [Bindable(event="propertyChange")]
-    public function get m2End() : String
+    public function get generalIndexYoy() : String
     {
-        return _internal_m2End;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get twseOpen() : String
-    {
-        return _internal_twseOpen;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get yearMonth() : Date
-    {
-        return _internal_yearMonth;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockMoneyYoY() : Number
-    {
-        return _internal_stockMoneyYoY;
+        return _internal_generalIndexYoy;
     }
 
     [Bindable(event="propertyChange")]
     public function get demandDeposits() : String
     {
         return _internal_demandDeposits;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get m1bAverage() : String
-    {
-        return _internal_m1bAverage;
     }
 
     [Bindable(event="propertyChange")]
@@ -219,18 +178,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     public function get sixMonthLeadIndex() : String
     {
         return _internal_sixMonthLeadIndex;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockMoneyMoM() : Number
-    {
-        return _internal_stockMoneyMoM;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get month() : String
-    {
-        return _internal_month;
     }
 
     [Bindable(event="propertyChange")]
@@ -249,6 +196,66 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
     public function get stockMoneyNumber() : int
     {
         return _internal_stockMoneyNumber;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get twseLow() : String
+    {
+        return _internal_twseLow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get m2Average() : String
+    {
+        return _internal_m2Average;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get confidence() : String
+    {
+        return _internal_confidence;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get m2End() : String
+    {
+        return _internal_m2End;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get yearMonth() : Date
+    {
+        return _internal_yearMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get twseOpen() : String
+    {
+        return _internal_twseOpen;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockMoneyYoY() : Number
+    {
+        return _internal_stockMoneyYoY;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get m1bAverage() : String
+    {
+        return _internal_m1bAverage;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockMoneyMoM() : Number
+    {
+        return _internal_stockMoneyMoM;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get month() : String
+    {
+        return _internal_month;
     }
 
     public function clearAssociations() : void
@@ -279,6 +286,16 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         }
     }
 
+    public function set exportOrder(value:String) : void
+    {
+        var oldValue:String = _internal_exportOrder;
+        if (oldValue !== value)
+        {
+            _internal_exportOrder = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exportOrder", oldValue, _internal_exportOrder));
+        }
+    }
+
     public function set generalIndex(value:String) : void
     {
         var oldValue:String = _internal_generalIndex;
@@ -296,36 +313,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         {
             _internal_inventoryIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryIndex", oldValue, _internal_inventoryIndex));
-        }
-    }
-
-    public function set m2Average(value:String) : void
-    {
-        var oldValue:String = _internal_m2Average;
-        if (oldValue !== value)
-        {
-            _internal_m2Average = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m2Average", oldValue, _internal_m2Average));
-        }
-    }
-
-    public function set twseLow(value:String) : void
-    {
-        var oldValue:String = _internal_twseLow;
-        if (oldValue !== value)
-        {
-            _internal_twseLow = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseLow", oldValue, _internal_twseLow));
-        }
-    }
-
-    public function set confidence(value:String) : void
-    {
-        var oldValue:String = _internal_confidence;
-        if (oldValue !== value)
-        {
-            _internal_confidence = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "confidence", oldValue, _internal_confidence));
         }
     }
 
@@ -349,16 +336,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set generalIndexYoy(value:String) : void
-    {
-        var oldValue:String = _internal_generalIndexYoy;
-        if (oldValue !== value)
-        {
-            _internal_generalIndexYoy = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "generalIndexYoy", oldValue, _internal_generalIndexYoy));
-        }
-    }
-
     public function set twseHigh(value:String) : void
     {
         var oldValue:String = _internal_twseHigh;
@@ -369,43 +346,13 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set m2End(value:String) : void
+    public function set generalIndexYoy(value:String) : void
     {
-        var oldValue:String = _internal_m2End;
+        var oldValue:String = _internal_generalIndexYoy;
         if (oldValue !== value)
         {
-            _internal_m2End = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m2End", oldValue, _internal_m2End));
-        }
-    }
-
-    public function set twseOpen(value:String) : void
-    {
-        var oldValue:String = _internal_twseOpen;
-        if (oldValue !== value)
-        {
-            _internal_twseOpen = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseOpen", oldValue, _internal_twseOpen));
-        }
-    }
-
-    public function set yearMonth(value:Date) : void
-    {
-        var oldValue:Date = _internal_yearMonth;
-        if (oldValue !== value)
-        {
-            _internal_yearMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
-        }
-    }
-
-    public function set stockMoneyYoY(value:Number) : void
-    {
-        var oldValue:Number = _internal_stockMoneyYoY;
-        if (isNaN(_internal_stockMoneyYoY) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_stockMoneyYoY = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockMoneyYoY", oldValue, _internal_stockMoneyYoY));
+            _internal_generalIndexYoy = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "generalIndexYoy", oldValue, _internal_generalIndexYoy));
         }
     }
 
@@ -416,16 +363,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         {
             _internal_demandDeposits = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "demandDeposits", oldValue, _internal_demandDeposits));
-        }
-    }
-
-    public function set m1bAverage(value:String) : void
-    {
-        var oldValue:String = _internal_m1bAverage;
-        if (oldValue !== value)
-        {
-            _internal_m1bAverage = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m1bAverage", oldValue, _internal_m1bAverage));
         }
     }
 
@@ -446,26 +383,6 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         {
             _internal_sixMonthLeadIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixMonthLeadIndex", oldValue, _internal_sixMonthLeadIndex));
-        }
-    }
-
-    public function set stockMoneyMoM(value:Number) : void
-    {
-        var oldValue:Number = _internal_stockMoneyMoM;
-        if (isNaN(_internal_stockMoneyMoM) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_stockMoneyMoM = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockMoneyMoM", oldValue, _internal_stockMoneyMoM));
-        }
-    }
-
-    public function set month(value:String) : void
-    {
-        var oldValue:String = _internal_month;
-        if (oldValue !== value)
-        {
-            _internal_month = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "month", oldValue, _internal_month));
         }
     }
 
@@ -496,6 +413,106 @@ public class _Super_MacroEconomicEntity extends flash.events.EventDispatcher imp
         {
             _internal_stockMoneyNumber = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockMoneyNumber", oldValue, _internal_stockMoneyNumber));
+        }
+    }
+
+    public function set twseLow(value:String) : void
+    {
+        var oldValue:String = _internal_twseLow;
+        if (oldValue !== value)
+        {
+            _internal_twseLow = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseLow", oldValue, _internal_twseLow));
+        }
+    }
+
+    public function set m2Average(value:String) : void
+    {
+        var oldValue:String = _internal_m2Average;
+        if (oldValue !== value)
+        {
+            _internal_m2Average = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m2Average", oldValue, _internal_m2Average));
+        }
+    }
+
+    public function set confidence(value:String) : void
+    {
+        var oldValue:String = _internal_confidence;
+        if (oldValue !== value)
+        {
+            _internal_confidence = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "confidence", oldValue, _internal_confidence));
+        }
+    }
+
+    public function set m2End(value:String) : void
+    {
+        var oldValue:String = _internal_m2End;
+        if (oldValue !== value)
+        {
+            _internal_m2End = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m2End", oldValue, _internal_m2End));
+        }
+    }
+
+    public function set yearMonth(value:Date) : void
+    {
+        var oldValue:Date = _internal_yearMonth;
+        if (oldValue !== value)
+        {
+            _internal_yearMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
+        }
+    }
+
+    public function set twseOpen(value:String) : void
+    {
+        var oldValue:String = _internal_twseOpen;
+        if (oldValue !== value)
+        {
+            _internal_twseOpen = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseOpen", oldValue, _internal_twseOpen));
+        }
+    }
+
+    public function set stockMoneyYoY(value:Number) : void
+    {
+        var oldValue:Number = _internal_stockMoneyYoY;
+        if (isNaN(_internal_stockMoneyYoY) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_stockMoneyYoY = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockMoneyYoY", oldValue, _internal_stockMoneyYoY));
+        }
+    }
+
+    public function set m1bAverage(value:String) : void
+    {
+        var oldValue:String = _internal_m1bAverage;
+        if (oldValue !== value)
+        {
+            _internal_m1bAverage = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "m1bAverage", oldValue, _internal_m1bAverage));
+        }
+    }
+
+    public function set stockMoneyMoM(value:Number) : void
+    {
+        var oldValue:Number = _internal_stockMoneyMoM;
+        if (isNaN(_internal_stockMoneyMoM) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_stockMoneyMoM = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockMoneyMoM", oldValue, _internal_stockMoneyMoM));
+        }
+    }
+
+    public function set month(value:String) : void
+    {
+        var oldValue:String = _internal_month;
+        if (oldValue !== value)
+        {
+            _internal_month = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "month", oldValue, _internal_month));
         }
     }
 
