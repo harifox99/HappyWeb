@@ -20,7 +20,7 @@
 			[Bindable]
 			private var index:ArrayCollection;
 			[Bindable]
-			private var max:String = "40";
+			private var max:String = "48";
 			[Bindable]
 			private var min:String = "-20";
 			public function creationCompleteHandler(event:Event):void
@@ -29,9 +29,9 @@
 				m2Average.selected = false;
 				m1bAverageIndex.visible = false;
 				m2AverageIndex.visible = false;
-				semiBox.selected = false;
+				exportOrder.selected = false;
 				overworkTimeBox.selected = false;
-				semiChart.visible = false;
+				exportOrderChart.visible = false;
 				overworkTimeChart.visible = false;
 				sixMonthLeadChart.visible = false;
 			}
@@ -132,14 +132,14 @@
 				// TODO Auto-generated method stub
 			}
 
-			//半導體接單出貨比
-			protected function semiIndex_clickHandler(event:MouseEvent):void
+			//外銷訂單
+			protected function exportOrder_clickHandler(event:MouseEvent):void
 			{
 				// TODO Auto-generated method stub
-				if (semiBox.selected == true)
-					this.semiChart.visible = true;
+				if (exportOrder.selected == true)
+					this.exportOrderChart.visible = true;
 				else
-					this.semiChart.visible = false;
+					this.exportOrderChart.visible = false;
 			}
 			
 			//每月加班工時
@@ -201,7 +201,7 @@
 				<mx:CheckBox id="m1bEnd" label="M1b月底" click="m1bEnd_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="m2Average" label="M2平均" click="m2Average_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="m2End" label="M2b月底" click="m2End_clickHandler(event)" selected="true"/>
-				<mx:CheckBox id="semiBox" label="半導體接單出貨比(*10)" selected="true" click="semiIndex_clickHandler(event)" enabled="false"/>
+				<mx:CheckBox id="exportOrder" label="外銷訂單" selected="true" click="exportOrder_clickHandler(event)" enabled="true"/>
 				<mx:CheckBox id="overworkTimeBox" label="每月加班工時" selected="true" click="overworkTime_clickHandler(event)" enabled="false"/>
 				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="sixMonthIndex" label="景氣領先指標年增率" click="sixMonthIndex_clickHandler(event)" enabled="true"/>
@@ -221,79 +221,55 @@
 					<mx:AxisRenderer placement="left" axis="{twseIndex}"/>
 					<mx:AxisRenderer placement="right" axis="{m1bEndAxis}"/>
 				</mx:verticalAxisRenderers>
+				<mx:verticalAxis>
+					<mx:LinearAxis id="m1bEndAxis" minimum="{this.min}" maximum="{this.max}"/>
+				</mx:verticalAxis>
 				<mx:series>
 					<mx:PlotSeries id="lightSignalIndex"
 								   xField="year"
 								   yField="lightSignal"
 								   displayName="景氣燈號"
 								   fillFunction="myFillFunction">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="lightSignalAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:PlotSeries>
 					<mx:LineSeries id="m1bEndIndex"
 								   xField="year"
 								   yField="m1bEnd"
 								   displayName="M1b月底">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="m1bEndAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="m2EndIndex"
 								   xField="year"
 								   yField="m2End"
 								   displayName="M2月底">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="m2EndAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="m1bAverageIndex"
 								   xField="year"
 								   yField="m1bAverage"
 								   displayName="M1b平均">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="m1bAverageAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="m2AverageIndex"
 								   xField="year"
 								   yField="m2Average"
 								   displayName="M2平均">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="m2AverageAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
-					<mx:LineSeries id="semiChart"
+					<mx:LineSeries id="exportOrderChart"
 								   xField="year"
-								   yField="semiIndex"
-								   displayName="SEMI半導體接單出貨比(*10)">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="semiAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
+								   yField="exportOrder"
+								   displayName="外銷訂單年增率">
 					</mx:LineSeries>
 					<mx:LineSeries id="overworkTimeChart"
 								   xField="year"
 								   yField="overworkTime"
 								   displayName="每月加班工時">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="overworkTimeAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="sixMonthLeadChart"
 								   xField="year"
 								   yField="generalIndexYoy"
 								   displayName="景氣領先指標年增率">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="sixMonthLeadAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:LineSeries id="demandDepositsChart"
 								   xField="year"
 								   yField="demandDeposits"
 								   displayName="活期存款年增率">
-						<mx:verticalAxis>
-							<mx:LinearAxis id="demandDepositsAxis" minimum="{this.min}" maximum="{this.max}"/>
-						</mx:verticalAxis>
 					</mx:LineSeries>
 					<mx:CandlestickSeries id="twseIndexChart"   
 										  displayName="大盤指數"
