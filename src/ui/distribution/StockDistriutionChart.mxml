@@ -122,7 +122,7 @@
 						<mx:ColumnSeries id="majorInvestorColumn"
 										 xField="yearMonth" 
 										 yField="majorInvestor"
-										 displayName="大戶(400-1000張)"
+										 displayName="大戶(400-800張)"
 										 fillFunction="myFillFunction"/>
 					</mx:series>
 				</mx:ColumnChart>
