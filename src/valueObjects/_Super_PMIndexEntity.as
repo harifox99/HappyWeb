@@ -70,6 +70,7 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     private var _internal_spLow : String;
     private var _internal_spClose : String;
     private var _internal_year : String;
+    private var _internal_baseline : String;
     private var _internal_deliveries : String;
 
     private static var emptyArray:Array = new Array();
@@ -164,6 +165,12 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get baseline() : String
+    {
+        return _internal_baseline;
     }
 
     [Bindable(event="propertyChange")]
@@ -297,6 +304,16 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set baseline(value:String) : void
+    {
+        var oldValue:String = _internal_baseline;
+        if (oldValue !== value)
+        {
+            _internal_baseline = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "baseline", oldValue, _internal_baseline));
         }
     }
 
