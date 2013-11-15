@@ -20,14 +20,14 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "deliveries");
+    model_internal static var allProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "baseline", "deliveries");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "deliveries");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "baseline", "deliveries");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "deliveries");
+    model_internal static var dataProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "baseline", "deliveries");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "deliveries");
+    model_internal static var nonDerivedProperties:Array = new Array("employment", "newOrders", "spHigh", "date", "production", "yearMonth", "pmi", "spOpen", "inventories", "spLow", "spClose", "year", "baseline", "deliveries");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -59,6 +59,7 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
             model_internal::dependentsOnMap["spLow"] = new Array();
             model_internal::dependentsOnMap["spClose"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["baseline"] = new Array();
             model_internal::dependentsOnMap["deliveries"] = new Array();
 
             // collection base map
@@ -79,6 +80,7 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
         model_internal::propertyTypeMap["spLow"] = "String";
         model_internal::propertyTypeMap["spClose"] = "String";
         model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["baseline"] = "String";
         model_internal::propertyTypeMap["deliveries"] = "String";
 
         model_internal::_instance = value;
@@ -381,6 +383,12 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
     }
 
     [Bindable(event="propertyChange")]
+    public function get isBaselineAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isDeliveriesAvailable():Boolean
     {
         return true;
@@ -464,6 +472,12 @@ internal class _PMIndexEntityEntityMetadata extends com.adobe.fiber.valueobjects
 
     [Bindable(event="propertyChange")]   
     public function get yearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get baselineStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
