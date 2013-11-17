@@ -2,7 +2,7 @@
 <mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
 		 xmlns:mx="library://ns.adobe.com/flex/mx"
-		 creationComplete="creationCompleteHandler(event)" xmlns:services="services.*">
+		 creationComplete="creationCompleteHandler()" xmlns:services="services.*">
 	<fx:Declarations>
 		<s:CallResponder id="findJournalListResult" result="findJournalListResult_resultHandler(event)"/>
 		<services:UpdateJournalData id="updateJournalData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
@@ -27,7 +27,7 @@
 			public var title:String;
 			[Bindable]
 			public var status:String;
-			protected function creationCompleteHandler(event:FlexEvent):void
+			protected function creationCompleteHandler():void
 			{
 				// TODO Auto-generated method stub
 				findJournalListResult.token = updateJournalData.findJournalList(status);
@@ -45,10 +45,15 @@
 				this.dispatchEvent(journalEvent);
 			}
 			
+			public function button_clickHandler(event:MouseEvent):void
+			{
+				this.creationCompleteHandler();	
+			}			
 
 		]]>
 	</fx:Script>
 	<mx:Panel title="{this.title}">
+		<mx:Button id="button" click="button_clickHandler(event)" label="重新整理"/>
 		<mx:DataGrid dataProvider="{this.listData}" width="1200" height="600" itemClick="itemClickHandler(event)">
 			<mx:columns>
 				<mx:DataGridColumn dataField="transactionID" headerText="日誌代碼"/>
