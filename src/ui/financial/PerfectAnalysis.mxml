@@ -19,11 +19,12 @@
 			{
 				demandOperatingProfit.selectedIndex = 2;
 				demandPreTaxIncome.selectedIndex = 2;
+				demandEps.selectedIndex = 2;
 			}
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, 
-					demandOperatingProfit.selectedItem.data, demandPreTaxIncome.selectedItem.data,
+					demandOperatingProfit.selectedItem.data, demandPreTaxIncome.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text));
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
@@ -80,7 +81,9 @@
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
-				<mx:Label text="營業利益率連續成長季數"/>
+			</mx:FormItem>
+			
+			<mx:FormItem label="營業利益率連續成長季數" direction="horizontal" width="100%">	
 				<mx:ComboBox id="demandOperatingProfit" >
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
@@ -100,7 +103,18 @@
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
+				<mx:Label text="EPS年增率連續成長季數"/>
+				<mx:ComboBox id="demandEps" >
+					<mx:ArrayCollection>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
 			</mx:FormItem>
+			
 			<mx:FormItem label="請輸入期望毛利率(%)" direction="horizontal" width="100%">
 				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="20"/>				
 				<mx:Spacer width="20"/>
