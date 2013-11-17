@@ -46,6 +46,7 @@
 				var debtRatio:ArrayList = new ArrayList(); 
 				var equityMultiplier:ArrayList = new ArrayList();
 				var year:ArrayList = new ArrayList();
+				var bankLiability:ArrayList = new ArrayList();
 				for (var i:int = 0; i < listData.length; i++)
 				{
 					if (i == 0)
@@ -53,6 +54,7 @@
 						holdersEquityRatio.addItem("自有資本比率(%)");
 						debtRatio.addItem("負債比(%)");
 						equityMultiplier.addItem("權益乘數");
+						bankLiability.addItem("金融債負債比(%)");
 						year.addItem("期別");
 					}
 					//計算Y軸範圍
@@ -62,20 +64,29 @@
 						max = listData.getItemAt(i).debtRatio;
 					if (listData.getItemAt(i).equityMultiplier > max)
 						max = listData.getItemAt(i).equityMultiplier;
+					if (listData.getItemAt(i).bankLiability > max)
+						max = listData.getItemAt(i).bankLiability;
+					
 					if (listData.getItemAt(i).holdersEquityRatio < min)
 						min = listData.getItemAt(i).holdersEquityRatio;
 					if (listData.getItemAt(i).debtRatio < min)
 						min = listData.getItemAt(i).debtRatio;
 					if (listData.getItemAt(i).equityMultiplier < min)
-						min = listData.getItemAt(i).equityMultiplier;												
+						min = listData.getItemAt(i).equityMultiplier;
+					if (listData.getItemAt(i).bankLiability < min)
+						min = listData.getItemAt(i).bankLiability;	
+					
 					holdersEquityRatio.addItem(listData.getItemAt(i).holdersEquityRatio);
 					debtRatio.addItem(listData.getItemAt(i).debtRatio);
 					equityMultiplier.addItem(listData.getItemAt(i).equityMultiplier);
+					bankLiability.addItem(listData.getItemAt(i).bankLiability);
 					year.addItem(listData.getItemAt(i).year);
+					
 				}
 				tableData.addItem(new TableWrapper(year));
 				tableData.addItem(new TableWrapper(holdersEquityRatio));
-				tableData.addItem(new TableWrapper(debtRatio));   
+				tableData.addItem(new TableWrapper(debtRatio));  				
+				tableData.addItem(new TableWrapper(bankLiability));
 				tableData.addItem(new TableWrapper(equityMultiplier));
 				commonChart.table.dataProvider = tableData;
 				commonChart.listData = listData;
@@ -109,7 +120,7 @@
 
 		]]>
 	</fx:Script>
-	<common:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="自有資本比率(%)" name2="負債比(%)" name3="權益乘數" 
-					  field1="holdersEquityRatio" field2="debtRatio" field3="equityMultiplier" title="財務結構指標分析"/>
+	<common:CommonChart id="commonChart" min="{this.min}" max="{this.max}" name1="自有資本比率(%)" name2="負債比(%)" name3="權益乘數" name4="長短期金融債負債比"
+					  field1="holdersEquityRatio" field2="debtRatio" field3="equityMultiplier" field4="bankLiability" title="財務結構指標分析"/>
 	<mx:Button id="send" label="送出" click="send_clickHandler(event)" x="1" y="87"/>	
 </s:Group>
