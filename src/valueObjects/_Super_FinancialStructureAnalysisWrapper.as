@@ -62,8 +62,9 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     private var _internal_holdersEquityRatio : Number;
     private var _internal_debtRatio : Number;
     private var _internal_year : String;
-    private var _internal_equityMultiplier : Number;
     private var _internal_stockID : String;
+    private var _internal_equityMultiplier : Number;
+    private var _internal_bankLiability : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -114,15 +115,21 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     }
 
     [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get equityMultiplier() : Number
     {
         return _internal_equityMultiplier;
     }
 
     [Bindable(event="propertyChange")]
-    public function get stockID() : String
+    public function get bankLiability() : Number
     {
-        return _internal_stockID;
+        return _internal_bankLiability;
     }
 
     public function clearAssociations() : void
@@ -173,6 +180,16 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         }
     }
 
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
     public function set equityMultiplier(value:Number) : void
     {
         var oldValue:Number = _internal_equityMultiplier;
@@ -183,13 +200,13 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         }
     }
 
-    public function set stockID(value:String) : void
+    public function set bankLiability(value:Number) : void
     {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
+        var oldValue:Number = _internal_bankLiability;
+        if (isNaN(_internal_bankLiability) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+            _internal_bankLiability = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "bankLiability", oldValue, _internal_bankLiability));
         }
     }
 

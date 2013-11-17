@@ -65,8 +65,8 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     private var _internal_receivableTurnover : Number;
     private var _internal_ccc : Number;
     private var _internal_year : String;
-    private var _internal_accountsPayableTurnover : Number;
     private var _internal_inventoryDays : Number;
+    private var _internal_accountsPayableTurnover : Number;
     private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
@@ -136,15 +136,15 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get accountsPayableTurnover() : Number
-    {
-        return _internal_accountsPayableTurnover;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get inventoryDays() : Number
     {
         return _internal_inventoryDays;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get accountsPayableTurnover() : Number
+    {
+        return _internal_accountsPayableTurnover;
     }
 
     [Bindable(event="propertyChange")]
@@ -231,16 +231,6 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         }
     }
 
-    public function set accountsPayableTurnover(value:Number) : void
-    {
-        var oldValue:Number = _internal_accountsPayableTurnover;
-        if (isNaN(_internal_accountsPayableTurnover) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_accountsPayableTurnover = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableTurnover", oldValue, _internal_accountsPayableTurnover));
-        }
-    }
-
     public function set inventoryDays(value:Number) : void
     {
         var oldValue:Number = _internal_inventoryDays;
@@ -248,6 +238,16 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         {
             _internal_inventoryDays = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryDays", oldValue, _internal_inventoryDays));
+        }
+    }
+
+    public function set accountsPayableTurnover(value:Number) : void
+    {
+        var oldValue:Number = _internal_accountsPayableTurnover;
+        if (isNaN(_internal_accountsPayableTurnover) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_accountsPayableTurnover = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableTurnover", oldValue, _internal_accountsPayableTurnover));
         }
     }
 
