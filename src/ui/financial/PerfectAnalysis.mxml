@@ -18,13 +18,13 @@
 			public function creationCompleteHandler(event:FlexEvent):void
 			{
 				demandOperatingProfit.selectedIndex = 2;
-				demandPreTaxIncome.selectedIndex = 2;
+				demandGrossProfit.selectedIndex = 2;
 				demandEps.selectedIndex = 2;
 			}
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, 
-					demandOperatingProfit.selectedItem.data, demandPreTaxIncome.selectedItem.data, demandEps.selectedItem.data,
+					demandGrossProfit.selectedItem.data, demandOperatingProfit.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text));
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
@@ -83,8 +83,8 @@
 				</mx:ComboBox>
 			</mx:FormItem>
 			
-			<mx:FormItem label="營業利益率連續成長季數" direction="horizontal" width="100%">	
-				<mx:ComboBox id="demandOperatingProfit" >
+			<mx:FormItem label="毛利率連續成長季數" direction="horizontal" width="100%">	
+				<mx:ComboBox id="demandGrossProfit" >
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
 						<fx:Object label="1" data="1"/>
@@ -93,8 +93,8 @@
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
-				<mx:Label text="稅前淨利率連續成長季數"/>
-				<mx:ComboBox id="demandPreTaxIncome" >
+				<mx:Label text="營業利益年增率連續成長季數"/>
+				<mx:ComboBox id="demandOperatingProfit" >
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
 						<fx:Object label="1" data="1"/>
@@ -116,10 +116,10 @@
 			</mx:FormItem>
 			
 			<mx:FormItem label="請輸入期望毛利率(%)" direction="horizontal" width="100%">
-				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="20"/>				
+				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="10"/>				
 				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望營業利益率(%)"/>
-				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="10"/>
+				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="5"/>
 				<mx:Label text="請輸入期望本益比"/>
 				<s:TextInput id="expectedPe" maxChars="6" width="65" text="12"/>
 				<mx:Spacer width="10"/>
