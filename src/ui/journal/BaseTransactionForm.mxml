@@ -87,6 +87,11 @@
 					lastPage.visible = false;
 				else
 					setOriginalData();
+				if (this.journalEntity.status == 'C')
+				{
+					send.enabled = false;
+					close.enabled = false;
+				}
 			}
 			
 			public function setOriginalData():void
