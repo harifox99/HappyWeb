@@ -38,7 +38,6 @@
 	<fx:Declarations>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
-	
 	<s:states>
 		<mx:State name="list"/>
 		<mx:State name="detail"/>	
