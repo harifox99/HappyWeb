@@ -86,11 +86,13 @@
 				if (this.isNew == true)
 					lastPage.visible = false;
 				else
-					setOriginalData();
-				if (this.journalEntity.status == 'C')
 				{
-					send.enabled = false;
-					close.enabled = false;
+					setOriginalData();
+					if (this.journalEntity.status == 'C')
+					{
+						send.enabled = false;
+						close.enabled = false;
+					}
 				}
 			}
 			
