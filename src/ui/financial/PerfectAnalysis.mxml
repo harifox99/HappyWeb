@@ -17,14 +17,14 @@
 			private var tableData:ArrayCollection;
 			public function creationCompleteHandler(event:FlexEvent):void
 			{
-				demandOperatingProfit.selectedIndex = 2;
-				demandGrossProfit.selectedIndex = 2;
-				demandEps.selectedIndex = 2;
+				demandOperatingProfit.selectedIndex = 0;
+				demandGrossProfit.selectedIndex = 1;
+				demandEps.selectedIndex = 0;
 			}
 			protected function button_clickHandler(event:MouseEvent):void
 			{
-				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, 
-					demandGrossProfit.selectedItem.data, demandOperatingProfit.selectedItem.data, demandEps.selectedItem.data,
+				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
+					demandGrossProfit.selectedItem.data, demandOperatingProfitRatio.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text));
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
@@ -81,6 +81,16 @@
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
+				<mx:Label text="營業利益年增率連續成長季數"/>
+				<mx:ComboBox id="demandOperatingProfit" >
+					<mx:ArrayCollection>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
 			</mx:FormItem>
 			
 			<mx:FormItem label="毛利率連續成長季數" direction="horizontal" width="100%">	
@@ -93,8 +103,8 @@
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
 				</mx:ComboBox>
-				<mx:Label text="營業利益年增率連續成長季數"/>
-				<mx:ComboBox id="demandOperatingProfit" >
+				<mx:Label text="營業利益率年增率連續成長季數"/>
+				<mx:ComboBox id="demandOperatingProfitRatio" >
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
 						<fx:Object label="1" data="1"/>
@@ -126,7 +136,7 @@
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
-			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1800" height="800">
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1350" height="800">
 				<mx:columns>     
 					<mx:DataGridColumn dataField="a" headerText=""/>     
 					<mx:DataGridColumn dataField="b" headerText=""/>     
@@ -144,11 +154,6 @@
 					<mx:DataGridColumn dataField="n" headerText=""/>  
 					<mx:DataGridColumn dataField="o" headerText=""/> 
 					<mx:DataGridColumn dataField="p" headerText=""/> 
-					<mx:DataGridColumn dataField="q" headerText=""/> 
-					<mx:DataGridColumn dataField="r" headerText=""/> 
-					<mx:DataGridColumn dataField="s" headerText=""/> 
-					<mx:DataGridColumn dataField="t" headerText=""/> 
-					<mx:DataGridColumn dataField="u" headerText=""/> 
 				</mx:columns>   
 			</mx:DataGrid>
 		</mx:VBox>
