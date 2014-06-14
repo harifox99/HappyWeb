@@ -131,7 +131,7 @@
 				<mx:Label text="請輸入期望營業利益率(%)"/>
 				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="5"/>
 				<mx:Label text="請輸入期望本益比"/>
-				<s:TextInput id="expectedPe" maxChars="6" width="65" text="12"/>
+				<s:TextInput id="expectedPe" maxChars="6" width="65" text="14"/>
 				<mx:Spacer width="10"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
