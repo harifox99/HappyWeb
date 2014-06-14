@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" creationComplete="creationCompleteHandler(event)">
+	<fx:Script>
+		<![CDATA[
+			import mx.events.FlexEvent;
+			
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				this.totalAccumulateYoy.selectedIndex = 2;
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="累積營收選股法">
+		<mx:VBox>
+			<mx:Spacer height="10"/>
+			<mx:FormItem label="營收YoY累積月份數" direction="horizontal" width="100%">
+				<mx:ComboBox id="totalAccumulateYoy">
+					<mx:ArrayCollection>
+						<fx:Object label="4" data="4"/>
+						<fx:Object label="5" data="5"/>
+						<fx:Object label="6" data="6"/>
+						<fx:Object label="7" data="7"/>
+						<fx:Object label="8" data="8"/>
+						<fx:Object label="9" data="9"/>
+						<fx:Object label="10" data="10"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+				<mx:Label text="累計營收YoY連續成長月份數"/>
+				<mx:ComboBox id="demandAccumulateYoy" >
+					<mx:ArrayCollection>
+						<fx:Object label="4" data="4"/>
+						<fx:Object label="5" data="5"/>
+						<fx:Object label="6" data="6"/>
+						<fx:Object label="7" data="7"/>
+						<fx:Object label="8" data="8"/>												
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+			</mx:FormItem>
+		</mx:VBox>
+	</mx:Panel>
+</s:Group>
