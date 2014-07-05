@@ -68,8 +68,8 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     private var _internal_grossProfitIndex : Number;
     private var _internal_year : String;
     private var _internal_inventoryRatio : Number;
-    private var _internal_operatingExpensesIndex : Number;
     private var _internal_receivableRatio : Number;
+    private var _internal_operatingExpensesIndex : Number;
     private var _internal_stockID : String;
     private var _internal_operatingRevenueRatio : Number;
 
@@ -158,15 +158,15 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get operatingExpensesIndex() : Number
-    {
-        return _internal_operatingExpensesIndex;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get receivableRatio() : Number
     {
         return _internal_receivableRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get operatingExpensesIndex() : Number
+    {
+        return _internal_operatingExpensesIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -289,16 +289,6 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set operatingExpensesIndex(value:Number) : void
-    {
-        var oldValue:Number = _internal_operatingExpensesIndex;
-        if (isNaN(_internal_operatingExpensesIndex) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_operatingExpensesIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingExpensesIndex", oldValue, _internal_operatingExpensesIndex));
-        }
-    }
-
     public function set receivableRatio(value:Number) : void
     {
         var oldValue:Number = _internal_receivableRatio;
@@ -306,6 +296,16 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         {
             _internal_receivableRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableRatio", oldValue, _internal_receivableRatio));
+        }
+    }
+
+    public function set operatingExpensesIndex(value:Number) : void
+    {
+        var oldValue:Number = _internal_operatingExpensesIndex;
+        if (isNaN(_internal_operatingExpensesIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_operatingExpensesIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingExpensesIndex", oldValue, _internal_operatingExpensesIndex));
         }
     }
 

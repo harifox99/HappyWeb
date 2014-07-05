@@ -61,6 +61,7 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
     private var _internal_incomeBeforeTaxRatio : Number;
     private var _internal_seasons : String;
     private var _internal_grossProfitRatio : Number;
+    private var _internal_inventoryRevenueRatio : Number;
     private var _internal_year : String;
     private var _internal_operatingProfitRatio : Number;
     private var _internal_stockID : String;
@@ -105,6 +106,12 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
     public function get grossProfitRatio() : Number
     {
         return _internal_grossProfitRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get inventoryRevenueRatio() : Number
+    {
+        return _internal_inventoryRevenueRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -160,6 +167,16 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
         {
             _internal_grossProfitRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grossProfitRatio", oldValue, _internal_grossProfitRatio));
+        }
+    }
+
+    public function set inventoryRevenueRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_inventoryRevenueRatio;
+        if (isNaN(_internal_inventoryRevenueRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_inventoryRevenueRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryRevenueRatio", oldValue, _internal_inventoryRevenueRatio));
         }
     }
 

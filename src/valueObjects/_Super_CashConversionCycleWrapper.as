@@ -63,10 +63,10 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     private var _internal_averageAccountsPayableDays : Number;
     private var _internal_seasons : String;
     private var _internal_receivableTurnover : Number;
-    private var _internal_ccc : Number;
     private var _internal_year : String;
-    private var _internal_inventoryDays : Number;
+    private var _internal_ccc : Number;
     private var _internal_accountsPayableTurnover : Number;
+    private var _internal_inventoryDays : Number;
     private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
@@ -124,27 +124,27 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get ccc() : Number
-    {
-        return _internal_ccc;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
     }
 
     [Bindable(event="propertyChange")]
-    public function get inventoryDays() : Number
+    public function get ccc() : Number
     {
-        return _internal_inventoryDays;
+        return _internal_ccc;
     }
 
     [Bindable(event="propertyChange")]
     public function get accountsPayableTurnover() : Number
     {
         return _internal_accountsPayableTurnover;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get inventoryDays() : Number
+    {
+        return _internal_inventoryDays;
     }
 
     [Bindable(event="propertyChange")]
@@ -211,16 +211,6 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         }
     }
 
-    public function set ccc(value:Number) : void
-    {
-        var oldValue:Number = _internal_ccc;
-        if (isNaN(_internal_ccc) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_ccc = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "ccc", oldValue, _internal_ccc));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -231,13 +221,13 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         }
     }
 
-    public function set inventoryDays(value:Number) : void
+    public function set ccc(value:Number) : void
     {
-        var oldValue:Number = _internal_inventoryDays;
-        if (isNaN(_internal_inventoryDays) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_ccc;
+        if (isNaN(_internal_ccc) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_inventoryDays = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryDays", oldValue, _internal_inventoryDays));
+            _internal_ccc = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "ccc", oldValue, _internal_ccc));
         }
     }
 
@@ -248,6 +238,16 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         {
             _internal_accountsPayableTurnover = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableTurnover", oldValue, _internal_accountsPayableTurnover));
+        }
+    }
+
+    public function set inventoryDays(value:Number) : void
+    {
+        var oldValue:Number = _internal_inventoryDays;
+        if (isNaN(_internal_inventoryDays) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_inventoryDays = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryDays", oldValue, _internal_inventoryDays));
         }
     }
 

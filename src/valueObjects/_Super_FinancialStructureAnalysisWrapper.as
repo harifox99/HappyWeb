@@ -62,8 +62,8 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     private var _internal_holdersEquityRatio : Number;
     private var _internal_debtRatio : Number;
     private var _internal_year : String;
-    private var _internal_stockID : String;
     private var _internal_equityMultiplier : Number;
+    private var _internal_stockID : String;
     private var _internal_bankLiability : Number;
 
     private static var emptyArray:Array = new Array();
@@ -115,15 +115,15 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     }
 
     [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get equityMultiplier() : Number
     {
         return _internal_equityMultiplier;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
     }
 
     [Bindable(event="propertyChange")]
@@ -180,16 +180,6 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         }
     }
 
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
     public function set equityMultiplier(value:Number) : void
     {
         var oldValue:Number = _internal_equityMultiplier;
@@ -197,6 +187,16 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         {
             _internal_equityMultiplier = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
+        }
+    }
+
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

@@ -63,8 +63,8 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
     private var _internal_netProfitMargin : Number;
     private var _internal_year : String;
     private var _internal_roe : Number;
-    private var _internal_equityMultiplier : Number;
     private var _internal_stockID : String;
+    private var _internal_equityMultiplier : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -121,15 +121,15 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
     }
 
     [Bindable(event="propertyChange")]
-    public function get equityMultiplier() : Number
-    {
-        return _internal_equityMultiplier;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get equityMultiplier() : Number
+    {
+        return _internal_equityMultiplier;
     }
 
     public function clearAssociations() : void
@@ -190,16 +190,6 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
         }
     }
 
-    public function set equityMultiplier(value:Number) : void
-    {
-        var oldValue:Number = _internal_equityMultiplier;
-        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_equityMultiplier = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -207,6 +197,16 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set equityMultiplier(value:Number) : void
+    {
+        var oldValue:Number = _internal_equityMultiplier;
+        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_equityMultiplier = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
         }
     }
 
