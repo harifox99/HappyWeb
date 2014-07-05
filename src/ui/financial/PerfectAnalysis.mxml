@@ -17,8 +17,8 @@
 			private var tableData:ArrayCollection;
 			public function creationCompleteHandler(event:FlexEvent):void
 			{
-				demandOperatingProfit.selectedIndex = 0;
-				demandGrossProfit.selectedIndex = 1;
+				demandOperatingProfit.selectedIndex = 1;
+				demandGrossProfit.selectedIndex = 0;
 				demandEps.selectedIndex = 0;
 			}
 			protected function button_clickHandler(event:MouseEvent):void
@@ -126,12 +126,12 @@
 			</mx:FormItem>
 			
 			<mx:FormItem label="請輸入期望毛利率(%)" direction="horizontal" width="100%">
-				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="10"/>				
+				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="8"/>				
 				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望營業利益率(%)"/>
 				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="5"/>
 				<mx:Label text="請輸入期望本益比"/>
-				<s:TextInput id="expectedPe" maxChars="6" width="65" text="14"/>
+				<s:TextInput id="expectedPe" maxChars="6" width="65" text="15"/>
 				<mx:Spacer width="10"/>
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
