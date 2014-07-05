@@ -61,6 +61,7 @@
 				var grossProfit:ArrayList = new ArrayList();
 				var operatingProfit:ArrayList = new ArrayList(); 
 				var incomeBeforeTax:ArrayList = new ArrayList();
+				var inventoryRevenueList:ArrayList = new ArrayList();
 				var year:ArrayList = new ArrayList();
 				for (var i:int = 0; i < listData.length; i++)
 				{
@@ -69,17 +70,20 @@
 						grossProfit.addItem("毛利率");
 						operatingProfit.addItem("營業利益率");
 						incomeBeforeTax.addItem("稅前淨利率");
+						inventoryRevenueList.addItem("存貨營收比");
 						year.addItem("期別");
 					}
 					grossProfit.addItem(listData.getItemAt(i).grossProfitRatio);
 					operatingProfit.addItem(listData.getItemAt(i).operatingProfitRatio);
 					incomeBeforeTax.addItem(listData.getItemAt(i).incomeBeforeTaxRatio);
+					inventoryRevenueList.addItem(listData.getItemAt(i).inventoryRevenueRatio);
 					year.addItem(listData.getItemAt(i).year);
 				}
 				tableData.addItem(new TableWrapper(year));
 				tableData.addItem(new TableWrapper(grossProfit));
 				tableData.addItem(new TableWrapper(operatingProfit));   
 				tableData.addItem(new TableWrapper(incomeBeforeTax));   
+				tableData.addItem(new TableWrapper(inventoryRevenueList));   
 			}
 
 		]]>
@@ -160,7 +164,15 @@
 						<mx:verticalAxis>
 							<mx:LinearAxis id="incomeBeforeTaxAxis" minimum="-40" maximum="60"/>
 						</mx:verticalAxis>
-					</mx:LineSeries>			
+					</mx:LineSeries>
+					<mx:LineSeries id="inventoryRevenueChart"
+								   xField="year"
+								   yField="inventoryRevenueRatio"
+								   displayName="存貨營收比(%)">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="inventoryRevenueAxis" minimum="0" maximum="120"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
 				</mx:series>
 			</mx:ColumnChart>
 			<mx:Legend dataProvider="{earningPowerChart}" fontSize="15"/>
