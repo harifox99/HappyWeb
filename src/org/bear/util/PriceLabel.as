@@ -1,8 +1,6 @@
 package org.bear.util
 {
 	import mx.controls.Label;
-	import mx.controls.listClasses.*;
-	
 	public class PriceLabel extends Label {
 		
 		private const POSITIVE_COLOR:uint = 0x000000; // Black
