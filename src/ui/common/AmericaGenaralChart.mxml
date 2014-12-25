@@ -42,6 +42,8 @@
 			public var attributeName1:String;
 			[Bindable]
 			public var attributeName2:String;
+			[Bindable]
+			public var baselineParameter:int = 0;
 			private function dataFunc(series:Series, item:Object, fieldName:String):Object
 			{
 				//trace("fieldName: " + fieldName);
@@ -69,7 +71,7 @@
 				else if(fieldName == "yValue")
 				{
 					var baseline:String = item.baseline;
-					var yield:Number = parseFloat(baseline) + 10;
+					var yield:Number = parseFloat(baseline) + baselineParameter;
 					return yield;
 				}
 				else if(fieldName == "xValue")
