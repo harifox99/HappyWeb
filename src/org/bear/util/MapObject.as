@@ -1,4 +1,4 @@
-package org.bear.util;
+package org.bear.util
 {
 	public class MapObject
 	{

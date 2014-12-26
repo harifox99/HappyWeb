@@ -1,5 +1,3 @@
-import org.bear.util;
-
 package org.bear.util
 {
 	import mx.collections.ArrayCollection;
@@ -14,7 +12,7 @@ package org.bear.util
 
 		public function gets ( key:String ):Object   
      	{   
-     		for each ( var obj:MapObject in this.arrayCollection )  
+     		for each (var obj:MapObject in this.arrayCollection )  
             {   
             	if ( obj.key == key )  
                 {   

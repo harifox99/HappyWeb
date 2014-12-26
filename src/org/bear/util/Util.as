@@ -190,11 +190,13 @@ package org.bear.util
 			var hcolor:Array;
 			
 			//Retrieve the headercolor
-			if(dg.getStyle("headerColor") != undefined) {
-				hcolor = [dg.getStyle("headerColor")];
-			} else {
-				hcolor = dg.getStyle("headerColors");
-			}				
+			if (dg.getStyle("headerColor") != undefined) 
+				hcolor = [dg.getStyle("headerColor")];			
+			else if (dg.getStyle("headerColors") != null)						
+				hcolor = dg.getStyle("headerColors");						
+			else			
+				hcolor = new Array(15395562); //#EAEAEA
+			
 			
 			//Set the htmltabel based upon knowlegde from the datagrid
 			str+= '<table width="'+dg.width+'" border="1"><thead><tr width="'+dg.width+'" style="background-color:#' +Number((hcolor[0])).toString(16)+'">';
