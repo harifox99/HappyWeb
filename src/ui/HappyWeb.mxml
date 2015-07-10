@@ -111,7 +111,7 @@
 				{
 					functionViewStack.selectedIndex = 23; 
 				}
-				else if (leaf == "台灣其他指標")
+				else if (leaf == "大盤相對位置")
 				{
 					functionViewStack.selectedIndex = 24; 
 				}
@@ -227,7 +227,7 @@
 						<node label="台灣指標">
 							<node label="台灣綜合指標"/>
 							<node label="先進台灣指標"/>		
-							<node label="台灣其他指標"/>		
+							<node label="大盤相對位置"/>		
 						</node>	
 					</class>
 					<class label="營收指標">
