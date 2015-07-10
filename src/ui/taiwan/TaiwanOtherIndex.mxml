@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" xmlns:services="services.*"
 		 creationComplete="creationCompleteHandler(event)">
 	<fx:Declarations>
 		<s:CallResponder id="findListByDateResult" result="findAllListResult_resultHandler(event)"/>
@@ -25,12 +25,12 @@
 			[Bindable]
 			private var index:ArrayCollection;
 			[Bindable]
-			private var min:String = "3";
+			private var min:String = "80";
 			[Bindable]
-			private var max:String = "15";
+			private var max:String = "300";
 			public function creationCompleteHandler(event:Event):void
 			{
-				overworkTimeChart.visible = false;
+				semiChart.visible = false;
 			}
 			//按「送出」按紐		
 			protected function send_clickHandler(event:MouseEvent):void
@@ -80,7 +80,7 @@
 							dataProvider="{this.index}"
 							showDataTips="true"
 							height="100%"
-							width="1200" 
+							width="1350" 
 							fontSize="15">
 				<mx:horizontalAxis>
 					<mx:CategoryAxis categoryField="year"/>
@@ -98,10 +98,10 @@
 							<mx:LinearAxis id="semiAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
-					<mx:LineSeries id="overworkTimeChart"
+					<mx:LineSeries id="twsePosition"
 								   xField="year"
-								   yField="overworkTime"
-								   displayName="每月加班工時">
+								   yField="stockMoneyNumber"
+								   displayName="大盤相對位置(台股市值/m1b)">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="overworkTimeAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
