@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 creationComplete="creationCompleteHandler()">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.rpc.events.ResultEvent;
+			import valueObjects.*;
+			[Bindable]
+			private var listData:ArrayCollection;
+			public function creationCompleteHandler():void
+			{
+				day.selectedIndex = 5;
+			}
+			protected function juristicAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				
+			}
+			
+			protected function callresponder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				listData = event.result as ArrayCollection;
+			}
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = this.juristicAnalysis.getThreeBigStock(this.stockID.text, this.day.selectedItem.data);
+			}
+			private function dateFormat(item:Object,column:GridColumn):String
+			{
+				return dateFormatter.format(item.exchangeDate);
+			}
+			private function companyType(item:Object,column:GridColumn):String
+			{
+				if (item.stockBranch == 1)
+					return "上市";
+				else
+					return "上櫃";
+			}
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<services:JuristicAnalysis id="juristicAnalysis" activate="juristicAnalysis_activateHandler(event)"/>
+		<mx:DateFormatter id="dateFormatter" formatString="YYYY/MM/DD"/>
+		<s:CallResponder id="response" result="callresponder_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel>
+		<mx:HBox>
+			<mx:Label text="股票代碼"/>
+			<mx:TextInput id="stockID"/>
+			<mx:Label text="請選擇查詢天數"/>
+			<mx:ComboBox id="day" >
+				<mx:ArrayCollection>
+					<fx:Object label="5"  data="5"/>
+					<fx:Object label="10" data="10"/>
+					<fx:Object label="15" data="15"/>
+					<fx:Object label="20" data="20"/>
+					<fx:Object label="25" data="25"/>
+					<fx:Object label="30" data="30"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+			<s:Button label="送出" click="button_clickHandler(event)"/>		
+		</mx:HBox>
+		<s:DataGrid dataProvider="{this.listData}" width="1200" height="800">
+			<s:columns>
+				<s:ArrayList>
+					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
+					<s:GridColumn dataField="stockID" headerText="股票代碼" width="120"/>
+					<s:GridColumn dataField="stockName" headerText="股票名稱" width="120"/>
+					<s:GridColumn dataField="rank" headerText="排名" width="60"/>
+					<s:GridColumn dataField="stockBranch" headerText="上市櫃" width="100" labelFunction="companyType"/>
+					<s:GridColumn dataField="quantity" headerText="買賣超張數" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="exchanger" headerText="交易商" width="100"/>
+					<s:GridColumn dataField="capital" headerText="股本" width="60"/>
+					<s:GridColumn dataField="companySize" headerText="公司大小" width="150" itemRenderer="org.bear.util.CompanyColorRenderer"/>
+				</s:ArrayList>
+			</s:columns>
+		</s:DataGrid>
+	</mx:Panel>
+</s:Group>
