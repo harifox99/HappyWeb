@@ -187,9 +187,18 @@
 				{
 					functionViewStack.selectedIndex = 42; 
 				}
+				/*
 				else if (leaf == "累積營收選股法")
 				{
 					functionViewStack.selectedIndex = 43; 
+				}*/
+				else if (leaf == "台股風向球")
+				{
+					functionViewStack.selectedIndex = 43; 
+				}
+				else if (leaf == "個股法人籌碼分析")
+				{
+					functionViewStack.selectedIndex = 44; 
 				}
 			}			
 
@@ -253,7 +262,8 @@
 						<node label="林區/葛拉漢評價法"/>
 						<node label="連續年度ROE期望分析"/>
 						<node label="綜合選股法"/>
-						<node label="累積營收選股法"/>
+						<node label="台股風向球"/>
+						<node label="個股法人籌碼分析"/>						
 					</class>	
 					<class label="投資心理">
 						<node label="交易賺錢時的正面結局與負面結局"/>
@@ -408,7 +418,10 @@
 					<usa:VixChart id="vixChart" width="100%" height="100%"/>	
 				</mx:Canvas>
 				<mx:Canvas>
-					<financial:AccumulateAnalysis id="accumulateAnalysis" width="100%" height="100%"/>	
+					<taiwan:TaiwanDirection id="taiwanDirection" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<taiwan:SingleStockMoney id="singleStockMoney" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
