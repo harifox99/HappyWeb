@@ -20,14 +20,14 @@ internal class _JuristicDailyReportEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "amount", "newLot", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
+    model_internal static var allProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "newLot", "amount", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "amount", "newLot", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "newLot", "amount", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "amount", "newLot", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
+    model_internal static var dataProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "newLot", "amount", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "amount", "newLot", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
+    model_internal static var nonDerivedProperties:Array = new Array("totalLot", "newSmallLot", "foreignerComment", "topTenLotBuyMonth", "topTenNextDiff", "topTenLotSellMonth", "newLot", "amount", "topTenMonthDiff", "topTenLotBuyTotal", "totalSmallLot", "exchangeDate", "topTenLotSellTotal");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -53,8 +53,8 @@ internal class _JuristicDailyReportEntityMetadata extends com.adobe.fiber.valueo
             model_internal::dependentsOnMap["topTenLotBuyMonth"] = new Array();
             model_internal::dependentsOnMap["topTenNextDiff"] = new Array();
             model_internal::dependentsOnMap["topTenLotSellMonth"] = new Array();
-            model_internal::dependentsOnMap["amount"] = new Array();
             model_internal::dependentsOnMap["newLot"] = new Array();
+            model_internal::dependentsOnMap["amount"] = new Array();
             model_internal::dependentsOnMap["topTenMonthDiff"] = new Array();
             model_internal::dependentsOnMap["topTenLotBuyTotal"] = new Array();
             model_internal::dependentsOnMap["totalSmallLot"] = new Array();
@@ -73,8 +73,8 @@ internal class _JuristicDailyReportEntityMetadata extends com.adobe.fiber.valueo
         model_internal::propertyTypeMap["topTenLotBuyMonth"] = "int";
         model_internal::propertyTypeMap["topTenNextDiff"] = "int";
         model_internal::propertyTypeMap["topTenLotSellMonth"] = "int";
-        model_internal::propertyTypeMap["amount"] = "Number";
         model_internal::propertyTypeMap["newLot"] = "int";
+        model_internal::propertyTypeMap["amount"] = "Number";
         model_internal::propertyTypeMap["topTenMonthDiff"] = "int";
         model_internal::propertyTypeMap["topTenLotBuyTotal"] = "int";
         model_internal::propertyTypeMap["totalSmallLot"] = "int";
@@ -345,13 +345,13 @@ internal class _JuristicDailyReportEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAmountAvailable():Boolean
+    public function get isNewLotAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isNewLotAvailable():Boolean
+    public function get isAmountAvailable():Boolean
     {
         return true;
     }
@@ -433,13 +433,13 @@ internal class _JuristicDailyReportEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get amountStyle():com.adobe.fiber.styles.Style
+    public function get newLotStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get newLotStyle():com.adobe.fiber.styles.Style
+    public function get amountStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
