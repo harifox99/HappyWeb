@@ -26,7 +26,8 @@
 			{
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
 					demandGrossProfit.selectedItem.data, demandOperatingProfitRatio.selectedItem.data, demandEps.selectedItem.data,
-					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text), this.minusGrowthFilter.selected);
+					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text), 
+					this.zeroRevenueGrowth.selected, this.zeroProfitGrowth.selected);
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
 			{
@@ -148,7 +149,8 @@
 						   click="doDownloadFile()"/>
 			</mx:FormItem>
 			<mx:FormItem direction="horizontal" width="100%">
-				<mx:CheckBox id="minusGrowthFilter" label="過濾零成長標的" selected="true"/>
+				<mx:CheckBox id="zeroRevenueGrowth" label="過濾營收零成長標的" selected="false"/>
+				<mx:CheckBox id="zeroProfitGrowth" label="過濾利益零成長標的" selected="true"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
 			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1350" height="800">
