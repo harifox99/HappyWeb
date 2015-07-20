@@ -15,20 +15,7 @@
 			[Bindable]
 			private var displayData:ArrayCollection;
 			[Bindable]
-			private var originalData:ArrayCollection;
-			[Bindable]
-			private var type1:ArrayCollection = new ArrayCollection(
-										[{key:"-1", value:"-1"},
-										{key:"0", value:"0"},
-										{key:"1", value:"1"}]);
-			[Bindable]
-			private var type2:ArrayCollection = new ArrayCollection(
-										[{key:"-2", value:"-2"},
-										{key:"-1", value:"-1"},
-										{key:"0", value:"0"},
-										{key:"1", value:"1"},
-										{key:"2", value:"2"}]);
-		
+			private var originalData:ArrayCollection;					
 			[Bindable]
 			private var filterString:Array = new Array("0", "0", "0", "0", "0", "0", "0", "0", "0", "0");
 			protected function getRedRabbit():void
@@ -139,67 +126,115 @@
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
 	<mx:Panel title="紅兔營收分析">
-		<mx:Button label="Refresh" click="clickHandler(event)"/>
-		<mx:Button label="Filter" click="filterClickHandler(event)"/>
+		<mx:HBox>
+			<mx:Button label="先Refresh" click="clickHandler(event)"/>
+			<mx:Button label="選定條件後再Filter" click="filterClickHandler(event)"/>
+		</mx:HBox>		
 		<mx:HBox>
 			<mx:VBox>
-				<mx:Label text="創六年以來新高" width="250"/>
-				<s:ComboBox id="sixYearHighCombo" change="changeHandler(event, '0')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction"/>
+				<mx:Label text="創六年以來新高"/>
+				<s:ComboBox id="sixYearHighCombo" change="changeHandler(event, '0')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
+				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="創一年以來新高"/>
-				<s:ComboBox id="oneYearHighCombo" change="changeHandler(event, '1')" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<s:ComboBox id="oneYearHighCombo" change="changeHandler(event, '1')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
-				<mx:Label text="創六年同期新高(2)與次高(1)" width="250"/>
-				<s:ComboBox id="sixYearHighYoyCombo" change="changeHandler(event, '2')" width="250" dataProvider="{this.type2}" labelFunction="comboFunction">
-					
+				<mx:Label text="創六年同期新高(2)與次高(1)"/>
+				<s:ComboBox id="sixYearHighYoyCombo" change="changeHandler(event, '2')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-2" data="-2"/>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
-				<mx:Label text="上個月創六年內同期新高(2)與次高(1)" width="250"/>
-				<s:ComboBox id="sixYearHighYoyLastMonthCombo" change="changeHandler(event, '3')" width="250" dataProvider="{this.type2}" labelFunction="comboFunction">
-					
+				<mx:Label text="上個月創六年同期新高(2)與次高(1)"/>
+				<s:ComboBox id="sixYearHighYoyLastMonthCombo" change="changeHandler(event, '3')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-2" data="-2"/>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+						<fx:Object label="2" data="2"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="過去一年累計營收創下六年新高"/>
-				<s:ComboBox id="sixYearAccumulationHighCombo" change="changeHandler(event, '4')" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<s:ComboBox id="sixYearAccumulationHighCombo" change="changeHandler(event, '4')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 		</mx:HBox>		
 		<mx:HBox>		
 			<mx:VBox>
-				<mx:Label text="過去一年累計營收YoY創下六年新高" width="250"/>
-				<s:ComboBox id="sixYearAccumulationYoyHighCombo" change="changeHandler(event, '5')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<mx:Label text="過去一年累計營收YoY創下六年新高"/>
+				<s:ComboBox id="sixYearAccumulationYoyHighCombo" change="changeHandler(event, '5')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="本月MoM>去年同期MoM"/>
-				<s:ComboBox id="momGrowCombo" change="changeHandler(event, '6')" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<s:ComboBox id="momGrowCombo" change="changeHandler(event, '6')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
-				<mx:Label text="連三月絕對營收成長" width="250"/>
-				<s:ComboBox id="consecutive3MRevenueGrowCombo" change="changeHandler(event, '7')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<mx:Label text="連三月絕對營收成長" width="200"/>
+				<s:ComboBox id="consecutive3MRevenueGrowCombo" change="changeHandler(event, '7')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
-				<mx:Label text="連三月單月YoY成長" width="250"/>
-				<s:ComboBox id="consecutive3MYoyGrowCombo" change="changeHandler(event, '8')" width="250" dataProvider="{this.type1}" labelFunction="comboFunction">
-					
+				<mx:Label text="連三月單月YoY成長" width="200"/>
+				<s:ComboBox id="consecutive3MYoyGrowCombo" change="changeHandler(event, '8')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="連三月累計YoY成長"/>
-				<s:ComboBox id="consecutive3MAccumuYoyGrowCombo" change="changeHandler(event, '9')" labelFunction="comboFunction">
-					
+				<s:ComboBox id="consecutive3MAccumuYoyGrowCombo" change="changeHandler(event, '9')" width="200">
+					<mx:ArrayCollection>
+						<fx:Object label="-1" data="-1"/>
+						<fx:Object label="0" data="0"/>
+						<fx:Object label="1" data="1"/>
+					</mx:ArrayCollection>
 				</s:ComboBox>
 			</mx:VBox>
 		</mx:HBox>		
@@ -209,7 +244,7 @@
 				<mx:DataGridColumn dataField="sixYearHigh" headerText="創六年以來新高"/>
 				<mx:DataGridColumn dataField="oneYearHigh" headerText="創一年以來新高"/>
 				<mx:DataGridColumn dataField="sixYearHighYoy" headerText="創六年同期新高(2)與次高(1)"/>
-				<mx:DataGridColumn dataField="sixYearHighYoyLastMonth" headerText="上個月創六年內同期新高(2)與次高(1)"/>
+				<mx:DataGridColumn dataField="sixYearHighYoyLastMonth" headerText="上個月創六年同期新高(2)與次高(1)"/>
 				<mx:DataGridColumn dataField="sixYearAccumulationHigh" headerText="過去一年累計營收創下六年新高"/>
 				<mx:DataGridColumn dataField="sixYearAccumulationYoyHigh" headerText="過去一年累計營收YoY創下六年新高"/>
 				<mx:DataGridColumn dataField="momGrow" headerText="本月MoM>去年同期MoM"/>
