@@ -138,7 +138,8 @@
 					<mx:CategoryAxis categoryField="year"/>
 				</mx:horizontalAxis>
 				<mx:verticalAxisRenderers>
-					<mx:AxisRenderer placement="right" axis="{grossProfitAxis}"/>
+					<mx:AxisRenderer placement="left" axis="{inventoryRevenueAxis}" id="left"/>
+					<mx:AxisRenderer placement="right" axis="{grossProfitAxis}" id="right"/>
 				</mx:verticalAxisRenderers>
 				<mx:series>
 					<mx:LineSeries id="grossProfitChart"
@@ -170,7 +171,7 @@
 								   yField="inventoryRevenueRatio"
 								   displayName="存貨營收比(%)">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="inventoryRevenueAxis" minimum="0" maximum="120"/>
+							<mx:LinearAxis id="inventoryRevenueAxis" minimum="50" maximum="200"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 				</mx:series>
