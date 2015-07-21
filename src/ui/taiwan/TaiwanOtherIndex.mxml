@@ -110,7 +110,7 @@
 										  openField="twseOpen" highField="twseHigh" 
 										  lowField="twseLow" closeField="twseClose">
 						<mx:verticalAxis>
-							<mx:LinearAxis id="twseIndex" minimum="3500" maximum="10000"/>
+							<mx:LinearAxis id="twseIndex" minimum="3500" maximum="10500"/>
 						</mx:verticalAxis>
 						<mx:fill>
 							<mx:SolidColor color="red"/>					
