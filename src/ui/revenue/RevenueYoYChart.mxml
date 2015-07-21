@@ -10,7 +10,6 @@
 			import mx.events.CalendarLayoutChangeEvent;
 			import mx.rpc.events.ResultEvent;
 			import valueObjects.RevenueIncreaseWrapper;
-			import org.hamcrest.mxml.object.Null;
 			private const MAX_VALVE:Number = -1000; 
 			private const MIN_VALVE:Number = 1000; 
 			[Bindable]
