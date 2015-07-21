@@ -11,10 +11,8 @@
 	<fx:Script>
 		<![CDATA[
 			import mx.charts.*;
-			import mx.charts.series.items.*;
 			import mx.collections.ArrayCollection;
 			import mx.controls.Alert;
-			import mx.events.CalendarLayoutChangeEvent;
 			import mx.events.FlexEvent;
 			import mx.graphics.*;
 			import mx.rpc.events.ResultEvent;
