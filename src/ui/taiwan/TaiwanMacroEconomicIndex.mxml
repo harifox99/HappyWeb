@@ -20,9 +20,9 @@
 			[Bindable]
 			private var index:ArrayCollection;
 			[Bindable]
-			private var max:String = "48";
+			private var max:String = "32";
 			[Bindable]
-			private var min:String = "-25";
+			private var min:String = "-8";
 			public function creationCompleteHandler(event:Event):void
 			{
 				m1bAverage.selected = false;
@@ -34,6 +34,7 @@
 				exportOrderChart.visible = false;
 				overworkTimeChart.visible = false;
 				sixMonthLeadChart.visible = false;
+				lightSignalIndex.visible = false;
 			}
 			//按「送出」按紐		
 			protected function send_clickHandler(event:MouseEvent):void
@@ -203,7 +204,7 @@
 				<mx:CheckBox id="m2End" label="M2b月底" click="m2End_clickHandler(event)" selected="true"/>
 				<mx:CheckBox id="exportOrder" label="外銷訂單年增率" selected="true" click="exportOrder_clickHandler(event)" enabled="true"/>
 				<mx:CheckBox id="overworkTimeBox" label="每月加班工時" selected="true" click="overworkTime_clickHandler(event)" enabled="false"/>
-				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="lightSignal" label="景氣燈號" click="lightSignal_clickHandler(event)" selected="false" enabled="false"/>
 				<mx:CheckBox id="sixMonthIndex" label="景氣領先指標年增率" click="sixMonthIndex_clickHandler(event)" enabled="true"/>
 				<mx:CheckBox id="demandDeposits" label="活期存款年增率" click="demandDeposits_clearHandler(event)" selected="true"/>
 			</mx:FormItem>
