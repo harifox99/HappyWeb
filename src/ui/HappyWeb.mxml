@@ -203,6 +203,10 @@
 				{
 					functionViewStack.selectedIndex = 45; 
 				}
+				else if (leaf == "十大個股法人進出")
+				{
+					functionViewStack.selectedIndex = 46; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -267,7 +271,8 @@
 						<node label="連續年度ROE期望分析"/>
 						<node label="綜合選股法"/>
 						<node label="台股風向球"/>
-						<node label="個股法人籌碼分析"/>						
+						<node label="個股法人籌碼分析"/>	
+						<node label="十大個股法人進出"/>						
 					</class>	
 					<class label="投資心理">
 						<node label="交易賺錢時的正面結局與負面結局"/>
@@ -429,6 +434,9 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<taiwan:LightSignal id="lightSignal" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<taiwan:JuristicTopTenStock id="juristicTopTenStock" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
