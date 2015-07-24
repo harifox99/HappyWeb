@@ -68,7 +68,7 @@
 					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="120"/>
 					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="120"/>
 					<s:GridColumn dataField="amount" headerText="買賣超金額" width="120"/>
-					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨未評論" width="200"/>
+					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="200"/>
 					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月留倉" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月留倉" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
 				</s:ArrayList>
