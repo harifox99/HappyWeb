@@ -61,16 +61,20 @@
 			<s:Button label="送出" click="button_clickHandler(event)"/>
 		</mx:HBox>
 		
-		<s:DataGrid dataProvider="{this.listData}" width="1200" height="800">
+		<s:DataGrid dataProvider="{this.listData}" width="1300" height="800">
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
-					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="120"/>
-					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="120"/>
+					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100"/>
+					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100"/>
 					<s:GridColumn dataField="amount" headerText="買賣超金額" width="120"/>
 					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="200"/>
-					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月留倉" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月留倉" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="dealerCall" headerText="自營商買權" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="dealerPut" headerText="自營商賣權" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
+					<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 				</s:ArrayList>
 			</s:columns>
 		</s:DataGrid>
