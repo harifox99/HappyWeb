@@ -13,9 +13,7 @@
 					if(data[column.dataField] == "確定作多")
 						bgColor.color = 0xFF0000;
 					else if (data[column.dataField] == "確定作空")
-						bgColor.color = 0x00FF00;
-					else if (data[column.dataField] == "大盤隔日走多機率非常高")
-						bgColor.color = 0xFF0000;
+						bgColor.color = 0x00FF00;					
 					else if (data[column.dataField] == "留意開始做空")
 						bgColor.color = 0x00FF00; 
 					else if (data[column.dataField] == "中性，沒有方向")
