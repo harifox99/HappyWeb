@@ -140,7 +140,7 @@
 						<mx:ColumnSeries id="majorShareholdersColumn"
 										 xField="yearMonth" 
 										 yField="majorShareholders"
-										 displayName="大股東(600張以上)"
+										 displayName="大股東(800張以上)"
 										 fillFunction="myFillFunction"/>
 					</mx:series>
 				</mx:ColumnChart>
