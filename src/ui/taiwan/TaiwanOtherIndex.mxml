@@ -61,6 +61,25 @@
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
 			}
+			
+			protected function pbRatioBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.pbRatioBox.selected == true)
+					this.pbRatio.visible = true;
+				else
+					this.pbRatio.visible = false;
+			}
+			
+			protected function m1bBox_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				if (this.m1bBox.selected == true)
+					this.twsePosition.visible = true;
+				else
+					this.twsePosition.visible = false;
+			}
+			
 		]]>
 	</fx:Script>
 	<mx:Panel title="其他台灣總經指標">		
@@ -74,6 +93,10 @@
 				<mx:Button id="send" label="送出" click="send_clickHandler(event)"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
+			<mx:FormItem label="請選擇指標" direction="horizontal">
+				<mx:CheckBox id="pbRatioBox" label="股價淨值比" click="pbRatioBox_clickHandler(event)" selected="true"/>
+				<mx:CheckBox id="m1bBox" label="台股市值/m1b" click="m1bBox_clickHandler(event)" selected="true"/>
+			</mx:FormItem>
 			<mx:ColumnChart id="otherEconomicIndexChart"
 							dataProvider="{this.index}"
 							showDataTips="true"
@@ -102,6 +125,15 @@
 								   displayName="大盤相對位置(台股市值/m1b)">
 						<mx:verticalAxis>
 							<mx:LinearAxis id="overworkTimeAxis" minimum="{this.min}" maximum="{this.max}"/>
+						</mx:verticalAxis>
+					</mx:LineSeries>
+					
+					<mx:LineSeries id="pbRatio"
+								   xField="year"
+								   yField="pbRatio"
+								   displayName="股價淨值比">
+						<mx:verticalAxis>
+							<mx:LinearAxis id="pbRatioAxis" minimum="{this.min}" maximum="{this.max}"/>
 						</mx:verticalAxis>
 					</mx:LineSeries>
 					
