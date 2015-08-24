@@ -58,22 +58,24 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     /**
      * properties
      */
-    private var _internal_dealerPut : int;
     private var _internal_totalLot : int;
+    private var _internal_dealerPut : int;
     private var _internal_newSmallLot : int;
-    private var _internal_change : Number;
     private var _internal_foreignerComment : String;
+    private var _internal_change : Number;
     private var _internal_twseIndex : Number;
-    private var _internal_topTenLotBuyMonth : int;
     private var _internal_dealerCall : int;
+    private var _internal_topTenLotBuyMonth : int;
     private var _internal_topTenNextDiff : int;
     private var _internal_topTenLotSellMonth : int;
     private var _internal_newLot : int;
     private var _internal_amount : Number;
     private var _internal_topTenMonthDiff : int;
+    private var _internal_foreignerCall : int;
     private var _internal_topTenLotBuyTotal : int;
     private var _internal_totalSmallLot : int;
     private var _internal_exchangeDate : Date;
+    private var _internal_foreignerPut : int;
     private var _internal_topTenLotSellTotal : int;
 
     private static var emptyArray:Array = new Array();
@@ -101,15 +103,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
      */
 
     [Bindable(event="propertyChange")]
-    public function get dealerPut() : int
-    {
-        return _internal_dealerPut;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get totalLot() : int
     {
         return _internal_totalLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get dealerPut() : int
+    {
+        return _internal_dealerPut;
     }
 
     [Bindable(event="propertyChange")]
@@ -119,15 +121,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get change() : Number
-    {
-        return _internal_change;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get foreignerComment() : String
     {
         return _internal_foreignerComment;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get change() : Number
+    {
+        return _internal_change;
     }
 
     [Bindable(event="propertyChange")]
@@ -137,15 +139,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get topTenLotBuyMonth() : int
-    {
-        return _internal_topTenLotBuyMonth;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get dealerCall() : int
     {
         return _internal_dealerCall;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get topTenLotBuyMonth() : int
+    {
+        return _internal_topTenLotBuyMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -179,6 +181,12 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
+    public function get foreignerCall() : int
+    {
+        return _internal_foreignerCall;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get topTenLotBuyTotal() : int
     {
         return _internal_topTenLotBuyTotal;
@@ -197,6 +205,12 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
+    public function get foreignerPut() : int
+    {
+        return _internal_foreignerPut;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get topTenLotSellTotal() : int
     {
         return _internal_topTenLotSellTotal;
@@ -210,16 +224,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
      * data/source property setters
      */
 
-    public function set dealerPut(value:int) : void
-    {
-        var oldValue:int = _internal_dealerPut;
-        if (oldValue !== value)
-        {
-            _internal_dealerPut = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dealerPut", oldValue, _internal_dealerPut));
-        }
-    }
-
     public function set totalLot(value:int) : void
     {
         var oldValue:int = _internal_totalLot;
@@ -227,6 +231,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_totalLot = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalLot", oldValue, _internal_totalLot));
+        }
+    }
+
+    public function set dealerPut(value:int) : void
+    {
+        var oldValue:int = _internal_dealerPut;
+        if (oldValue !== value)
+        {
+            _internal_dealerPut = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dealerPut", oldValue, _internal_dealerPut));
         }
     }
 
@@ -240,16 +254,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set change(value:Number) : void
-    {
-        var oldValue:Number = _internal_change;
-        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_change = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
-        }
-    }
-
     public function set foreignerComment(value:String) : void
     {
         var oldValue:String = _internal_foreignerComment;
@@ -257,6 +261,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_foreignerComment = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerComment", oldValue, _internal_foreignerComment));
+        }
+    }
+
+    public function set change(value:Number) : void
+    {
+        var oldValue:Number = _internal_change;
+        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_change = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
         }
     }
 
@@ -270,16 +284,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set topTenLotBuyMonth(value:int) : void
-    {
-        var oldValue:int = _internal_topTenLotBuyMonth;
-        if (oldValue !== value)
-        {
-            _internal_topTenLotBuyMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotBuyMonth", oldValue, _internal_topTenLotBuyMonth));
-        }
-    }
-
     public function set dealerCall(value:int) : void
     {
         var oldValue:int = _internal_dealerCall;
@@ -287,6 +291,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_dealerCall = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dealerCall", oldValue, _internal_dealerCall));
+        }
+    }
+
+    public function set topTenLotBuyMonth(value:int) : void
+    {
+        var oldValue:int = _internal_topTenLotBuyMonth;
+        if (oldValue !== value)
+        {
+            _internal_topTenLotBuyMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotBuyMonth", oldValue, _internal_topTenLotBuyMonth));
         }
     }
 
@@ -340,6 +354,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
+    public function set foreignerCall(value:int) : void
+    {
+        var oldValue:int = _internal_foreignerCall;
+        if (oldValue !== value)
+        {
+            _internal_foreignerCall = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerCall", oldValue, _internal_foreignerCall));
+        }
+    }
+
     public function set topTenLotBuyTotal(value:int) : void
     {
         var oldValue:int = _internal_topTenLotBuyTotal;
@@ -367,6 +391,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_exchangeDate = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
+        }
+    }
+
+    public function set foreignerPut(value:int) : void
+    {
+        var oldValue:int = _internal_foreignerPut;
+        if (oldValue !== value)
+        {
+            _internal_foreignerPut = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerPut", oldValue, _internal_foreignerPut));
         }
     }
 
