@@ -82,7 +82,7 @@
 			<mx:Label text="總筆數"/>
 			<mx:Label id="totalNum"/>
 		</mx:HBox>
-		<s:DataGrid dataProvider="{this.listData}" width="1200" height="800">
+		<s:DataGrid dataProvider="{this.listData}" width="1000" height="800">
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
