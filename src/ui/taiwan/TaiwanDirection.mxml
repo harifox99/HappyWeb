@@ -64,9 +64,9 @@
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
-					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100"/>
-					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100"/>
-					<s:GridColumn dataField="amount" headerText="買賣超金額" width="120"/>
+					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="amount" headerText="買賣超(百萬)" width="110" itemRenderer="org.bear.util.CellColorCommaRenderer"/>
 					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="200" itemRenderer="org.bear.util.TwseColorRenderer"/>
 					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
