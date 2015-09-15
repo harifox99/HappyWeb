@@ -26,7 +26,7 @@
 				{
 					functionViewStack.selectedIndex = 2; 
 				}
-				else if (leaf == "先進台灣指標")
+				else if (leaf == "台股散戶信心指數")
 				{
 					functionViewStack.selectedIndex = 3; 
 				}
@@ -207,6 +207,10 @@
 				{
 					functionViewStack.selectedIndex = 46; 
 				}
+				else if (leaf == "領先指標")
+				{
+					functionViewStack.selectedIndex = 47; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -242,9 +246,10 @@
 						</node>
 						<node label="台灣指標">
 							<node label="台灣綜合指標"/>
-							<node label="先進台灣指標"/>		
+							<node label="台股散戶信心指數"/>		
 							<node label="大盤相對位置"/>		
-							<node label="景氣燈號"/>		
+							<node label="景氣燈號"/>	
+							<node label="領先指標"/>	
 						</node>	
 					</class>
 					<class label="營收指標">
@@ -437,6 +442,9 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<taiwan:JuristicTopTenStock id="juristicTopTenStock" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<taiwan:LeadIndex id="leadIndex" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
