@@ -27,6 +27,7 @@
 			public function creationCompleteHandler(event:Event):void
 			{
 				stockMoneyChart.visible = false;
+				generalIndexChart.visible = false;
 			}
 			//按「送出」按紐		
 			protected function send_clickHandler(event:MouseEvent):void
@@ -61,7 +62,7 @@
 			}
 		]]>
 	</fx:Script>
-	<mx:Panel title="先進台灣總經指標">		
+	<mx:Panel title="台股散戶信心指數">		
 		<mx:VBox>
 			<mx:Spacer height="10"/>
 			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
