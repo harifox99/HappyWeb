@@ -70,8 +70,8 @@
 					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="200" itemRenderer="org.bear.util.TwseColorRenderer"/>
 					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerCall" headerText="外資買權" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerPut" headerText="外資賣權" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="foreignerCall" headerText="外資Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="foreignerPut" headerText="外資Put" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="dealerCall" headerText="自營商Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="dealerPut" headerText="自營商Put" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
