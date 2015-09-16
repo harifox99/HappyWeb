@@ -11,10 +11,8 @@
 	<fx:Script>
 		<![CDATA[
 			import mx.charts.*;
-			import mx.charts.series.items.*;
 			import mx.collections.ArrayCollection;
 			import mx.controls.Alert;
-			import mx.events.CalendarLayoutChangeEvent;
 			import mx.events.FlexEvent;
 			import mx.graphics.*;
 			import mx.rpc.events.ResultEvent;
@@ -24,9 +22,14 @@
 			private var entity:MacroEconomicEntity;	
 			[Bindable]
 			private var index:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
+			[Bindable]
+			private var tableData:ArrayCollection;
 			public function creationCompleteHandler(event:Event):void
-			{
-			}
+			{}
 			//按「送出」按紐		
 			protected function send_clickHandler(event:MouseEvent):void
 			{
@@ -50,6 +53,7 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
+				this.convertData(arrayList);
 			}
 			//以時間範圍傳回資料
 			protected function findListByDateResult_resultHandler(event:ResultEvent):void
@@ -57,6 +61,22 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				index = arrayList;
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				for (var i:int = 0; i < listData.length; i++)
+				{
+					//計算Y軸範圍
+					if (listData.getItemAt(i).nonTrendIndex > max)
+						max = listData.getItemAt(i).nonTrendIndex;
+					if (listData.getItemAt(i).generalIndex > max)
+						max = listData.getItemAt(i).generalIndex;
+					if (listData.getItemAt(i).nonTrendIndex < min)
+						min = listData.getItemAt(i).nonTrendIndex;
+					if (listData.getItemAt(i).generalIndex < min)
+						min = listData.getItemAt(i).generalIndex;								
+				}
 			}
 		]]>
 	</fx:Script>
@@ -85,20 +105,9 @@
 					<mx:AxisRenderer placement="right" axis="{confidenceAxis}"/>
 				</mx:verticalAxisRenderers>
 				<mx:verticalAxis>
-					<mx:LinearAxis id="confidenceAxis" minimum="69" maximum="110"/>
+					<mx:LinearAxis id="confidenceAxis" minimum="{this.min}" maximum="{this.max}"/>
 				</mx:verticalAxis>
-				<mx:series>
-					
-					<mx:LineSeries id="generalIndexChart"
-								   xField="year"
-								   yField="generalIndex"
-								   displayName="領先指標(慢速)">
-					</mx:LineSeries>
-					<mx:LineSeries id="nonTrendIndexChart"
-								   xField="year"
-								   yField="nonTrendIndex"
-								   displayName="領先指標不含趨勢(快速)">
-					</mx:LineSeries>
+				<mx:series>					
 					<mx:CandlestickSeries id="twseIndexChart"   
 										  displayName="大盤指數"
 										  openField="twseOpen" highField="twseHigh" 
@@ -112,7 +121,17 @@
 						<mx:declineFill>					
 							<mx:SolidColor color="green"/>					
 						</mx:declineFill>
-					</mx:CandlestickSeries>					
+					</mx:CandlestickSeries>		
+					<mx:LineSeries id="generalIndexChart"
+								   xField="year"
+								   yField="generalIndex"
+								   displayName="領先指標(慢速)">
+					</mx:LineSeries>
+					<mx:LineSeries id="nonTrendIndexChart"
+								   xField="year"
+								   yField="nonTrendIndex"
+								   displayName="領先指標不含趨勢(快速)">
+					</mx:LineSeries>
 				</mx:series>
 			</mx:ColumnChart>
 			<mx:Legend dataProvider="{advancedEconomicIndexChart}" fontSize="15"/>
