@@ -4,15 +4,16 @@
 		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" xmlns:services="services.*">
 	<fx:Script>
 		<![CDATA[
-			import mx.charts.ChartItem;
-			import mx.charts.chartClasses.IAxis;
 			import mx.charts.chartClasses.Series;
-			import mx.charts.series.items.ColumnSeriesItem;
 			import mx.collections.ArrayCollection;
 			import mx.controls.Alert;
 			import mx.rpc.events.ResultEvent;
 			[Bindable]
 			private var index:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100;
 			protected function send_clickHandler(event:MouseEvent):void
 			{
 				findListByDateResult.token = buildAmericanMacroData.findListByDate(this.start.selectedDate, this.end.selectedDate);
@@ -41,6 +42,7 @@
 					var gs10:String = item.gs10;
 					var tb3ms:String = item.tb3ms;
 					var yield:Number = parseFloat(gs10) - parseFloat(tb3ms);
+					this.convertData(yield);
 					return yield;
 				}
 				else if(fieldName == "xValue" && series.id == "interestDiffChart")
@@ -58,7 +60,8 @@
 					var gs10:String = item.gs10;
 					var baa:String = item.baa;
 					var yield:Number = parseFloat(baa) / parseFloat(gs10);
-					return yield*5;
+					this.convertData(yield*2);
+					return yield*2;
 				}
 				else if(fieldName == "xValue" && series.id == "baaDiffChart")
 					return(item.date);
@@ -101,6 +104,15 @@
 				else
 					this.baaDiffChart.visible = false;
 			}
+			
+			private function convertData(data:Number):void
+			{
+				//計算Y軸範圍
+				if (data > max)
+					max = data + 0.5;
+				if (data < min)
+					min = data - 0.5;								
+			}
 
 		]]>
 	</fx:Script>
@@ -142,7 +154,7 @@
 					<mx:AxisRenderer placement="right" axis="{interestDiffAxis}"/>
 				</mx:verticalAxisRenderers>
 				<mx:verticalAxis>
-					<mx:LinearAxis minimum="-1" maximum="20.5" id="interestDiffAxis"/>
+					<mx:LinearAxis minimum="{this.min}" maximum="{this.max}" id="interestDiffAxis"/>
 				</mx:verticalAxis>
 				<mx:series>
 					<mx:CandlestickSeries id="spIndexChart"   
