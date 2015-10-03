@@ -61,7 +61,7 @@
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
-					<s:GridColumn dataField="change" headerText="漲跌幅" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="price" headerText="當日成交價" width="100" itemRenderer="org.bear.util.PriceRenderer"/>
 					<s:GridColumn dataField="volumn" headerText="當日成交量" width="100" itemRenderer="org.bear.util.VolumnRenderer"/>
 					<s:GridColumn dataField="averagePrice" headerText="平均成交價" width="100"/>
