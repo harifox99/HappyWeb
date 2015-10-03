@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 creationComplete="creationCompleteHandler()">
+	<fx:Script>
+		<![CDATA[
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			private var listData:ArrayCollection;
+			protected function juristicAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub			
+			}
+			public function creationCompleteHandler():void
+			{
+				day.selectedIndex = 5;
+			}
+			private function dateFormat(item:Object,column:GridColumn):String
+			{
+				return dateFormatter.format(item.exchangeDate);
+			}
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				response.token = this.juristicAnalysis.getEighteenDayInfo(this.day.selectedItem.data, 18);
+			}
+			
+			protected function responder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				listData = event.result as ArrayCollection;
+			}
+			
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<mx:DateFormatter id="dateFormatter" formatString="YYYY/MM/DD"/>
+		<services:JuristicAnalysis id="juristicAnalysis" activate="juristicAnalysis_activateHandler(event)" showBusyCursor="true"/>
+		<s:CallResponder id="response" result="responder_resultHandler(event)"/>
+	</fx:Declarations>	
+	<mx:Panel>
+		<mx:HBox>
+			<mx:Label text="請選擇查詢筆數"/>
+			<mx:ComboBox id="day" >
+				<mx:ArrayCollection>
+					<fx:Object label="5"  data="5"/>
+					<fx:Object label="10" data="10"/>
+					<fx:Object label="15" data="15"/>
+					<fx:Object label="20" data="20"/>
+					<fx:Object label="25" data="25"/>
+					<fx:Object label="30" data="30"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+			<s:Button label="送出" click="button_clickHandler(event)"/>
+		</mx:HBox>
+		
+		<s:DataGrid dataProvider="{this.listData}" width="1500" height="800">
+			<s:columns>
+				<s:ArrayList>
+					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
+					<s:GridColumn dataField="change" headerText="漲跌幅" width="150" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="price" headerText="當日成交價" width="100" itemRenderer="org.bear.util.PriceRenderer"/>
+					<s:GridColumn dataField="volumn" headerText="當日成交量" width="100" itemRenderer="org.bear.util.VolumnRenderer"/>
+					<s:GridColumn dataField="averagePrice" headerText="平均成交價" width="100"/>
+					<s:GridColumn dataField="averageVolumn" headerText="平均成交量" width="100"/>
+					<s:GridColumn dataField="trend" headerText="盤勢" width="120"/>
+					<s:GridColumn dataField="direction" headerText="操作方向" width="120"/>
+					<s:GridColumn dataField="policy" headerText="使用策略" width="150"/>					
+				</s:ArrayList>
+			</s:columns>
+		</s:DataGrid>
+	</mx:Panel>
+</s:Group>
