@@ -96,7 +96,7 @@
 		<services:BuildRevenueData id="buildRevenueData" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
-	<mx:Panel title="營業收入增加率指標">		
+	<mx:Panel title="長短期營收趨勢變動圖">		
 		<mx:VBox>
 			<mx:Spacer height="10"/>
 			<mx:FormItem label="請輸入時間範圍" direction="horizontal" width="100%">
