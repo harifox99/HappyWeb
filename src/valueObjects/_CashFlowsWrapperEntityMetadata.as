@@ -20,14 +20,14 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "cashFlowToCurrentDebt", "difference", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "year", "endingCash", "incomeSummary", "stockID");
+    model_internal static var allProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "difference", "cashFlowToCurrentDebt", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "endingCash", "year", "incomeSummary", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "cashFlowToCurrentDebt", "difference", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "year", "endingCash", "incomeSummary", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "difference", "cashFlowToCurrentDebt", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "endingCash", "year", "incomeSummary", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "cashFlowToCurrentDebt", "difference", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "year", "endingCash", "incomeSummary", "stockID");
+    model_internal static var dataProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "difference", "cashFlowToCurrentDebt", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "endingCash", "year", "incomeSummary", "stockID");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "cashFlowToCurrentDebt", "difference", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "year", "endingCash", "incomeSummary", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("cashNetRatio", "investingActivity", "netCashFlows", "operatingActivity", "difference", "cashFlowToCurrentDebt", "financingActivity", "seasons", "beginningCash", "freeCashFlow", "endingCash", "year", "incomeSummary", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -51,14 +51,14 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
             model_internal::dependentsOnMap["investingActivity"] = new Array();
             model_internal::dependentsOnMap["netCashFlows"] = new Array();
             model_internal::dependentsOnMap["operatingActivity"] = new Array();
-            model_internal::dependentsOnMap["cashFlowToCurrentDebt"] = new Array();
             model_internal::dependentsOnMap["difference"] = new Array();
+            model_internal::dependentsOnMap["cashFlowToCurrentDebt"] = new Array();
             model_internal::dependentsOnMap["financingActivity"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["beginningCash"] = new Array();
             model_internal::dependentsOnMap["freeCashFlow"] = new Array();
-            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["endingCash"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["incomeSummary"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
 
@@ -72,14 +72,14 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
         model_internal::propertyTypeMap["investingActivity"] = "int";
         model_internal::propertyTypeMap["netCashFlows"] = "int";
         model_internal::propertyTypeMap["operatingActivity"] = "int";
-        model_internal::propertyTypeMap["cashFlowToCurrentDebt"] = "Number";
         model_internal::propertyTypeMap["difference"] = "int";
+        model_internal::propertyTypeMap["cashFlowToCurrentDebt"] = "Number";
         model_internal::propertyTypeMap["financingActivity"] = "int";
         model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["beginningCash"] = "int";
         model_internal::propertyTypeMap["freeCashFlow"] = "int";
-        model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["endingCash"] = "int";
+        model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["incomeSummary"] = "int";
         model_internal::propertyTypeMap["stockID"] = "String";
 
@@ -335,13 +335,13 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCashFlowToCurrentDebtAvailable():Boolean
+    public function get isDifferenceAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isDifferenceAvailable():Boolean
+    public function get isCashFlowToCurrentDebtAvailable():Boolean
     {
         return true;
     }
@@ -371,13 +371,13 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
+    public function get isEndingCashAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isEndingCashAvailable():Boolean
+    public function get isYearAvailable():Boolean
     {
         return true;
     }
@@ -429,13 +429,13 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
-    public function get cashFlowToCurrentDebtStyle():com.adobe.fiber.styles.Style
+    public function get differenceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get differenceStyle():com.adobe.fiber.styles.Style
+    public function get cashFlowToCurrentDebtStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -465,13 +465,13 @@ internal class _CashFlowsWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
+    public function get endingCashStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get endingCashStyle():com.adobe.fiber.styles.Style
+    public function get yearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

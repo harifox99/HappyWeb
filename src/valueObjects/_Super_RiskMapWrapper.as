@@ -59,8 +59,8 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
      * properties
      */
     private var _internal_maxKn : Number;
-    private var _internal_minKn : Number;
     private var _internal_reinvestmentRate : Number;
+    private var _internal_minKn : Number;
     private var _internal_maxPbr : Number;
     private var _internal_maxPrice : Number;
     private var _internal_minPbr : Number;
@@ -105,15 +105,15 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
     }
 
     [Bindable(event="propertyChange")]
-    public function get minKn() : Number
-    {
-        return _internal_minKn;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get reinvestmentRate() : Number
     {
         return _internal_reinvestmentRate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get minKn() : Number
+    {
+        return _internal_minKn;
     }
 
     [Bindable(event="propertyChange")]
@@ -206,16 +206,6 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
         }
     }
 
-    public function set minKn(value:Number) : void
-    {
-        var oldValue:Number = _internal_minKn;
-        if (isNaN(_internal_minKn) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_minKn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minKn", oldValue, _internal_minKn));
-        }
-    }
-
     public function set reinvestmentRate(value:Number) : void
     {
         var oldValue:Number = _internal_reinvestmentRate;
@@ -223,6 +213,16 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
         {
             _internal_reinvestmentRate = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+        }
+    }
+
+    public function set minKn(value:Number) : void
+    {
+        var oldValue:Number = _internal_minKn;
+        if (isNaN(_internal_minKn) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_minKn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minKn", oldValue, _internal_minKn));
         }
     }
 
