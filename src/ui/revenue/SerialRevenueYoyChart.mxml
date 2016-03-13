@@ -91,6 +91,11 @@
 			</mx:verticalAxis>
 			
 			<mx:series>
+				<mx:ColumnSeries id="latestYear"
+								 xField="month"
+								 yField="latestYear"
+								 displayName="最近半年營收">
+				</mx:ColumnSeries>
 				<mx:LineSeries id="lastYear"
 							   xField="month"
 							   yField="lastYear"
@@ -116,11 +121,7 @@
 							   yField="fiveYearsAgo"
 							   displayName="五年前營收">
 				</mx:LineSeries>
-				<mx:ColumnSeries id="latestYear"
-							   xField="month"
-							   yField="latestYear"
-							   displayName="最近半年營收">
-				</mx:ColumnSeries>
+				
 			</mx:series>
 		</mx:ColumnChart>
 	</mx:Panel>
