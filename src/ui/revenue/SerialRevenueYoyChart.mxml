@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	
+	<fx:Script>
+		<![CDATA[
+			import mx.rpc.events.ResultEvent;
+			import mx.collections.*;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var max:Number = 0;
+			[Bindable]
+			private var min:Number = 100000;
+			protected function redRabbitChart_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				
+			}
+			
+			protected function responder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.boundry(listData);
+			}
+			
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = redRabbitChart.getRabbit(stockID.text);
+			}
+			private function boundry(listData:ArrayCollection):void
+			{
+				this.max = 0;
+				this.min = 100000;
+				for (var i:int = 0; i < listData.length; i++)
+				{									
+					//計算Y軸範圍
+					if (listData.getItemAt(i).latestYear > max)
+						max = listData.getItemAt(i).latestYear;
+					if (listData.getItemAt(i).latestYear < min && listData.getItemAt(i).latestYear > 0)
+						min = listData.getItemAt(i).latestYear;
+					if (listData.getItemAt(i).lastYear > max)
+						max = listData.getItemAt(i).lastYear;
+					if (listData.getItemAt(i).lastYear < min && listData.getItemAt(i).lastYear > 0)
+						min = listData.getItemAt(i).lastYear;
+					if (listData.getItemAt(i).beforeLastYear > max)
+						max = listData.getItemAt(i).beforeLastYear;
+					if (listData.getItemAt(i).beforeLastYear < min && listData.getItemAt(i).beforeLastYear > 0)
+						min = listData.getItemAt(i).beforeLastYear;
+					if (listData.getItemAt(i).threeYearsAgo > max)
+						max = listData.getItemAt(i).threeYearsAgo;
+					if (listData.getItemAt(i).threeYearsAgo < min && listData.getItemAt(i).threeYearsAgo > 0)
+						min = listData.getItemAt(i).threeYearsAgo;
+					if (listData.getItemAt(i).fourYearsAgo > max)
+						max = listData.getItemAt(i).fourYearsAgo;
+					if (listData.getItemAt(i).fourYearsAgo < min && listData.getItemAt(i).fourYearsAgo > 0)
+						min = listData.getItemAt(i).fourYearsAgo;
+					if (listData.getItemAt(i).fiveYearsAgo > max)
+						max = listData.getItemAt(i).fiveYearsAgo;
+					if (listData.getItemAt(i).fiveYearsAgo < min && listData.getItemAt(i).fiveYearsAgo > 0)
+						min = listData.getItemAt(i).fiveYearsAgo;
+				}
+				this.max = this.max * 1.2;
+			}
+		]]>
+	</fx:Script>
+	
+	<fx:Declarations>
+		<services:RedRabbitChart id="redRabbitChart" activate="redRabbitChart_activateHandler(event)"/>
+		<s:CallResponder id="response" result="responder_resultHandler(event)"/>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+	</fx:Declarations>
+	<mx:Panel title="營收創六年同期新高股票">
+		<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
+			<s:TextInput id="stockID" maxChars="4" width="65" text="1101"/>
+			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+		</mx:FormItem>
+		<mx:ColumnChart id="redRabbitRevenueChart"
+						dataProvider="{this.listData}"
+						showDataTips="true"
+						height="600"
+						width="1200">
+			<mx:horizontalAxis>
+				<mx:CategoryAxis categoryField="month"/>
+			</mx:horizontalAxis>
+			<mx:verticalAxis>
+				<mx:LinearAxis id="confidenceAxis" minimum="{this.min}" maximum="{this.max}"/>
+			</mx:verticalAxis>
+			
+			<mx:series>
+				<mx:LineSeries id="lastYear"
+							   xField="month"
+							   yField="lastYear"
+							   displayName="去年營收">
+				</mx:LineSeries>
+				<mx:LineSeries id="beforeLastYear"
+							   xField="month"
+							   yField="beforeLastYear"
+							   displayName="前年營收">
+				</mx:LineSeries>
+				<mx:LineSeries id="threeYearsAgo"
+							   xField="month"
+							   yField="threeYearsAgo"
+							   displayName="三年前營收">
+				</mx:LineSeries>
+				<mx:LineSeries id="fourYearsAgo"
+							   xField="month"
+							   yField="fourYearsAgo"
+							   displayName="四年前營收">
+				</mx:LineSeries>
+				<mx:LineSeries id="fiveYearsAgo"
+							   xField="month"
+							   yField="fiveYearsAgo"
+							   displayName="五年前營收">
+				</mx:LineSeries>
+				<mx:ColumnSeries id="latestYear"
+							   xField="month"
+							   yField="latestYear"
+							   displayName="最近半年營收">
+				</mx:ColumnSeries>
+			</mx:series>
+		</mx:ColumnChart>
+	</mx:Panel>
+</s:Group>
