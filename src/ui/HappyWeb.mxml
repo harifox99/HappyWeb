@@ -215,6 +215,10 @@
 				{
 					functionViewStack.selectedIndex = 48; 
 				}
+				else if (leaf == "歷年同期營收比較圖")
+				{
+					functionViewStack.selectedIndex = 49; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -259,7 +263,8 @@
 					<class label="營收指標">
 						<node label="個股營收比率指標"/>					
 						<node label="長短期營收趨勢變動圖"/>		
-						<node label="紅兔營收分析法"/>	
+						<node label="紅兔營收分析法"/>
+						<node label="歷年同期營收比較圖"/>
 					</class>
 					<class label="財務分析">
 						<node label="獲利能力分析"/>
@@ -453,6 +458,9 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<taiwan:PriceVolumnAnalysis id="priceVolumnAnalysis" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<revenue:SerialRevenueYoyChart id="serialRevenueYoyChart" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
