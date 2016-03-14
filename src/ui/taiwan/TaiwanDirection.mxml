@@ -60,22 +60,23 @@
 			<s:Button label="送出" click="button_clickHandler(event)"/>
 		</mx:HBox>
 		
-		<s:DataGrid dataProvider="{this.listData}" width="1500" height="800">
+		<s:DataGrid dataProvider="{this.listData}" width="1600" height="800">
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
 					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="amount" headerText="買賣超(百萬)" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="200" itemRenderer="org.bear.util.TwseColorRenderer"/>
-					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="120" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerCall" headerText="外資Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerPut" headerText="外資Put" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="160" itemRenderer="org.bear.util.TwseColorRenderer"/>
+					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="foreignerCall" headerText="外資Call" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="foreignerPut" headerText="外資Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="dealerCall" headerText="自營商Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="dealerPut" headerText="自營商Put" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="dealerPut" headerText="自營商Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
 					<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
 					<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+					<s:GridColumn dataField="stockLending" headerText="借券餘額" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 				</s:ArrayList>
 			</s:columns>
 		</s:DataGrid>
