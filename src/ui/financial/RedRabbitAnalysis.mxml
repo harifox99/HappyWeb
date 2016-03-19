@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="1200" height="1200" xmlns:services="services.*" 
+		 creationComplete="creationCompleteHandler(event)">
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<services:RedRabbitAnalysis id="redRabbitAnalysis" activate="redRabbitAnalysis_activateHandler(event)" showBusyCursor="true"/>
+		<s:CallResponder id="response" result="response_resultHandler(event)"/>
+	</fx:Declarations>
+	<fx:Script>
+		<![CDATA[
+			import mx.events.FlexEvent;
+			import mx.rpc.events.ResultEvent;
+			[Bindable]
+			private var listData:ArrayCollection;
+			
+			protected function redRabbitAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				
+			}
+			
+			protected function response_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+			}
+			
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				// TODO Auto-generated method stub
+				response.token = redRabbitAnalysis.getAdvancedRedRabbit(
+					revenueCheck.selected, totalMonth.selectedItem.data, selectedMonth.selectedItem.data,
+					retailCheck.selected, totalRetail.selectedItem.data, selectedRetail.selectedItem.data,
+					majorShareholderCheck.selected, totalMajorShareholder.selectedItem.data, selectedMajorShareholder.selectedItem.data);
+			}
+			
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				totalRetail.selectedIndex = 4;
+				selectedRetail.selectedIndex = 1;
+				totalMajorShareholder.selectedIndex = 2;
+				selectedMajorShareholder.selectedIndex = 1;
+			}
+			
+		]]>
+	</fx:Script>
+	<mx:Panel title="紅兔營收選股法">
+		<mx:HBox>
+			<mx:CheckBox id="revenueCheck" selected="true"/>
+			<mx:FormItem label="營收近" direction="horizontal" width="100%">
+				<mx:ComboBox id="totalMonth">
+					<mx:ArrayCollection>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+						<fx:Object label="5" data="5"/>
+						<fx:Object label="6" data="6"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+			</mx:FormItem>
+			<mx:Label text="月中，有"/>
+			<mx:ComboBox id="selectedMonth">
+				<mx:ArrayCollection>
+					<fx:Object label="2" data="2"/>
+					<fx:Object label="3" data="3"/>
+					<fx:Object label="4" data="4"/>
+					<fx:Object label="5" data="5"/>
+					<fx:Object label="6" data="6"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+			<mx:Label text="個月以上，創下歷年同期新高"/>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:CheckBox id="retailCheck" selected="true"/>
+			<mx:FormItem label="散戶近" direction="horizontal" width="100%">
+				<mx:ComboBox id="totalRetail">
+					<mx:ArrayCollection>
+						<fx:Object label="2" data="2"/>
+						<fx:Object label="3" data="3"/>
+						<fx:Object label="4" data="4"/>
+						<fx:Object label="5" data="5"/>
+						<fx:Object label="6" data="6"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+			</mx:FormItem>
+			<mx:Label text="月中，有"/>
+			<mx:ComboBox id="selectedRetail">
+				<mx:ArrayCollection>
+					<fx:Object label="4" data="4"/>
+					<fx:Object label="5" data="5"/>
+					<fx:Object label="6" data="6"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+			<mx:Label text="個月以上，散戶賣超"/>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:CheckBox id="majorShareholderCheck" selected="true"/>
+			<mx:FormItem label="大股東近" direction="horizontal" width="100%">
+				<mx:ComboBox id="totalMajorShareholder">
+					<mx:ArrayCollection>
+						<fx:Object label="8" data="8"/>
+						<fx:Object label="9" data="9"/>
+						<fx:Object label="10" data="10"/>
+						<fx:Object label="11" data="11"/>
+						<fx:Object label="12" data="12"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
+			</mx:FormItem>
+			<mx:Label text="月中，有"/>
+			<mx:ComboBox id="selectedMajorShareholder">
+				<mx:ArrayCollection>
+					<fx:Object label="6" data="6"/>
+					<fx:Object label="7" data="7"/>
+					<fx:Object label="8" data="8"/>
+					<fx:Object label="9" data="9"/>
+					<fx:Object label="10" data="10"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+			<mx:Label text="個月以上，大股東買超"/>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:DataGrid id="table" dataProvider="{this.listData}" width="1200" height="1000">
+				<mx:columns>     
+					<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>     
+					<mx:DataGridColumn dataField="stockName" headerText="股票名稱"/>     
+					<mx:DataGridColumn dataField="pe" headerText="本益比"/>    					  					  					   
+					<mx:DataGridColumn dataField="fourMonthAgo" headerText="四個月前"/>  
+					<mx:DataGridColumn dataField="threeMonthAgo" headerText="三個月前"/>  
+					<mx:DataGridColumn dataField="beforeLastMonth" headerText="上上個月"/>    
+					<mx:DataGridColumn dataField="lastMonth" headerText="上個月"/>
+					<mx:DataGridColumn dataField="latestMonth" headerText="最新一個月"/>
+				</mx:columns>   
+			</mx:DataGrid>
+		</mx:HBox>
+	</mx:Panel>
+</s:Group>
