@@ -48,7 +48,7 @@
 			
 		]]>
 	</fx:Script>
-	<mx:Panel title="紅兔營收選股法">
+	<mx:Panel title="紅兔營收+籌碼選股法">
 		<mx:HBox>
 			<mx:CheckBox id="revenueCheck" selected="true"/>
 			<mx:FormItem label="營收近" direction="horizontal" width="100%">
