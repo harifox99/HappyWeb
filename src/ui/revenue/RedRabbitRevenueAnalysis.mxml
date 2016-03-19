@@ -37,7 +37,7 @@
 
 			private function changeHandler(event:IndexChangeEvent, index:String):void
 			{
-				this.filterString[index] = event.currentTarget.selectedItem.key;
+				this.filterString[index] = event.currentTarget.selectedItem.data;
 				
 			}
 			
