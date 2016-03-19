@@ -8,7 +8,6 @@
 			import mx.controls.Alert;
 			import mx.rpc.events.ResultEvent;
 			import org.bear.entity.TableWrapper;
-			import valueObjects.*;
 			import org.bear.constant.*;
 			[Bindable]
 			private var listData:ArrayCollection;
