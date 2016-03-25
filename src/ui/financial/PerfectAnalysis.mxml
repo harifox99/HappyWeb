@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" xmlns:services="services.*" 
 		 creationComplete="creationCompleteHandler(event)		 
 		 ">
 	<fx:Script>
@@ -75,7 +75,7 @@
 	<mx:Panel title="終極股票分析" backgroundColor = "#FFFFFF">		
 		<mx:VBox>
 			<mx:Spacer height="10"/>
-			<mx:FormItem label="YoY連續總月份數" direction="horizontal" width="100%">
+			<mx:FormItem label="YoY連續總月份數" direction="horizontal">
 				<mx:ComboBox id="totalYoy">
 					<mx:ArrayCollection>
 						<fx:Object label="4" data="4"/>
@@ -102,7 +102,7 @@
 				</mx:ComboBox>
 			</mx:FormItem>
 			
-			<mx:FormItem label="毛利率連續成長季數" direction="horizontal" width="100%">	
+			<mx:FormItem label="毛利率連續成長季數" direction="horizontal">	
 				<mx:ComboBox id="demandGrossProfit" >
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
@@ -113,7 +113,7 @@
 					</mx:ArrayCollection>
 				</mx:ComboBox>
 				<mx:Label text="營業利益率年增率連續成長季數"/>
-				<mx:ComboBox id="demandOperatingProfitRatio" >
+				<mx:ComboBox id="demandOperatingProfitRatio">
 					<mx:ArrayCollection>
 						<fx:Object label="0" data="0"/>
 						<fx:Object label="1" data="1"/>
@@ -153,7 +153,7 @@
 				<mx:CheckBox id="zeroProfitGrowth" label="過濾利益零成長標的" selected="true"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
-			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1350" height="800">
+			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="100%" height="800">
 				<mx:columns>     
 					<mx:DataGridColumn dataField="a" headerText=""/>     
 					<mx:DataGridColumn dataField="b" headerText=""/>     
@@ -170,7 +170,6 @@
 					<mx:DataGridColumn dataField="m" headerText=""/> 
 					<mx:DataGridColumn dataField="n" headerText=""/>  
 					<mx:DataGridColumn dataField="o" headerText=""/> 
-					<mx:DataGridColumn dataField="p" headerText=""/> 
 				</mx:columns>   
 			</mx:DataGrid>
 		</mx:VBox>
