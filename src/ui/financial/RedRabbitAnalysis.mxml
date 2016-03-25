@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="1200" height="1200" xmlns:services="services.*" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" xmlns:services="services.*" 
 		 creationComplete="creationCompleteHandler(event)">
 	<fx:Declarations>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
@@ -126,7 +126,7 @@
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		</mx:HBox>
 		<mx:HBox>
-			<mx:DataGrid id="table" dataProvider="{this.listData}" width="1200" height="1000">
+			<mx:DataGrid id="table" dataProvider="{this.listData}" width="100%" height="400">
 				<mx:columns>     
 					<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>     
 					<mx:DataGridColumn dataField="stockName" headerText="股票名稱"/>     
