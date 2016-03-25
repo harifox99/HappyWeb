@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		   xmlns:s="library://ns.adobe.com/flex/spark" 
-		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="400" height="300" 
+		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="100%" height="100%" 
 		   xmlns:services="services.*" creationComplete="getRedRabbit()">
 	<fx:Script>
 		<![CDATA[
@@ -125,7 +125,7 @@
 		<services:RedRabbitAnalysis id="redRabbitAnalysis" fault="Alert.show(event.fault.faultString + '\n' + event.fault.faultDetail)" showBusyCursor="true"/>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
-	<mx:Panel title="紅兔營收分析">
+	<mx:Panel title="紅兔營收分析" height="100%" width="100%">
 		<mx:HBox>
 			<mx:Button label="先Refresh" click="clickHandler(event)"/>
 			<mx:Button label="選定條件後再Filter" click="filterClickHandler(event)"/>
@@ -238,9 +238,10 @@
 				</s:ComboBox>
 			</mx:VBox>
 		</mx:HBox>		
-		<mx:DataGrid id="table" dataProvider="{this.displayData}" width="1200" rowCount="100">
+		<mx:DataGrid id="table" dataProvider="{this.displayData}" width="100%" height="100%" rowCount="60">
 			<mx:columns>
 				<mx:DataGridColumn dataField="stockID" headerText="股票代碼"/>
+				<mx:DataGridColumn dataField="stockName" headerText="股票名稱"/>
 				<mx:DataGridColumn dataField="sixYearHigh" headerText="創六年以來新高"/>
 				<mx:DataGridColumn dataField="oneYearHigh" headerText="創一年以來新高"/>
 				<mx:DataGridColumn dataField="sixYearHighYoy" headerText="創六年同期新高(2)與次高(1)"/>
