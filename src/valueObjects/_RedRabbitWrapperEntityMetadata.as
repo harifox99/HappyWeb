@@ -20,14 +20,14 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearLowYoy", "sixYearHighYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
+    model_internal static var allProperties:Array = new Array("stockName", "consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearHighYoy", "sixYearLowYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearLowYoy", "sixYearHighYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("stockName", "consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearHighYoy", "sixYearLowYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearLowYoy", "sixYearHighYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
+    model_internal static var dataProperties:Array = new Array("stockName", "consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearHighYoy", "sixYearLowYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearLowYoy", "sixYearHighYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
+    model_internal static var nonDerivedProperties:Array = new Array("stockName", "consecutive3MYoyGrow", "consecutive3MAccumuYoyGrow", "consecutive3MRevenueGrow", "sixYearHighYoy", "sixYearLowYoy", "oneYearHigh", "sixYearHigh", "sixYearHighYoyLastMonth", "momGrow", "sixYearAccumulationYoyHigh", "stockID", "sixYearAccumulationHigh", "monthSize");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,11 +47,12 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
+            model_internal::dependentsOnMap["stockName"] = new Array();
             model_internal::dependentsOnMap["consecutive3MYoyGrow"] = new Array();
             model_internal::dependentsOnMap["consecutive3MAccumuYoyGrow"] = new Array();
             model_internal::dependentsOnMap["consecutive3MRevenueGrow"] = new Array();
-            model_internal::dependentsOnMap["sixYearLowYoy"] = new Array();
             model_internal::dependentsOnMap["sixYearHighYoy"] = new Array();
+            model_internal::dependentsOnMap["sixYearLowYoy"] = new Array();
             model_internal::dependentsOnMap["oneYearHigh"] = new Array();
             model_internal::dependentsOnMap["sixYearHigh"] = new Array();
             model_internal::dependentsOnMap["sixYearHighYoyLastMonth"] = new Array();
@@ -67,11 +68,12 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["stockName"] = "String";
         model_internal::propertyTypeMap["consecutive3MYoyGrow"] = "int";
         model_internal::propertyTypeMap["consecutive3MAccumuYoyGrow"] = "int";
         model_internal::propertyTypeMap["consecutive3MRevenueGrow"] = "int";
-        model_internal::propertyTypeMap["sixYearLowYoy"] = "int";
         model_internal::propertyTypeMap["sixYearHighYoy"] = "int";
+        model_internal::propertyTypeMap["sixYearLowYoy"] = "int";
         model_internal::propertyTypeMap["oneYearHigh"] = "int";
         model_internal::propertyTypeMap["sixYearHigh"] = "int";
         model_internal::propertyTypeMap["sixYearHighYoyLastMonth"] = "int";
@@ -309,6 +311,12 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
+    public function get isStockNameAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isConsecutive3MYoyGrowAvailable():Boolean
     {
         return true;
@@ -327,13 +335,13 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSixYearLowYoyAvailable():Boolean
+    public function get isSixYearHighYoyAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSixYearHighYoyAvailable():Boolean
+    public function get isSixYearLowYoyAvailable():Boolean
     {
         return true;
     }
@@ -397,6 +405,12 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
+    public function get stockNameStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get consecutive3MYoyGrowStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -415,13 +429,13 @@ internal class _RedRabbitWrapperEntityMetadata extends com.adobe.fiber.valueobje
     }
 
     [Bindable(event="propertyChange")]   
-    public function get sixYearLowYoyStyle():com.adobe.fiber.styles.Style
+    public function get sixYearHighYoyStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get sixYearHighYoyStyle():com.adobe.fiber.styles.Style
+    public function get sixYearLowYoyStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
