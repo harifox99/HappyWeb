@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*">
+	<fx:Script>
+		<![CDATA[
+			import mx.collections.ArrayCollection;
+			import mx.rpc.events.ResultEvent;
+			import valueObjects.RetailInvestorsEntity;
+			import mx.graphics.*;
+			import mx.charts.ChartItem;
+			import mx.charts.series.items.ColumnSeriesItem;
+			[Bindable]
+			private var listData:ArrayCollection;
+			[Bindable]
+			private var maxIndex:Number = 0;
+			[Bindable]
+			private var minIndex:Number = 12000;
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = retailInvestors.getRetailIndex(parseInt(size.text));
+			}
+			protected function responder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				var arrayList:ArrayCollection = event.result as ArrayCollection;
+				listData = arrayList;
+				this.setIndexRange();
+			}
+			protected function setIndexRange():void
+			{
+				for (var i:int = 1; i < listData.length; i++)
+				{
+					var entity:RetailInvestorsEntity = listData.getItemAt(i) as RetailInvestorsEntity;
+					//尋找指數最高點與最低點
+					if (maxIndex < new Number(entity.twseIndex))
+						maxIndex = new Number(entity.twseIndex);
+					if (minIndex > new Number(entity.twseIndex))
+						minIndex = new Number(entity.twseIndex);
+				}
+				maxIndex = maxIndex + 150;
+				minIndex = minIndex - 150;
+			}
+			
+			private function fillFunction(element:ChartItem, index:Number):IFill
+			{
+				// Default to green.
+				var c:SolidColor = new SolidColor(0x00FF00);
+				var item:ColumnSeriesItem = ColumnSeriesItem(element);
+				var sales:Number = Number(item.yValue);
+				if (sales < 0) 
+				{
+					// The first column should be green, no matter the value.
+					return c;
+				} 
+				else 
+				{					
+					c.color = 0xFF0000;
+					return c;
+				}		
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<services:RetailInvestors id="retailInvestors"/>
+		<s:CallResponder id="response" result="responder_resultHandler(event)"/>
+		<mx:DateFormatter id="dateFormatter" formatString="YYYY/MM/DD"/>
+	</fx:Declarations>
+	<mx:Panel title="散戶指標">
+		<mx:FormItem label="請輸入資料筆數" direction="horizontal" width="100%">
+			<s:TextInput id="size" maxChars="4" width="65" text="60"/>
+			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+		</mx:FormItem>
+		<mx:ColumnChart id="retailInvestorsChart"
+						dataProvider="{this.listData}"
+						showDataTips="true"
+						height="600"
+						width="1200">
+			<mx:horizontalAxis>
+				<mx:CategoryAxis categoryField="axisDate"/>
+			</mx:horizontalAxis>
+			<mx:verticalAxisRenderers>
+				<mx:AxisRenderer placement="left" axis="{retailRateAxis}"/>
+				<mx:AxisRenderer placement="right" axis="{twseIndexAxis}"/>
+			</mx:verticalAxisRenderers>
+					
+			<mx:series>
+				<mx:ColumnSeries id="retailRate"
+								 xField="axisDate" 
+								 yField="retailRate"
+								 displayName="散戶指標"
+								 fillFunction="fillFunction">
+					<mx:verticalAxis>
+						<mx:LinearAxis id="retailRateAxis"/>
+					</mx:verticalAxis>
+				</mx:ColumnSeries>
+				<mx:LineSeries id="twseIndex"
+							   xField="axisDate"
+							   yField="twseIndex"
+							   displayName="指數">
+					<mx:lineStroke>
+						<mx:SolidColorStroke 
+							color="0xFF8000" 
+							weight="5" 
+							alpha=".8"/>
+					</mx:lineStroke> 
+					<mx:verticalAxis>
+						<mx:LinearAxis id="twseIndexAxis" minimum="{minIndex}" maximum="{maxIndex}"/>
+					</mx:verticalAxis>
+				</mx:LineSeries>
+			</mx:series>
+		</mx:ColumnChart>
+	</mx:Panel>
+</s:Group>

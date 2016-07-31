@@ -223,6 +223,10 @@
 				{
 					functionViewStack.selectedIndex = 50; 
 				}
+				else if (leaf == "散戶指標")
+				{
+					functionViewStack.selectedIndex = 51; 
+				}
 			}			
 
 			protected function creationCompleteHandler():void
@@ -292,7 +296,8 @@
 						<node label="個股法人籌碼分析"/>	
 						<node label="十大個股法人進出"/>	
 						<node label="台股價量分析"/>	
-						<node label="紅兔選股法"/>	
+						<node label="紅兔選股法"/>
+						<node label="散戶指標"/>	
 					</class>	
 					<class label="投資心理">
 						<node label="交易賺錢時的正面結局與負面結局"/>
@@ -469,6 +474,9 @@
 				</mx:Canvas>
 				<mx:Canvas>
 					<financial:RedRabbitAnalysis id="RedRabbitAnalysis" width="100%" height="100%"/>	
+				</mx:Canvas>
+				<mx:Canvas>
+					<taiwan:RetailInvestors id="retailInvestors" width="100%" height="100%"/>	
 				</mx:Canvas>
 			</mx:ViewStack>
 		</mx:HDividedBox>		
