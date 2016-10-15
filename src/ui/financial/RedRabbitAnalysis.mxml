@@ -102,6 +102,8 @@
 			<mx:FormItem label="大股東近" direction="horizontal" width="100%">
 				<mx:ComboBox id="totalMajorShareholder">
 					<mx:ArrayCollection>
+						<fx:Object label="6" data="6"/>
+						<fx:Object label="7" data="7"/>
 						<fx:Object label="8" data="8"/>
 						<fx:Object label="9" data="9"/>
 						<fx:Object label="10" data="10"/>
@@ -113,6 +115,8 @@
 			<mx:Label text="月中，有"/>
 			<mx:ComboBox id="selectedMajorShareholder">
 				<mx:ArrayCollection>
+					<fx:Object label="4" data="4"/>
+					<fx:Object label="5" data="5"/>
 					<fx:Object label="6" data="6"/>
 					<fx:Object label="7" data="7"/>
 					<fx:Object label="8" data="8"/>
