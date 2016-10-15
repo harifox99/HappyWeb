@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<s:Group xmlns:fx="http://ns.adobe.com/mxml/2009" 
+<mx:VBox xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="400" height="300" xmlns:services="services.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" xmlns:services="services.*"
 		 creationComplete="creationCompleteHandler()">
 	<fx:Script>
 		<![CDATA[
@@ -10,7 +10,7 @@
 			private var listData:ArrayCollection;
 			public function creationCompleteHandler():void
 			{
-				day.selectedIndex = 5;
+				day.selectedIndex = 2;
 			}
 			protected function juristicAnalysis_activateHandler(event:Event):void
 			{
@@ -43,42 +43,40 @@
 		<mx:DateFormatter id="dateFormatter" formatString="YYYY/MM/DD"/>
 		<!-- Place non-visual elements (e.g., services, value objects) here -->
 	</fx:Declarations>
+	<mx:HBox>
+		<mx:Label text="請選擇查詢筆數"/>
+		<mx:ComboBox id="day" >
+			<mx:ArrayCollection>
+				<fx:Object label="10" data="10"/>
+				<fx:Object label="20" data="20"/>
+				<fx:Object label="30" data="30"/>
+				<fx:Object label="60" data="30"/>
+				<fx:Object label="90" data="90"/>
+				<fx:Object label="120" data="120"/>
+				<fx:Object label="150" data="150"/>
+			</mx:ArrayCollection>
+		</mx:ComboBox>
+		<s:Button label="送出" click="button_clickHandler(event)"/>
+	</mx:HBox>
 	
-	<mx:Panel>
-		<mx:HBox>
-			<mx:Label text="請選擇查詢筆數"/>
-			<mx:ComboBox id="day" >
-				<mx:ArrayCollection>
-					<fx:Object label="5"  data="5"/>
-					<fx:Object label="10" data="10"/>
-					<fx:Object label="15" data="15"/>
-					<fx:Object label="20" data="20"/>
-					<fx:Object label="25" data="25"/>
-					<fx:Object label="30" data="30"/>
-				</mx:ArrayCollection>
-			</mx:ComboBox>
-			<s:Button label="送出" click="button_clickHandler(event)"/>
-		</mx:HBox>
-		
-		<s:DataGrid dataProvider="{this.listData}" width="1600" height="800">
-			<s:columns>
-				<s:ArrayList>
-					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
-					<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="amount" headerText="買賣超(百萬)" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="160" itemRenderer="org.bear.util.TwseColorRenderer"/>
-					<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerCall" headerText="外資Call" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="foreignerPut" headerText="外資Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="dealerCall" headerText="自營商Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="dealerPut" headerText="自營商Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
-					<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-					<s:GridColumn dataField="stockLending" headerText="借券餘額" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
-				</s:ArrayList>
-			</s:columns>
-		</s:DataGrid>
-	</mx:Panel>
-</s:Group>
+	<s:DataGrid dataProvider="{this.listData}" height="100%">
+		<s:columns>
+			<s:ArrayList>
+				<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
+				<s:GridColumn dataField="totalLot" headerText="台指未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="totalSmallLot" headerText="小台未平倉" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="amount" headerText="買賣超(百萬)" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="foreignerComment" headerText="外資與期貨風向評論" width="160" itemRenderer="org.bear.util.TwseColorRenderer"/>
+				<s:GridColumn dataField="topTenMonthDiff" headerText="十大惡人當月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="topTenNextDiff" headerText="十大惡人下月" width="110" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="foreignerCall" headerText="外資Call" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="foreignerPut" headerText="外資Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="dealerCall" headerText="自營商Call" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="dealerPut" headerText="自營商Put" width="90" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
+				<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="stockLending" headerText="借券餘額" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+			</s:ArrayList>
+		</s:columns>
+	</s:DataGrid>
+</mx:VBox>
