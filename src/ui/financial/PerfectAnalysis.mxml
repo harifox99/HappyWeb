@@ -27,7 +27,7 @@
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
 					demandGrossProfit.selectedItem.data, demandOperatingProfitRatio.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text), 
-					this.zeroRevenueGrowth.selected, this.zeroProfitGrowth.selected);
+					this.zeroRevenueGrowth.selected, this.zeroProfitGrowth.selected, this.peDate.text);
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
 			{
@@ -78,6 +78,7 @@
 			<mx:FormItem label="YoY連續總月份數" direction="horizontal">
 				<mx:ComboBox id="totalYoy">
 					<mx:ArrayCollection>
+						<fx:Object label="3" data="3"/>
 						<fx:Object label="4" data="4"/>
 						<fx:Object label="5" data="5"/>
 						<fx:Object label="6" data="6"/>
@@ -86,6 +87,7 @@
 				<mx:Label text="YoY期望成長月份數"/>
 				<mx:ComboBox id="demandYoy" >
 					<mx:ArrayCollection>
+						<fx:Object label="2" data="2"/>
 						<fx:Object label="3" data="3"/>
 						<fx:Object label="4" data="4"/>
 					</mx:ArrayCollection>
@@ -151,6 +153,8 @@
 			<mx:FormItem direction="horizontal" width="100%">
 				<mx:CheckBox id="zeroRevenueGrowth" label="過濾營收零成長標的" selected="false"/>
 				<mx:CheckBox id="zeroProfitGrowth" label="過濾利益零成長標的" selected="true"/>
+				<mx:Label text="本益比日期"/>
+				<mx:TextInput id="peDate"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
 			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="100%" height="800">
