@@ -18,6 +18,8 @@
 			private var tableData:ArrayCollection;
 			public function creationCompleteHandler(event:FlexEvent):void
 			{
+				totalYoy.selectedIndex = 1;
+				demandYoy.selectedIndex = 1;
 				demandOperatingProfit.selectedIndex = 1;
 				demandGrossProfit.selectedIndex = 0;
 				demandEps.selectedIndex = 0;
