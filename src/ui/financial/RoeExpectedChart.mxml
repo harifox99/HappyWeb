@@ -48,7 +48,10 @@
 						for (var k:int = 0; k < listData.getItemAt(i).roeList.length; k++)
 						{
 							if (k == 0)
-								roeList.addItem("年份/股票代碼");	
+							{
+								roeList.addItem("年份/股票代碼");
+								roeList.addItem("股票名稱");
+							}
 							roeList.addItem(this.initYear++);	
 						}						
 						tableData.addItem(new TableWrapper(roeList));
@@ -60,6 +63,7 @@
 						{
 							//第一個Column為股票代碼
 							roeList.addItem(listData.getItemAt(i).stockID);
+							roeList.addItem(listData.getItemAt(i).stockName);
 						}
 						roeList.addItem(listData.getItemAt(i).roeList[j]);
 					}
