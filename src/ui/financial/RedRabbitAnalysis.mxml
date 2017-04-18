@@ -31,10 +31,16 @@
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				// TODO Auto-generated method stub
+				var dateString:String = this.peDate.text;
+				var dateArray:Array = dateString.split("/");
+				var year:int = parseInt(dateArray[0]);
+				year = year - 1911;
+				dateString = year + "/" + dateArray[1] + "/" + dateArray[2];
 				response.token = redRabbitAnalysis.getAdvancedRedRabbit(
 					revenueCheck.selected, totalMonth.selectedItem.data, selectedMonth.selectedItem.data,
 					retailCheck.selected, totalRetail.selectedItem.data, selectedRetail.selectedItem.data,
-					majorShareholderCheck.selected, totalMajorShareholder.selectedItem.data, selectedMajorShareholder.selectedItem.data);
+					majorShareholderCheck.selected, totalMajorShareholder.selectedItem.data, 
+					selectedMajorShareholder.selectedItem.data, dateString);
 			}
 			
 			protected function creationCompleteHandler(event:FlexEvent):void
@@ -126,6 +132,8 @@
 				</mx:ArrayCollection>
 			</mx:ComboBox>
 			<mx:Label text="個月以上，大股東買超"/>
+			<mx:Label text="本益比日期"/>
+			<mx:DateField id="peDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYY/MM/DD"/>
 		</mx:HBox>
 		<mx:HBox>
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
