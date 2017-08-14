@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mx:VBox xmlns:fx="http://ns.adobe.com/mxml/2009" 
+		 xmlns:s="library://ns.adobe.com/flex/spark" 
+		 xmlns:services="services.*"
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" creationComplete="creationCompleteHandler(event)">
+	
+	<fx:Script>
+		<![CDATA[			
+			import mx.collections.*;
+			import mx.events.FlexEvent;
+			import mx.rpc.events.ResultEvent;
+			import mx.utils.ObjectUtil;
+			
+			import org.bear.entity.TableWrapper;
+			[Bindable]
+			public var institution:int;
+			[Bindable]
+			private var fullData:ArrayCollection;
+			[Bindable]
+			private var tableData:ArrayCollection;
+			private var listInstitutional:ArrayCollection;
+			protected function juristicAnalysis_activateHandler(event:Event):void
+			{
+				// TODO Auto-generated method stub
+				
+			}
+			protected function callresponder_resultHandler(event:ResultEvent):void
+			{
+				// TODO Auto-generated method stub
+				fullData = event.result as ArrayCollection;
+				listInstitutional = fullData.getItemAt(buyer.selectedIndex) as ArrayCollection;		
+				this.convertData(listInstitutional);
+			}
+			
+			protected function button_clickHandler(event:MouseEvent):void
+			{
+				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), parseInt(this.displayList.text));
+			}
+			
+			public function dataCompare(field:String):Function
+			{
+				return function(obj1:Object, obj2:Object):int
+				{
+					return ObjectUtil.numericCompare(obj1[field],obj2[field]);
+				}
+			}
+			private function convertData(listData:ArrayCollection):void
+			{
+				tableData = new ArrayCollection();
+				var size:int = parseInt(displayList.text);
+				size = listData.length > size? size:listData.length;
+				for (var i:int = 0; i < size; i++)
+				{
+					//listOrderData儲存一筆股票資料
+					var listOrderData:ArrayList = new ArrayList();
+					//股票代碼
+					var stockID:String = listData.getItemAt(i).stockID;
+					var stockName:String = listData.getItemAt(i).name;
+					//註解
+					var comment: String = listData.getItemAt(i).comment;
+					//過去M日買N天
+					var consecutiveDays: String = listData.getItemAt(i).consecutiveDays;					
+					listOrderData.addItem(stockID);
+					listOrderData.addItem(stockName);
+					//佔股本比
+					var infoList:ArrayList = new ArrayList();
+					infoList.addAll(listData.getItemAt(i).info);
+					//只儲存1, 2, 3, 5, 7, 10, 22
+					for (var j:int = 0; j < infoList.length; j++)
+					{
+						if (j < 3)
+							listOrderData.addItem(infoList.getItemAt(j));
+						else if (j == 4 || j == 6 || j == 9 || j == 21)
+							listOrderData.addItem(infoList.getItemAt(j));
+					}
+					listOrderData.addItem(comment);
+					listOrderData.addItem(consecutiveDays);		
+					if (i == 0)
+					{
+						this.displayHeader(infoList);
+						//tableData.addItem(new TableWrapper(header));
+					}			
+					tableData.addItem(new TableWrapper(listOrderData));
+				}								
+			}
+			private function displayHeader(infoList:ArrayList):void
+			{
+				var header:ArrayList = new ArrayList();
+				headerA.headerText = "代碼";
+				headerB.headerText = "名稱";
+				headerC.headerText = "1日";
+				headerD.headerText = "2日";
+				headerE.headerText = "3日";
+				if (infoList.length >= 5)
+					headerF.headerText = "5日";
+				else
+				{
+					headerF.headerText = "M日買N天";
+					headerF.width = 150;
+					headerG.headerText = "連續買超";
+					headerG.width = 100;
+					return;
+				}
+				if (infoList.length >= 7)
+					headerG.headerText = "7日";
+				else
+				{
+					headerG.headerText = "M日買N天";
+					headerG.width = 150;
+					headerH.headerText = "連續買超";
+					headerH.width = 100;
+					return;
+				}
+				if (infoList.length >= 10)
+					headerH.headerText = "10日";
+				else
+				{
+					headerH.headerText = "M日買N天";
+					headerH.width = 150;
+					headerI.headerText = "連續買超";
+					headerI.width = 100;
+					return;
+				}
+				if (infoList.length >= 22)
+					headerI.headerText = "22日";
+				else
+				{
+					headerI.headerText = "M日買N天";
+					headerI.width = 150;
+					headerJ.headerText = "連續買超";
+					headerJ.width = 100;
+					return;
+				}
+			}
+			
+			protected function creationCompleteHandler(event:FlexEvent):void
+			{
+				// TODO Auto-generated method stub
+				buyer.selectedIndex = institution;
+			}
+			
+		]]>
+	</fx:Script>
+	<fx:Declarations>
+		<!-- Place non-visual elements (e.g., services, value objects) here -->
+		<services:JuristicAnalysis id="juristicAnalysis" activate="juristicAnalysis_activateHandler(event)" showBusyCursor="true"/>		
+		<s:CallResponder id="response" result="callresponder_resultHandler(event)"/>
+	</fx:Declarations>
+	<mx:VBox>
+		<mx:FormItem label="機構投資人買超統計天數" direction="horizontal" width="100%">
+			<mx:Label text="統計天數"/>
+			<mx:TextInput id="days" width="50" text="10"/>
+			<mx:Label text="以累積日排序"/>
+			<mx:TextInput id="accumulation" width="50" text="2"/>
+			<mx:Label text="最多顯示筆數"/>
+			<mx:TextInput id="displayList" width="50" text="60"/>
+			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+			<mx:ComboBox id="buyer">
+				<mx:ArrayCollection>
+					<fx:Object label="外資" data="0"/>
+					<fx:Object label="投信" data="1"/>
+					<fx:Object label="兩大" data="2"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+		</mx:FormItem>
+		<mx:Spacer height="10"/>
+		<mx:DataGrid id="table" dataProvider="{this.tableData}" width="100%" height="800">
+			<mx:columns>     
+				<mx:DataGridColumn dataField="a" id="headerA" headerText=""/>     
+				<mx:DataGridColumn dataField="b" id="headerB" headerText=""/>     
+				<mx:DataGridColumn dataField="c" id="headerC" headerText="" sortCompareFunction="dataCompare('c')"/>  				
+				<mx:DataGridColumn dataField="d" id="headerD" headerText="" sortCompareFunction="dataCompare('d')"/>     
+				<mx:DataGridColumn dataField="e" id="headerE" headerText="" sortCompareFunction="dataCompare('e')"/>     
+				<mx:DataGridColumn dataField="f" id="headerF" headerText="" sortCompareFunction="dataCompare('f')"/>  
+				<mx:DataGridColumn dataField="g" id="headerG" headerText="" sortCompareFunction="dataCompare('g')"/>     
+				<mx:DataGridColumn dataField="h" id="headerH" headerText="" sortCompareFunction="dataCompare('h')"/>     
+				<mx:DataGridColumn dataField="i" id="headerI" headerText="" sortCompareFunction="dataCompare('i')"/>  
+				<mx:DataGridColumn dataField="j" id="headerJ" headerText="" sortCompareFunction="dataCompare('j')"/>
+			</mx:columns>   
+		</mx:DataGrid>
+		
+	</mx:VBox>
+</mx:VBox>
