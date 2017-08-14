@@ -98,37 +98,46 @@
 					headerF.headerText = "M日買N天";
 					headerF.width = 150;
 					headerG.headerText = "連續買超";
-					headerG.width = 100;
+					headerG.width = 60;
 					return;
 				}
 				if (infoList.length >= 7)
+				{
 					headerG.headerText = "7日";
+					headerG.width = 60;
+				}
 				else
 				{
 					headerG.headerText = "M日買N天";
 					headerG.width = 150;
 					headerH.headerText = "連續買超";
-					headerH.width = 100;
+					headerH.width = 60;
 					return;
 				}
 				if (infoList.length >= 10)
+				{
 					headerH.headerText = "10日";
+					headerH.width = 60;
+				}
 				else
 				{
 					headerH.headerText = "M日買N天";
 					headerH.width = 150;
 					headerI.headerText = "連續買超";
-					headerI.width = 100;
+					headerI.width = 60;
 					return;
 				}
 				if (infoList.length >= 22)
+				{
 					headerI.headerText = "22日";
+					headerI.width = 60;
+				}
 				else
 				{
 					headerI.headerText = "M日買N天";
 					headerI.width = 150;
 					headerJ.headerText = "連續買超";
-					headerJ.width = 100;
+					headerJ.width = 60;
 					return;
 				}
 			}
@@ -150,10 +159,14 @@
 		<mx:FormItem label="機構投資人買超統計天數" direction="horizontal" width="100%">
 			<mx:Label text="統計天數"/>
 			<mx:TextInput id="days" width="50" text="10"/>
-			<mx:Label text="以累積日排序"/>
+			<mx:Spacer width="10"/>
+			<mx:Label text="以累積幾日排序"/>
 			<mx:TextInput id="accumulation" width="50" text="2"/>
-			<mx:Label text="最多顯示筆數"/>
+			<mx:Spacer width="10"/>
+			<mx:Label text="只顯示前"/>
 			<mx:TextInput id="displayList" width="50" text="60"/>
+			<mx:Label text="名的股票"/>
+			<mx:Spacer width="10"/>
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			<mx:ComboBox id="buyer">
 				<mx:ArrayCollection>
@@ -168,10 +181,10 @@
 			<mx:columns>     
 				<mx:DataGridColumn dataField="a" id="headerA" headerText=""/>     
 				<mx:DataGridColumn dataField="b" id="headerB" headerText=""/>     
-				<mx:DataGridColumn dataField="c" id="headerC" headerText="" sortCompareFunction="dataCompare('c')"/>  				
-				<mx:DataGridColumn dataField="d" id="headerD" headerText="" sortCompareFunction="dataCompare('d')"/>     
-				<mx:DataGridColumn dataField="e" id="headerE" headerText="" sortCompareFunction="dataCompare('e')"/>     
-				<mx:DataGridColumn dataField="f" id="headerF" headerText="" sortCompareFunction="dataCompare('f')"/>  
+				<mx:DataGridColumn dataField="c" id="headerC" headerText="" sortCompareFunction="dataCompare('c')" width="60"/>  				
+				<mx:DataGridColumn dataField="d" id="headerD" headerText="" sortCompareFunction="dataCompare('d')" width="60"/>     
+				<mx:DataGridColumn dataField="e" id="headerE" headerText="" sortCompareFunction="dataCompare('e')" width="60"/>     
+				<mx:DataGridColumn dataField="f" id="headerF" headerText="" sortCompareFunction="dataCompare('f')" width="60"/>  
 				<mx:DataGridColumn dataField="g" id="headerG" headerText="" sortCompareFunction="dataCompare('g')"/>     
 				<mx:DataGridColumn dataField="h" id="headerH" headerText="" sortCompareFunction="dataCompare('h')"/>     
 				<mx:DataGridColumn dataField="i" id="headerI" headerText="" sortCompareFunction="dataCompare('i')"/>  
