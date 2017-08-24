@@ -58,6 +58,7 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     /**
      * properties
      */
+    private var _internal_stockName : String;
     private var _internal_roeList : ArrayCollection;
     private var _internal_roeSize : int;
     private var _internal_year : String;
@@ -84,6 +85,12 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     /**
      * data/source property getters
      */
+
+    [Bindable(event="propertyChange")]
+    public function get stockName() : String
+    {
+        return _internal_stockName;
+    }
 
     [Bindable(event="propertyChange")]
     public function get roeList() : ArrayCollection
@@ -116,6 +123,16 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     /**
      * data/source property setters
      */
+
+    public function set stockName(value:String) : void
+    {
+        var oldValue:String = _internal_stockName;
+        if (oldValue !== value)
+        {
+            _internal_stockName = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
+        }
+    }
 
     public function set roeList(value:*) : void
     {

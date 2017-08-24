@@ -21,14 +21,14 @@ internal class _RoeYearWrapperEntityMetadata extends com.adobe.fiber.valueobject
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("roeList", "roeSize", "year", "stockID");
+    model_internal static var allProperties:Array = new Array("stockName", "roeList", "roeSize", "year", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("roeList", "roeSize", "year", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("stockName", "roeList", "roeSize", "year", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("roeList", "roeSize", "year", "stockID");
+    model_internal static var dataProperties:Array = new Array("stockName", "roeList", "roeSize", "year", "stockID");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("roeList", "roeSize", "year", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("stockName", "roeList", "roeSize", "year", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array("roeList");
     model_internal static var collectionBaseMap:Object;
@@ -48,6 +48,7 @@ internal class _RoeYearWrapperEntityMetadata extends com.adobe.fiber.valueobject
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
+            model_internal::dependentsOnMap["stockName"] = new Array();
             model_internal::dependentsOnMap["roeList"] = new Array();
             model_internal::dependentsOnMap["roeSize"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
@@ -60,6 +61,7 @@ internal class _RoeYearWrapperEntityMetadata extends com.adobe.fiber.valueobject
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["stockName"] = "String";
         model_internal::propertyTypeMap["roeList"] = "ArrayCollection";
         model_internal::propertyTypeMap["roeSize"] = "int";
         model_internal::propertyTypeMap["year"] = "String";
@@ -293,6 +295,12 @@ internal class _RoeYearWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]
+    public function get isStockNameAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isRoeListAvailable():Boolean
     {
         return true;
@@ -324,6 +332,12 @@ internal class _RoeYearWrapperEntityMetadata extends com.adobe.fiber.valueobject
     model_internal function fireChangeEvent(propertyName:String, oldValue:Object, newValue:Object):void
     {
         this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, propertyName, oldValue, newValue));
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockNameStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   

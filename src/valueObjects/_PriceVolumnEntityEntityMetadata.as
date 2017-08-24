@@ -20,14 +20,14 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("volumn", "averagePrice", "trend", "price", "averageVolumn", "direction", "change", "policy", "volumnComment", "priceComment", "exchangeDate");
+    model_internal static var allProperties:Array = new Array("volumn", "averagePrice", "price", "trend", "averageVolumn", "change", "direction", "policy", "volumnComment", "priceComment", "exchangeDate");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("volumn", "averagePrice", "trend", "price", "averageVolumn", "direction", "change", "policy", "volumnComment", "priceComment", "exchangeDate");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("volumn", "averagePrice", "price", "trend", "averageVolumn", "change", "direction", "policy", "volumnComment", "priceComment", "exchangeDate");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("volumn", "averagePrice", "trend", "price", "averageVolumn", "direction", "change", "policy", "volumnComment", "priceComment", "exchangeDate");
+    model_internal static var dataProperties:Array = new Array("volumn", "averagePrice", "price", "trend", "averageVolumn", "change", "direction", "policy", "volumnComment", "priceComment", "exchangeDate");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("volumn", "averagePrice", "trend", "price", "averageVolumn", "direction", "change", "policy", "volumnComment", "priceComment", "exchangeDate");
+    model_internal static var nonDerivedProperties:Array = new Array("volumn", "averagePrice", "price", "trend", "averageVolumn", "change", "direction", "policy", "volumnComment", "priceComment", "exchangeDate");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -49,11 +49,11 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["volumn"] = new Array();
             model_internal::dependentsOnMap["averagePrice"] = new Array();
-            model_internal::dependentsOnMap["trend"] = new Array();
             model_internal::dependentsOnMap["price"] = new Array();
+            model_internal::dependentsOnMap["trend"] = new Array();
             model_internal::dependentsOnMap["averageVolumn"] = new Array();
-            model_internal::dependentsOnMap["direction"] = new Array();
             model_internal::dependentsOnMap["change"] = new Array();
+            model_internal::dependentsOnMap["direction"] = new Array();
             model_internal::dependentsOnMap["policy"] = new Array();
             model_internal::dependentsOnMap["volumnComment"] = new Array();
             model_internal::dependentsOnMap["priceComment"] = new Array();
@@ -67,11 +67,11 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
         model_internal::propertyTypeMap = new Object();
         model_internal::propertyTypeMap["volumn"] = "int";
         model_internal::propertyTypeMap["averagePrice"] = "Number";
-        model_internal::propertyTypeMap["trend"] = "String";
         model_internal::propertyTypeMap["price"] = "Number";
+        model_internal::propertyTypeMap["trend"] = "String";
         model_internal::propertyTypeMap["averageVolumn"] = "int";
-        model_internal::propertyTypeMap["direction"] = "String";
         model_internal::propertyTypeMap["change"] = "Number";
+        model_internal::propertyTypeMap["direction"] = "String";
         model_internal::propertyTypeMap["policy"] = "String";
         model_internal::propertyTypeMap["volumnComment"] = "String";
         model_internal::propertyTypeMap["priceComment"] = "String";
@@ -317,13 +317,13 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]
-    public function get isTrendAvailable():Boolean
+    public function get isPriceAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPriceAvailable():Boolean
+    public function get isTrendAvailable():Boolean
     {
         return true;
     }
@@ -335,13 +335,13 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]
-    public function get isDirectionAvailable():Boolean
+    public function get isChangeAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isChangeAvailable():Boolean
+    public function get isDirectionAvailable():Boolean
     {
         return true;
     }
@@ -393,13 +393,13 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]   
-    public function get trendStyle():com.adobe.fiber.styles.Style
+    public function get priceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get priceStyle():com.adobe.fiber.styles.Style
+    public function get trendStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -411,13 +411,13 @@ internal class _PriceVolumnEntityEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]   
-    public function get directionStyle():com.adobe.fiber.styles.Style
+    public function get changeStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get changeStyle():com.adobe.fiber.styles.Style
+    public function get directionStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
