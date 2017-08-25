@@ -100,10 +100,10 @@ internal class _Super_JuristicAnalysis extends com.adobe.fiber.services.wrapper.
       *
       * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
       */
-    public function getOrder(arg0:int, arg1:int, arg2:int) : mx.rpc.AsyncToken
+    public function getOrder(arg0:int, arg1:int, arg2:int, arg3:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getOrder");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3) ;
         return _internal_token;
     }
      
