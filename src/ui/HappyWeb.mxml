@@ -496,7 +496,7 @@
 					<taiwan:RetailInvestors id="retailInvestors" width="100%" height="100%"/>	
 				</mx:Canvas>
 				<mx:Canvas>
-					<taiwan:Institution id="foreigner" width="100%" height="100%" institution="0"/>	
+					<taiwan:Institution id="foreigner" width="100%" height="100%" institution="0" verticalScrollPolicy="off"/>	
 				</mx:Canvas>
 				<mx:Canvas>
 					<taiwan:Institution id="investment" width="100%" height="100%" institution="1"/>	
