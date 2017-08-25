@@ -155,6 +155,16 @@
 				{
 					headerI.headerText = "22日";
 					headerI.width = 60;
+					headerJ.headerText = "M日買N天";
+					headerJ.width = 150;
+					headerK.headerText = "連續買超";
+					headerK.width = 110;
+					headerL.headerText = "400張";
+					headerL.width = 80;
+					headerM.headerText = "800張";
+					headerM.width = 80;
+					headerN.headerText = "1000張";
+					headerN.width = 60;
 				}
 				else
 				{
@@ -168,6 +178,7 @@
 					headerL.width = 80;
 					headerM.headerText = "1000張";
 					headerM.width = 60;
+					headerN.visible = false;					
 					return;
 				}
 			}
@@ -219,7 +230,8 @@
 			<mx:DataGridColumn dataField="j" id="headerJ" headerText="" sortCompareFunction="dataCompare('j')"/>
 			<mx:DataGridColumn dataField="k" id="headerK" headerText="" sortCompareFunction="dataCompare('k')"/>
 			<mx:DataGridColumn dataField="l" id="headerL" headerText="" sortCompareFunction="dataCompare('l')"/>
-			<mx:DataGridColumn dataField="m" id="headerM" headerText="" sortCompareFunction="dataCompare('m')" width="80"/>
+			<mx:DataGridColumn dataField="m" id="headerM" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="n" id="headerN" headerText="" width="80"/>
 		</mx:columns>   
 	</mx:DataGrid>
 </mx:VBox>
