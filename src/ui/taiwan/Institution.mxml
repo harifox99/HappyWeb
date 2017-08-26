@@ -58,12 +58,13 @@
 					var stockID:String = listData.getItemAt(i).stockID;
 					var stockName:String = listData.getItemAt(i).name;
 					//註解
-					var comment: String = listData.getItemAt(i).comment;
+					var comment:String = listData.getItemAt(i).comment;
 					//過去M日買N天
-					var consecutiveDays: String = listData.getItemAt(i).consecutiveDays;	
-					var fourHundred: String = listData.getItemAt(i).fourHundred;
-					var eightHundred: String = listData.getItemAt(i).eightHundred;	
-					var thousand: String = listData.getItemAt(i).thousand;	
+					var consecutiveDays:String = listData.getItemAt(i).consecutiveDays;	
+					var fourHundred:String = listData.getItemAt(i).fourHundred;
+					var eightHundred:String = listData.getItemAt(i).eightHundred;	
+					var thousand:String = listData.getItemAt(i).thousand;	
+					var capital:Number = listData.getItemAt(i).capital;
 					listOrderData.addItem(stockID);
 					listOrderData.addItem(stockName);
 					//佔股本比
@@ -81,7 +82,8 @@
 					listOrderData.addItem(consecutiveDays);		
 					listOrderData.addItem(fourHundred);	
 					listOrderData.addItem(eightHundred);
-					listOrderData.addItem(thousand);	
+					listOrderData.addItem(thousand);
+					listOrderData.addItem(capital);
 					if (i == 0)
 					{
 						this.displayHeader(infoList);
@@ -103,7 +105,7 @@
 				else
 				{
 					headerF.headerText = "M日買N天";
-					headerF.width = 150;
+					headerF.width = 140;
 					headerG.headerText = "連續買超";
 					headerG.width = 110;
 					headerH.headerText = "400張";
@@ -112,6 +114,8 @@
 					headerI.width = 80;
 					headerJ.headerText = "1000張";
 					headerJ.width = 80;
+					headerK.headerText = "股本";
+					headerK.width = 80;
 					return;
 				}
 				if (infoList.length >= 7)
@@ -122,7 +126,7 @@
 				else
 				{
 					headerG.headerText = "M日買N天";
-					headerG.width = 150;
+					headerG.width = 140;
 					headerH.headerText = "連續買超";
 					headerH.width = 110;
 					headerI.headerText = "400張";
@@ -131,6 +135,8 @@
 					headerJ.width = 80;
 					headerK.headerText = "1000張";
 					headerK.width = 80;
+					headerL.headerText = "股本";
+					headerL.width = 80;
 					return;
 				}
 				if (infoList.length >= 10)
@@ -141,7 +147,7 @@
 				else
 				{
 					headerH.headerText = "M日買N天";
-					headerH.width = 150;
+					headerH.width = 140;
 					headerI.headerText = "連續買超";
 					headerI.width = 110;
 					headerJ.headerText = "400張";
@@ -150,6 +156,8 @@
 					headerK.width = 80;
 					headerL.headerText = "1000張";
 					headerL.width = 80;
+					headerM.headerText = "股本";
+					headerM.width = 80;
 					return;
 				}
 				if (infoList.length >= 22)
@@ -157,7 +165,7 @@
 					headerI.headerText = "22日";
 					headerI.width = 60;
 					headerJ.headerText = "M日買N天";
-					headerJ.width = 150;
+					headerJ.width = 140;
 					headerK.headerText = "連續買超";
 					headerK.width = 110;
 					headerL.headerText = "400張";
@@ -165,12 +173,12 @@
 					headerM.headerText = "800張";
 					headerM.width = 80;
 					headerN.headerText = "1000張";
-					headerN.width = 60;
+					headerN.width = 80;
 				}
 				else
 				{
 					headerI.headerText = "M日買N天";
-					headerI.width = 150;
+					headerI.width = 140;
 					headerJ.headerText = "連續買超";
 					headerJ.width = 110;
 					headerK.headerText = "400張";
@@ -178,8 +186,10 @@
 					headerL.headerText = "800張";
 					headerL.width = 80;
 					headerM.headerText = "1000張";
-					headerM.width = 60;
-					headerN.visible = false;					
+					headerM.width = 80;
+					headerN.headerText = "股本";
+					headerN.width = 80;
+					//headerN.visible = false;				
 					return;
 				}
 			}
@@ -220,7 +230,7 @@
 	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1050">
 		<mx:columns>     
 			<mx:DataGridColumn dataField="a" id="headerA" headerText="" width="60"/>     
-			<mx:DataGridColumn dataField="b" id="headerB" headerText="" width="100"/>     
+			<mx:DataGridColumn dataField="b" id="headerB" headerText="" width="80"/>     
 			<mx:DataGridColumn dataField="c" id="headerC" headerText="" sortCompareFunction="dataCompare('c')" width="60"/>  				
 			<mx:DataGridColumn dataField="d" id="headerD" headerText="" sortCompareFunction="dataCompare('d')" width="60"/>     
 			<mx:DataGridColumn dataField="e" id="headerE" headerText="" sortCompareFunction="dataCompare('e')" width="60"/>     
