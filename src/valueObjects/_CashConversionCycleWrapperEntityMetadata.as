@@ -20,14 +20,14 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("inventoryTurnover", "averageCollctionPeriod", "averageAccountsPayableDays", "seasons", "receivableTurnover", "ccc", "year", "inventoryDays", "accountsPayableTurnover", "stockID");
+    model_internal static var allProperties:Array = new Array("inventoryTurnover", "averageAccountsPayableDays", "averageCollctionPeriod", "seasons", "receivableTurnover", "ccc", "year", "accountsPayableTurnover", "inventoryDays", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("inventoryTurnover", "averageCollctionPeriod", "averageAccountsPayableDays", "seasons", "receivableTurnover", "ccc", "year", "inventoryDays", "accountsPayableTurnover", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("inventoryTurnover", "averageAccountsPayableDays", "averageCollctionPeriod", "seasons", "receivableTurnover", "ccc", "year", "accountsPayableTurnover", "inventoryDays", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("inventoryTurnover", "averageCollctionPeriod", "averageAccountsPayableDays", "seasons", "receivableTurnover", "ccc", "year", "inventoryDays", "accountsPayableTurnover", "stockID");
+    model_internal static var dataProperties:Array = new Array("inventoryTurnover", "averageAccountsPayableDays", "averageCollctionPeriod", "seasons", "receivableTurnover", "ccc", "year", "accountsPayableTurnover", "inventoryDays", "stockID");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("inventoryTurnover", "averageCollctionPeriod", "averageAccountsPayableDays", "seasons", "receivableTurnover", "ccc", "year", "inventoryDays", "accountsPayableTurnover", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("inventoryTurnover", "averageAccountsPayableDays", "averageCollctionPeriod", "seasons", "receivableTurnover", "ccc", "year", "accountsPayableTurnover", "inventoryDays", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -48,14 +48,14 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
             // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["inventoryTurnover"] = new Array();
-            model_internal::dependentsOnMap["averageCollctionPeriod"] = new Array();
             model_internal::dependentsOnMap["averageAccountsPayableDays"] = new Array();
+            model_internal::dependentsOnMap["averageCollctionPeriod"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["receivableTurnover"] = new Array();
             model_internal::dependentsOnMap["ccc"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
-            model_internal::dependentsOnMap["inventoryDays"] = new Array();
             model_internal::dependentsOnMap["accountsPayableTurnover"] = new Array();
+            model_internal::dependentsOnMap["inventoryDays"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
 
             // collection base map
@@ -65,14 +65,14 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
         // Property type Map
         model_internal::propertyTypeMap = new Object();
         model_internal::propertyTypeMap["inventoryTurnover"] = "Number";
-        model_internal::propertyTypeMap["averageCollctionPeriod"] = "Number";
         model_internal::propertyTypeMap["averageAccountsPayableDays"] = "Number";
+        model_internal::propertyTypeMap["averageCollctionPeriod"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["receivableTurnover"] = "Number";
         model_internal::propertyTypeMap["ccc"] = "Number";
         model_internal::propertyTypeMap["year"] = "String";
-        model_internal::propertyTypeMap["inventoryDays"] = "Number";
         model_internal::propertyTypeMap["accountsPayableTurnover"] = "Number";
+        model_internal::propertyTypeMap["inventoryDays"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
 
         model_internal::_instance = value;
@@ -309,13 +309,13 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAverageCollctionPeriodAvailable():Boolean
+    public function get isAverageAccountsPayableDaysAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAverageAccountsPayableDaysAvailable():Boolean
+    public function get isAverageCollctionPeriodAvailable():Boolean
     {
         return true;
     }
@@ -345,13 +345,13 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]
-    public function get isInventoryDaysAvailable():Boolean
+    public function get isAccountsPayableTurnoverAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAccountsPayableTurnoverAvailable():Boolean
+    public function get isInventoryDaysAvailable():Boolean
     {
         return true;
     }
@@ -379,13 +379,13 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get averageCollctionPeriodStyle():com.adobe.fiber.styles.Style
+    public function get averageAccountsPayableDaysStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get averageAccountsPayableDaysStyle():com.adobe.fiber.styles.Style
+    public function get averageCollctionPeriodStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -415,13 +415,13 @@ internal class _CashConversionCycleWrapperEntityMetadata extends com.adobe.fiber
     }
 
     [Bindable(event="propertyChange")]   
-    public function get inventoryDaysStyle():com.adobe.fiber.styles.Style
+    public function get accountsPayableTurnoverStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get accountsPayableTurnoverStyle():com.adobe.fiber.styles.Style
+    public function get inventoryDaysStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

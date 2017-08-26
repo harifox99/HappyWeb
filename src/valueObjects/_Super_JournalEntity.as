@@ -63,8 +63,8 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
     private var _internal_status : String;
     private var _internal_signal : String;
     private var _internal_comment : String;
-    private var _internal_transactionID : String;
     private var _internal_date : String;
+    private var _internal_transactionID : String;
     private var _internal_investment : String;
 
     private static var emptyArray:Array = new Array();
@@ -120,15 +120,15 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get transactionID() : String
-    {
-        return _internal_transactionID;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get date() : String
     {
         return _internal_date;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get transactionID() : String
+    {
+        return _internal_transactionID;
     }
 
     [Bindable(event="propertyChange")]
@@ -195,16 +195,6 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set transactionID(value:String) : void
-    {
-        var oldValue:String = _internal_transactionID;
-        if (oldValue !== value)
-        {
-            _internal_transactionID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "transactionID", oldValue, _internal_transactionID));
-        }
-    }
-
     public function set date(value:String) : void
     {
         var oldValue:String = _internal_date;
@@ -212,6 +202,16 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
         {
             _internal_date = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "date", oldValue, _internal_date));
+        }
+    }
+
+    public function set transactionID(value:String) : void
+    {
+        var oldValue:String = _internal_transactionID;
+        if (oldValue !== value)
+        {
+            _internal_transactionID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "transactionID", oldValue, _internal_transactionID));
         }
     }
 

@@ -1,0 +1,360 @@
+/**
+ * This is a generated class and is not intended for modification.  To customize behavior
+ * of this value object you may modify the generated sub-class of this class - InstitutionalEntity.as.
+ */
+
+package valueObjects
+{
+import com.adobe.fiber.services.IFiberManagingService;
+import com.adobe.fiber.valueobjects.IValueObject;
+import flash.events.EventDispatcher;
+import mx.collections.ArrayCollection;
+import mx.events.PropertyChangeEvent;
+
+import flash.net.registerClassAlias;
+import flash.net.getClassByAlias;
+import com.adobe.fiber.core.model_internal;
+import com.adobe.fiber.valueobjects.IPropertyIterator;
+import com.adobe.fiber.valueobjects.AvailablePropertyIterator;
+
+use namespace model_internal;
+
+[ExcludeClass]
+public class _Super_InstitutionalEntity extends flash.events.EventDispatcher implements com.adobe.fiber.valueobjects.IValueObject
+{
+    model_internal static function initRemoteClassAliasSingle(cz:Class) : void
+    {
+        try
+        {
+            if (flash.net.getClassByAlias("org.bear.entity.InstitutionalEntity") == null)
+            {
+                flash.net.registerClassAlias("org.bear.entity.InstitutionalEntity", cz);
+            }
+        }
+        catch (e:Error)
+        {
+            flash.net.registerClassAlias("org.bear.entity.InstitutionalEntity", cz);
+        }
+    }
+
+    model_internal static function initRemoteClassAliasAllRelated() : void
+    {
+    }
+
+    model_internal var _dminternal_model : _InstitutionalEntityEntityMetadata;
+    model_internal var _changedObjects:mx.collections.ArrayCollection = new ArrayCollection();
+
+    public function getChangedObjects() : Array
+    {
+        _changedObjects.addItemAt(this,0);
+        return _changedObjects.source;
+    }
+
+    public function clearChangedObjects() : void
+    {
+        _changedObjects.removeAll();
+    }
+
+    /**
+     * properties
+     */
+    private var _internal_eightHundred : Number;
+    private var _internal_name : String;
+    private var _internal_fourHundred : Number;
+    private var _internal_thousand : Number;
+    private var _internal_comment : String;
+    private var _internal_stockID : String;
+    private var _internal_info : ArrayCollection;
+    private var _internal_consecutiveDays : String;
+
+    private static var emptyArray:Array = new Array();
+
+    // Change this value according to your application's floating-point precision
+    private static var epsilon:Number = 0.0001;
+
+    /**
+     * derived property cache initialization
+     */
+    model_internal var _cacheInitialized_isValid:Boolean = false;
+
+    model_internal var _changeWatcherArray:Array = new Array();
+
+    public function _Super_InstitutionalEntity()
+    {
+        _model = new _InstitutionalEntityEntityMetadata(this);
+
+        // Bind to own data or source properties for cache invalidation triggering
+
+    }
+
+    /**
+     * data/source property getters
+     */
+
+    [Bindable(event="propertyChange")]
+    public function get eightHundred() : Number
+    {
+        return _internal_eightHundred;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get name() : String
+    {
+        return _internal_name;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get fourHundred() : Number
+    {
+        return _internal_fourHundred;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get thousand() : Number
+    {
+        return _internal_thousand;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get comment() : String
+    {
+        return _internal_comment;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get info() : ArrayCollection
+    {
+        return _internal_info;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get consecutiveDays() : String
+    {
+        return _internal_consecutiveDays;
+    }
+
+    public function clearAssociations() : void
+    {
+    }
+
+    /**
+     * data/source property setters
+     */
+
+    public function set eightHundred(value:Number) : void
+    {
+        var oldValue:Number = _internal_eightHundred;
+        if (isNaN(_internal_eightHundred) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_eightHundred = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "eightHundred", oldValue, _internal_eightHundred));
+        }
+    }
+
+    public function set name(value:String) : void
+    {
+        var oldValue:String = _internal_name;
+        if (oldValue !== value)
+        {
+            _internal_name = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "name", oldValue, _internal_name));
+        }
+    }
+
+    public function set fourHundred(value:Number) : void
+    {
+        var oldValue:Number = _internal_fourHundred;
+        if (isNaN(_internal_fourHundred) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_fourHundred = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourHundred", oldValue, _internal_fourHundred));
+        }
+    }
+
+    public function set thousand(value:Number) : void
+    {
+        var oldValue:Number = _internal_thousand;
+        if (isNaN(_internal_thousand) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_thousand = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "thousand", oldValue, _internal_thousand));
+        }
+    }
+
+    public function set comment(value:String) : void
+    {
+        var oldValue:String = _internal_comment;
+        if (oldValue !== value)
+        {
+            _internal_comment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "comment", oldValue, _internal_comment));
+        }
+    }
+
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set info(value:*) : void
+    {
+        var oldValue:ArrayCollection = _internal_info;
+        if (oldValue !== value)
+        {
+            if (value is ArrayCollection)
+            {
+                _internal_info = value;
+            }
+            else if (value is Array)
+            {
+                _internal_info = new ArrayCollection(value);
+            }
+            else if (value == null)
+            {
+                _internal_info = null;
+            }
+            else
+            {
+                throw new Error("value of info must be a collection");
+            }
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "info", oldValue, _internal_info));
+        }
+    }
+
+    public function set consecutiveDays(value:String) : void
+    {
+        var oldValue:String = _internal_consecutiveDays;
+        if (oldValue !== value)
+        {
+            _internal_consecutiveDays = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutiveDays", oldValue, _internal_consecutiveDays));
+        }
+    }
+
+    /**
+     * Data/source property setter listeners
+     *
+     * Each data property whose value affects other properties or the validity of the entity
+     * needs to invalidate all previously calculated artifacts. These include:
+     *  - any derived properties or constraints that reference the given data property.
+     *  - any availability guards (variant expressions) that reference the given data property.
+     *  - any style validations, message tokens or guards that reference the given data property.
+     *  - the validity of the property (and the containing entity) if the given data property has a length restriction.
+     *  - the validity of the property (and the containing entity) if the given data property is required.
+     */
+
+
+    /**
+     * valid related derived properties
+     */
+    model_internal var _isValid : Boolean;
+    model_internal var _invalidConstraints:Array = new Array();
+    model_internal var _validationFailureMessages:Array = new Array();
+
+    /**
+     * derived property calculators
+     */
+
+    /**
+     * isValid calculator
+     */
+    model_internal function calculateIsValid():Boolean
+    {
+        var violatedConsts:Array = new Array();
+        var validationFailureMessages:Array = new Array();
+
+        var propertyValidity:Boolean = true;
+
+        model_internal::_cacheInitialized_isValid = true;
+        model_internal::invalidConstraints_der = violatedConsts;
+        model_internal::validationFailureMessages_der = validationFailureMessages;
+        return violatedConsts.length == 0 && propertyValidity;
+    }
+
+    /**
+     * derived property setters
+     */
+
+    model_internal function set isValid_der(value:Boolean) : void
+    {
+        var oldValue:Boolean = model_internal::_isValid;
+        if (oldValue !== value)
+        {
+            model_internal::_isValid = value;
+            _model.model_internal::fireChangeEvent("isValid", oldValue, model_internal::_isValid);
+        }
+    }
+
+    /**
+     * derived property getters
+     */
+
+    [Transient]
+    [Bindable(event="propertyChange")]
+    public function get _model() : _InstitutionalEntityEntityMetadata
+    {
+        return model_internal::_dminternal_model;
+    }
+
+    public function set _model(value : _InstitutionalEntityEntityMetadata) : void
+    {
+        var oldValue : _InstitutionalEntityEntityMetadata = model_internal::_dminternal_model;
+        if (oldValue !== value)
+        {
+            model_internal::_dminternal_model = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "_model", oldValue, model_internal::_dminternal_model));
+        }
+    }
+
+    /**
+     * methods
+     */
+
+
+    /**
+     *  services
+     */
+    private var _managingService:com.adobe.fiber.services.IFiberManagingService;
+
+    public function set managingService(managingService:com.adobe.fiber.services.IFiberManagingService):void
+    {
+        _managingService = managingService;
+    }
+
+    model_internal function set invalidConstraints_der(value:Array) : void
+    {
+        var oldValue:Array = model_internal::_invalidConstraints;
+        // avoid firing the event when old and new value are different empty arrays
+        if (oldValue !== value && (oldValue.length > 0 || value.length > 0))
+        {
+            model_internal::_invalidConstraints = value;
+            _model.model_internal::fireChangeEvent("invalidConstraints", oldValue, model_internal::_invalidConstraints);
+        }
+    }
+
+    model_internal function set validationFailureMessages_der(value:Array) : void
+    {
+        var oldValue:Array = model_internal::_validationFailureMessages;
+        // avoid firing the event when old and new value are different empty arrays
+        if (oldValue !== value && (oldValue.length > 0 || value.length > 0))
+        {
+            model_internal::_validationFailureMessages = value;
+            _model.model_internal::fireChangeEvent("validationFailureMessages", oldValue, model_internal::_validationFailureMessages);
+        }
+    }
+
+
+}
+
+}

@@ -62,8 +62,8 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     private var _internal_dealerPut : int;
     private var _internal_newSmallLot : int;
     private var _internal_volumn : int;
-    private var _internal_foreignerComment : String;
     private var _internal_change : Number;
+    private var _internal_foreignerComment : String;
     private var _internal_twseIndex : Number;
     private var _internal_stockLending : int;
     private var _internal_dealerCall : int;
@@ -76,8 +76,8 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     private var _internal_foreignerCall : int;
     private var _internal_topTenLotBuyTotal : int;
     private var _internal_totalSmallLot : int;
-    private var _internal_exchangeDate : Date;
     private var _internal_foreignerPut : int;
+    private var _internal_exchangeDate : Date;
     private var _internal_topTenLotSellTotal : int;
 
     private static var emptyArray:Array = new Array();
@@ -129,15 +129,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get foreignerComment() : String
-    {
-        return _internal_foreignerComment;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get change() : Number
     {
         return _internal_change;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get foreignerComment() : String
+    {
+        return _internal_foreignerComment;
     }
 
     [Bindable(event="propertyChange")]
@@ -213,15 +213,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get exchangeDate() : Date
-    {
-        return _internal_exchangeDate;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get foreignerPut() : int
     {
         return _internal_foreignerPut;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get exchangeDate() : Date
+    {
+        return _internal_exchangeDate;
     }
 
     [Bindable(event="propertyChange")]
@@ -278,16 +278,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set foreignerComment(value:String) : void
-    {
-        var oldValue:String = _internal_foreignerComment;
-        if (oldValue !== value)
-        {
-            _internal_foreignerComment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerComment", oldValue, _internal_foreignerComment));
-        }
-    }
-
     public function set change(value:Number) : void
     {
         var oldValue:Number = _internal_change;
@@ -295,6 +285,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_change = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
+        }
+    }
+
+    public function set foreignerComment(value:String) : void
+    {
+        var oldValue:String = _internal_foreignerComment;
+        if (oldValue !== value)
+        {
+            _internal_foreignerComment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerComment", oldValue, _internal_foreignerComment));
         }
     }
 
@@ -418,16 +418,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set exchangeDate(value:Date) : void
-    {
-        var oldValue:Date = _internal_exchangeDate;
-        if (oldValue !== value)
-        {
-            _internal_exchangeDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
-        }
-    }
-
     public function set foreignerPut(value:int) : void
     {
         var oldValue:int = _internal_foreignerPut;
@@ -435,6 +425,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_foreignerPut = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerPut", oldValue, _internal_foreignerPut));
+        }
+    }
+
+    public function set exchangeDate(value:Date) : void
+    {
+        var oldValue:Date = _internal_exchangeDate;
+        if (oldValue !== value)
+        {
+            _internal_exchangeDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 

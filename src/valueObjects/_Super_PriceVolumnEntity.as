@@ -60,8 +60,8 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      */
     private var _internal_averagePrice : Number;
     private var _internal_volumn : int;
-    private var _internal_trend : String;
     private var _internal_price : Number;
+    private var _internal_trend : String;
     private var _internal_averageVolumn : int;
     private var _internal_direction : String;
     private var _internal_change : Number;
@@ -107,15 +107,15 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get trend() : String
-    {
-        return _internal_trend;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get price() : Number
     {
         return _internal_price;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get trend() : String
+    {
+        return _internal_trend;
     }
 
     [Bindable(event="propertyChange")]
@@ -188,16 +188,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set trend(value:String) : void
-    {
-        var oldValue:String = _internal_trend;
-        if (oldValue !== value)
-        {
-            _internal_trend = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
-        }
-    }
-
     public function set price(value:Number) : void
     {
         var oldValue:Number = _internal_price;
@@ -205,6 +195,16 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         {
             _internal_price = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
+        }
+    }
+
+    public function set trend(value:String) : void
+    {
+        var oldValue:String = _internal_trend;
+        if (oldValue !== value)
+        {
+            _internal_trend = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
         }
     }
 
