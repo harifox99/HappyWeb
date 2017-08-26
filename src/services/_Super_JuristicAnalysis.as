@@ -12,6 +12,7 @@ import mx.rpc.AbstractOperation;
 import mx.rpc.AsyncToken;
 import mx.rpc.remoting.Operation;
 import mx.rpc.remoting.RemoteObject;
+import valueObjects.InstitutionalEntity;
 import valueObjects.JuristicDailyReport;
 import valueObjects.PriceVolumnEntity;
 import valueObjects.ThreeBigExchangeReport;
@@ -30,6 +31,7 @@ internal class _Super_JuristicAnalysis extends com.adobe.fiber.services.wrapper.
         _serviceControl = new mx.rpc.remoting.RemoteObject();
 
         // initialize RemoteClass alias for all entities returned by functions of this service
+        valueObjects.InstitutionalEntity._initRemoteClassAlias();
         valueObjects.JuristicDailyReport._initRemoteClassAlias();
         valueObjects.ThreeBigExchangeReport._initRemoteClassAlias();
         valueObjects.PriceVolumnEntity._initRemoteClassAlias();
@@ -40,7 +42,7 @@ internal class _Super_JuristicAnalysis extends com.adobe.fiber.services.wrapper.
         operation = new mx.rpc.remoting.Operation(null, "main");
         operations["main"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "getOrder");
-         operation.resultElementType = Object;
+         operation.resultElementType = valueObjects.InstitutionalEntity;
         operations["getOrder"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "getJuristicReport");
          operation.resultElementType = valueObjects.JuristicDailyReport;
@@ -100,10 +102,10 @@ internal class _Super_JuristicAnalysis extends com.adobe.fiber.services.wrapper.
       *
       * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
       */
-    public function getOrder(arg0:int, arg1:int, arg2:int, arg3:String) : mx.rpc.AsyncToken
+    public function getOrder(arg0:int, arg1:int, arg2:int, arg3:String, arg4:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getOrder");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3) ;
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3,arg4) ;
         return _internal_token;
     }
      
