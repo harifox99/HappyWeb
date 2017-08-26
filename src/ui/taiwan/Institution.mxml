@@ -113,9 +113,9 @@
 					headerI.headerText = "800張";
 					headerI.width = 80;
 					headerJ.headerText = "1000張";
-					headerJ.width = 80;
-					headerK.headerText = "股本";
-					headerK.width = 80;
+					headerJ.width = 90;
+					headerK.headerText = "股本(億)";
+					headerK.width = 90;
 					return;
 				}
 				if (infoList.length >= 7)
@@ -129,14 +129,14 @@
 					headerG.width = 140;
 					headerH.headerText = "連續買超";
 					headerH.width = 110;
-					headerI.headerText = "400張";
+					headerI.headerText = "400張(%)";
 					headerI.width = 80;
-					headerJ.headerText = "800張";
+					headerJ.headerText = "800張(%)";
 					headerJ.width = 80;
-					headerK.headerText = "1000張";
-					headerK.width = 80;
-					headerL.headerText = "股本";
-					headerL.width = 80;
+					headerK.headerText = "1000張(%)";
+					headerK.width = 90;
+					headerL.headerText = "股本(億)";
+					headerL.width = 90;
 					return;
 				}
 				if (infoList.length >= 10)
@@ -150,14 +150,14 @@
 					headerH.width = 140;
 					headerI.headerText = "連續買超";
 					headerI.width = 110;
-					headerJ.headerText = "400張";
+					headerJ.headerText = "400張(%)";
 					headerJ.width = 80;
-					headerK.headerText = "800張";
+					headerK.headerText = "800張(%)";
 					headerK.width = 80;
-					headerL.headerText = "1000張";
-					headerL.width = 80;
-					headerM.headerText = "股本";
-					headerM.width = 80;
+					headerL.headerText = "1000張(%)";
+					headerL.width = 90;
+					headerM.headerText = "股本(億)";
+					headerM.width = 90;
 					return;
 				}
 				if (infoList.length >= 22)
@@ -168,12 +168,12 @@
 					headerJ.width = 140;
 					headerK.headerText = "連續買超";
 					headerK.width = 110;
-					headerL.headerText = "400張";
+					headerL.headerText = "400張(%)";
 					headerL.width = 80;
-					headerM.headerText = "800張";
+					headerM.headerText = "800張(%)";
 					headerM.width = 80;
-					headerN.headerText = "1000張";
-					headerN.width = 80;
+					headerN.headerText = "1000張(%)";
+					headerN.width = 90;
 				}
 				else
 				{
@@ -181,14 +181,14 @@
 					headerI.width = 140;
 					headerJ.headerText = "連續買超";
 					headerJ.width = 110;
-					headerK.headerText = "400張";
+					headerK.headerText = "400張(%)";
 					headerK.width = 80;
-					headerL.headerText = "800張";
+					headerL.headerText = "800張(%)";
 					headerL.width = 80;
-					headerM.headerText = "1000張";
-					headerM.width = 80;
-					headerN.headerText = "股本";
-					headerN.width = 80;
+					headerM.headerText = "1000張(%)";
+					headerM.width = 90;
+					headerN.headerText = "股本(億)";
+					headerN.width = 90;
 					//headerN.visible = false;				
 					return;
 				}
@@ -227,7 +227,7 @@
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 	</mx:FormItem>
 	<mx:Spacer height="10"/>
-	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1050">
+	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1080">
 		<mx:columns>     
 			<mx:DataGridColumn dataField="a" id="headerA" headerText="" width="60"/>     
 			<mx:DataGridColumn dataField="b" id="headerB" headerText="" width="80"/>     
