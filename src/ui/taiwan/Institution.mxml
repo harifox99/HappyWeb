@@ -28,13 +28,14 @@
 			{
 				// TODO Auto-generated method stub
 				fullData = event.result as ArrayCollection;
-				listInstitutional = fullData.getItemAt(buyer.selectedIndex) as ArrayCollection;		
+				listInstitutional = fullData as ArrayCollection;		
 				this.convertData(listInstitutional);
 			}
 			
 			protected function button_clickHandler(event:MouseEvent):void
 			{
-				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), parseInt(this.displayList.text), this.date.text);
+				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), 
+					parseInt(this.displayList.text), this.date.text, this.buyer.selectedLabel);
 			}
 			
 			public function dataCompare(field:String):Function
