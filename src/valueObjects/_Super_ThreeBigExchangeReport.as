@@ -65,8 +65,8 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     private var _internal_stockBranch : int;
     private var _internal_capital : Number;
     private var _internal_stockID : String;
-    private var _internal_exchanger : String;
     private var _internal_exchangeDate : Date;
+    private var _internal_exchanger : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -135,15 +135,15 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get exchanger() : String
-    {
-        return _internal_exchanger;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get exchangeDate() : Date
     {
         return _internal_exchangeDate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get exchanger() : String
+    {
+        return _internal_exchanger;
     }
 
     public function clearAssociations() : void
@@ -224,16 +224,6 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
-    public function set exchanger(value:String) : void
-    {
-        var oldValue:String = _internal_exchanger;
-        if (oldValue !== value)
-        {
-            _internal_exchanger = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchanger", oldValue, _internal_exchanger));
-        }
-    }
-
     public function set exchangeDate(value:Date) : void
     {
         var oldValue:Date = _internal_exchangeDate;
@@ -241,6 +231,16 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         {
             _internal_exchangeDate = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
+        }
+    }
+
+    public function set exchanger(value:String) : void
+    {
+        var oldValue:String = _internal_exchanger;
+        if (oldValue !== value)
+        {
+            _internal_exchanger = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchanger", oldValue, _internal_exchanger));
         }
     }
 

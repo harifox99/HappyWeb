@@ -61,8 +61,9 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     private var _internal_eightHundred : Number;
     private var _internal_name : String;
     private var _internal_fourHundred : Number;
-    private var _internal_thousand : Number;
     private var _internal_comment : String;
+    private var _internal_thousand : Number;
+    private var _internal_capital : Number;
     private var _internal_stockID : String;
     private var _internal_info : ArrayCollection;
     private var _internal_consecutiveDays : String;
@@ -110,15 +111,21 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
+    public function get comment() : String
+    {
+        return _internal_comment;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get thousand() : Number
     {
         return _internal_thousand;
     }
 
     [Bindable(event="propertyChange")]
-    public function get comment() : String
+    public function get capital() : Number
     {
-        return _internal_comment;
+        return _internal_capital;
     }
 
     [Bindable(event="propertyChange")]
@@ -177,6 +184,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
+    public function set comment(value:String) : void
+    {
+        var oldValue:String = _internal_comment;
+        if (oldValue !== value)
+        {
+            _internal_comment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "comment", oldValue, _internal_comment));
+        }
+    }
+
     public function set thousand(value:Number) : void
     {
         var oldValue:Number = _internal_thousand;
@@ -187,13 +204,13 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set comment(value:String) : void
+    public function set capital(value:Number) : void
     {
-        var oldValue:String = _internal_comment;
-        if (oldValue !== value)
+        var oldValue:Number = _internal_capital;
+        if (isNaN(_internal_capital) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_comment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "comment", oldValue, _internal_comment));
+            _internal_capital = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "capital", oldValue, _internal_capital));
         }
     }
 
