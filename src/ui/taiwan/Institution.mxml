@@ -10,7 +10,7 @@
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
 			import mx.utils.ObjectUtil;
-			
+			import org.bear.util.Util;
 			import org.bear.entity.TableWrapper;
 			[Bindable]
 			public var institution:int;
@@ -200,6 +200,14 @@
 				buyer.selectedIndex = institution;
 			}
 			
+			private function doDownloadFile():void
+			{
+				var serverUrl:String = "http://220.135.163.10/FinanceService";
+				var url:String = serverUrl + "/download/excelExport.jsp";
+				var util:Util = new Util();
+				util.loadDGInExcel(this.table, url);			
+			}
+			
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -225,6 +233,10 @@
 		<mx:Label text="集保日期"/>
 		<mx:DateField id="date" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
+		<mx:Spacer width="10"/>
+		<mx:Button label="下載"
+				   icon="@Embed('/style/icon/icon_excel24.png')"
+				   click="doDownloadFile()"/>
 	</mx:FormItem>
 	<mx:Spacer height="10"/>
 	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1080">
