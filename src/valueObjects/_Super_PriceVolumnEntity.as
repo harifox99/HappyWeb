@@ -58,10 +58,10 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     /**
      * properties
      */
-    private var _internal_averagePrice : Number;
     private var _internal_volumn : int;
-    private var _internal_price : Number;
+    private var _internal_averagePrice : Number;
     private var _internal_trend : String;
+    private var _internal_price : Number;
     private var _internal_averageVolumn : int;
     private var _internal_change : Number;
     private var _internal_direction : String;
@@ -95,27 +95,27 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      */
 
     [Bindable(event="propertyChange")]
-    public function get averagePrice() : Number
-    {
-        return _internal_averagePrice;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get volumn() : int
     {
         return _internal_volumn;
     }
 
     [Bindable(event="propertyChange")]
-    public function get price() : Number
+    public function get averagePrice() : Number
     {
-        return _internal_price;
+        return _internal_averagePrice;
     }
 
     [Bindable(event="propertyChange")]
     public function get trend() : String
     {
         return _internal_trend;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get price() : Number
+    {
+        return _internal_price;
     }
 
     [Bindable(event="propertyChange")]
@@ -168,16 +168,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      * data/source property setters
      */
 
-    public function set averagePrice(value:Number) : void
-    {
-        var oldValue:Number = _internal_averagePrice;
-        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_averagePrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
-        }
-    }
-
     public function set volumn(value:int) : void
     {
         var oldValue:int = _internal_volumn;
@@ -188,13 +178,13 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set price(value:Number) : void
+    public function set averagePrice(value:Number) : void
     {
-        var oldValue:Number = _internal_price;
-        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_averagePrice;
+        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_price = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
+            _internal_averagePrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
         }
     }
 
@@ -205,6 +195,16 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         {
             _internal_trend = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
+        }
+    }
+
+    public function set price(value:Number) : void
+    {
+        var oldValue:Number = _internal_price;
+        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_price = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
         }
     }
 

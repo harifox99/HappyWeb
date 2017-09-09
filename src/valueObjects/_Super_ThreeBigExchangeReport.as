@@ -64,9 +64,9 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     private var _internal_quantity : int;
     private var _internal_stockBranch : int;
     private var _internal_capital : Number;
-    private var _internal_stockID : String;
-    private var _internal_exchangeDate : Date;
     private var _internal_exchanger : String;
+    private var _internal_exchangeDate : Date;
+    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -129,9 +129,9 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get stockID() : String
+    public function get exchanger() : String
     {
-        return _internal_stockID;
+        return _internal_exchanger;
     }
 
     [Bindable(event="propertyChange")]
@@ -141,9 +141,9 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get exchanger() : String
+    public function get stockID() : String
     {
-        return _internal_exchanger;
+        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -214,13 +214,13 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
-    public function set stockID(value:String) : void
+    public function set exchanger(value:String) : void
     {
-        var oldValue:String = _internal_stockID;
+        var oldValue:String = _internal_exchanger;
         if (oldValue !== value)
         {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+            _internal_exchanger = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchanger", oldValue, _internal_exchanger));
         }
     }
 
@@ -234,13 +234,13 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
-    public function set exchanger(value:String) : void
+    public function set stockID(value:String) : void
     {
-        var oldValue:String = _internal_exchanger;
+        var oldValue:String = _internal_stockID;
         if (oldValue !== value)
         {
-            _internal_exchanger = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchanger", oldValue, _internal_exchanger));
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

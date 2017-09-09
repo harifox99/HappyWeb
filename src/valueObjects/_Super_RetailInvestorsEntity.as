@@ -59,8 +59,8 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
      * properties
      */
     private var _internal_totalMtx : int;
-    private var _internal_institutionalMtx : int;
     private var _internal_twseIndex : Number;
+    private var _internal_institutionalMtx : int;
     private var _internal_axisDate : String;
     private var _internal_retailRate : Number;
     private var _internal_exchangeDate : Date;
@@ -96,15 +96,15 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get institutionalMtx() : int
-    {
-        return _internal_institutionalMtx;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get twseIndex() : Number
     {
         return _internal_twseIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get institutionalMtx() : int
+    {
+        return _internal_institutionalMtx;
     }
 
     [Bindable(event="propertyChange")]
@@ -143,16 +143,6 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
         }
     }
 
-    public function set institutionalMtx(value:int) : void
-    {
-        var oldValue:int = _internal_institutionalMtx;
-        if (oldValue !== value)
-        {
-            _internal_institutionalMtx = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "institutionalMtx", oldValue, _internal_institutionalMtx));
-        }
-    }
-
     public function set twseIndex(value:Number) : void
     {
         var oldValue:Number = _internal_twseIndex;
@@ -160,6 +150,16 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
         {
             _internal_twseIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseIndex", oldValue, _internal_twseIndex));
+        }
+    }
+
+    public function set institutionalMtx(value:int) : void
+    {
+        var oldValue:int = _internal_institutionalMtx;
+        if (oldValue !== value)
+        {
+            _internal_institutionalMtx = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "institutionalMtx", oldValue, _internal_institutionalMtx));
         }
     }
 

@@ -70,8 +70,8 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     private var _internal_dealerCall : int;
     private var _internal_topTenNextDiff : int;
     private var _internal_topTenLotSellMonth : int;
-    private var _internal_amount : Number;
     private var _internal_newLot : int;
+    private var _internal_amount : Number;
     private var _internal_topTenMonthDiff : int;
     private var _internal_foreignerCall : int;
     private var _internal_topTenLotBuyTotal : int;
@@ -177,15 +177,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get amount() : Number
-    {
-        return _internal_amount;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get newLot() : int
     {
         return _internal_newLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get amount() : Number
+    {
+        return _internal_amount;
     }
 
     [Bindable(event="propertyChange")]
@@ -358,16 +358,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set amount(value:Number) : void
-    {
-        var oldValue:Number = _internal_amount;
-        if (oldValue !== value)
-        {
-            _internal_amount = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
-        }
-    }
-
     public function set newLot(value:int) : void
     {
         var oldValue:int = _internal_newLot;
@@ -375,6 +365,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_newLot = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "newLot", oldValue, _internal_newLot));
+        }
+    }
+
+    public function set amount(value:Number) : void
+    {
+        var oldValue:Number = _internal_amount;
+        if (oldValue !== value)
+        {
+            _internal_amount = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
         }
     }
 

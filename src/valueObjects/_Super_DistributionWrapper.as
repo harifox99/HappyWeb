@@ -60,8 +60,8 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
      */
     private var _internal_yearMonth : String;
     private var _internal_manager : Number;
-    private var _internal_supervisors : Number;
     private var _internal_threeBig : Number;
+    private var _internal_supervisors : Number;
     private var _internal_mediumInvestor : Number;
     private var _internal_strongStockHolder : Number;
     private var _internal_retailInvestor : Number;
@@ -103,15 +103,15 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get supervisors() : Number
-    {
-        return _internal_supervisors;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get threeBig() : Number
     {
         return _internal_threeBig;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get supervisors() : Number
+    {
+        return _internal_supervisors;
     }
 
     [Bindable(event="propertyChange")]
@@ -172,16 +172,6 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set supervisors(value:Number) : void
-    {
-        var oldValue:Number = _internal_supervisors;
-        if (oldValue !== value)
-        {
-            _internal_supervisors = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "supervisors", oldValue, _internal_supervisors));
-        }
-    }
-
     public function set threeBig(value:Number) : void
     {
         var oldValue:Number = _internal_threeBig;
@@ -189,6 +179,16 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         {
             _internal_threeBig = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeBig", oldValue, _internal_threeBig));
+        }
+    }
+
+    public function set supervisors(value:Number) : void
+    {
+        var oldValue:Number = _internal_supervisors;
+        if (oldValue !== value)
+        {
+            _internal_supervisors = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "supervisors", oldValue, _internal_supervisors));
         }
     }
 

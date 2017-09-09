@@ -20,14 +20,14 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("yearMonth", "manager", "supervisors", "threeBig", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
+    model_internal static var allProperties:Array = new Array("yearMonth", "manager", "threeBig", "supervisors", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("yearMonth", "manager", "supervisors", "threeBig", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("yearMonth", "manager", "threeBig", "supervisors", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("yearMonth", "manager", "supervisors", "threeBig", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
+    model_internal static var dataProperties:Array = new Array("yearMonth", "manager", "threeBig", "supervisors", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("yearMonth", "manager", "supervisors", "threeBig", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
+    model_internal static var nonDerivedProperties:Array = new Array("yearMonth", "manager", "threeBig", "supervisors", "mediumInvestor", "strongStockHolder", "retailInvestor", "majorShareholders", "majorInvestor");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -49,8 +49,8 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["manager"] = new Array();
-            model_internal::dependentsOnMap["supervisors"] = new Array();
             model_internal::dependentsOnMap["threeBig"] = new Array();
+            model_internal::dependentsOnMap["supervisors"] = new Array();
             model_internal::dependentsOnMap["mediumInvestor"] = new Array();
             model_internal::dependentsOnMap["strongStockHolder"] = new Array();
             model_internal::dependentsOnMap["retailInvestor"] = new Array();
@@ -65,8 +65,8 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
         model_internal::propertyTypeMap = new Object();
         model_internal::propertyTypeMap["yearMonth"] = "String";
         model_internal::propertyTypeMap["manager"] = "Number";
-        model_internal::propertyTypeMap["supervisors"] = "Number";
         model_internal::propertyTypeMap["threeBig"] = "Number";
+        model_internal::propertyTypeMap["supervisors"] = "Number";
         model_internal::propertyTypeMap["mediumInvestor"] = "Number";
         model_internal::propertyTypeMap["strongStockHolder"] = "Number";
         model_internal::propertyTypeMap["retailInvestor"] = "Number";
@@ -313,13 +313,13 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSupervisorsAvailable():Boolean
+    public function get isThreeBigAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isThreeBigAvailable():Boolean
+    public function get isSupervisorsAvailable():Boolean
     {
         return true;
     }
@@ -377,13 +377,13 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get supervisorsStyle():com.adobe.fiber.styles.Style
+    public function get threeBigStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get threeBigStyle():com.adobe.fiber.styles.Style
+    public function get supervisorsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
