@@ -23,6 +23,15 @@
 				demandOperatingProfit.selectedIndex = 1;
 				demandGrossProfit.selectedIndex = 0;
 				demandEps.selectedIndex = 0;
+				var now:Date = new Date();
+				var sixMonthsAgo:Date = new Date(now.fullYear, 
+					now.month - 6,  
+					now.date, 
+					now.hours, 
+					now.minutes, 
+					now.seconds, 
+					now.milliseconds);				
+				compareDate.selectedDate = sixMonthsAgo;
 			}
 			protected function button_clickHandler(event:MouseEvent):void
 			{
@@ -34,7 +43,9 @@
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
 					demandGrossProfit.selectedItem.data, demandOperatingProfitRatio.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text), 
-					this.zeroRevenueGrowth.selected, this.zeroProfitGrowth.selected, dateString);
+					this.zeroRevenueGrowth.selected, this.zeroProfitGrowth.selected,
+					this.freeCashFlow.selected, this.operatingCashFlow.selected, this.nonOperating.selected, 
+					this.comparePrice.selected, parseInt(this.priceRate.text), dateString, compareDate.text);
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
 			{
@@ -147,21 +158,32 @@
 				<s:TextInput id="expectedGrossProfitRatio" maxChars="2" width="65" text="8"/>				
 				<mx:Spacer width="20"/>
 				<mx:Label text="請輸入期望營業利益率(%)"/>
-				<s:TextInput id="operatingProfitRatio" maxChars="6" width="65" text="5"/>
+				<s:TextInput id="operatingProfitRatio" maxChars="6" width="60" text="5"/>
 				<mx:Label text="請輸入期望本益比"/>
 				<s:TextInput id="expectedPe" maxChars="6" width="65" text="15"/>
-				<mx:Spacer width="10"/>
+				<mx:Spacer width="10"/>				
+			</mx:FormItem>
+			<mx:FormItem direction="horizontal" width="100%">
+				<mx:CheckBox id="zeroRevenueGrowth" label="過濾營收零成長標的" selected="false"/>
+				<mx:CheckBox id="zeroProfitGrowth" label="過濾利益零成長標的" selected="true"/>				
+			</mx:FormItem>			
+			<mx:FormItem direction="horizontal" width="100%">
+				<mx:CheckBox id="freeCashFlow" label="過去8季自由現金流總和 > 0" selected="true"/>
+				<mx:CheckBox id="operatingCashFlow" label="過去8季營運現金流，至少5季 > 0" selected="true"/>
+				<mx:CheckBox id="nonOperating" label="業外收入佔稅前淨利比，過去5年在+-20%之內" selected="true"/>				
+			</mx:FormItem>
+			<mx:FormItem direction="horizontal" width="100%">
+				<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true"/>
+				<s:TextInput id="priceRate" maxChars="2" width="65" text="25"/>	
+				<mx:Label text="本益比日期"/>
+				<mx:DateField id="peDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYY/MM/DD"/>
+				<mx:Label text="股價比較日期"/>
+				<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYY/MM/DD"/>				
 				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 				<mx:Spacer width="10"/>
 				<mx:Button label="下載"
 						   icon="@Embed('/style/icon/icon_excel24.png')"
 						   click="doDownloadFile()"/>
-			</mx:FormItem>
-			<mx:FormItem direction="horizontal" width="100%">
-				<mx:CheckBox id="zeroRevenueGrowth" label="過濾營收零成長標的" selected="false"/>
-				<mx:CheckBox id="zeroProfitGrowth" label="過濾利益零成長標的" selected="true"/>
-				<mx:Label text="本益比日期"/>
-				<mx:DateField id="peDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYY/MM/DD"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
 			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="100%" height="800">
@@ -181,7 +203,9 @@
 					<mx:DataGridColumn dataField="m" headerText=""/> 
 					<mx:DataGridColumn dataField="n" headerText=""/>  
 					<mx:DataGridColumn dataField="o" headerText=""/>
-					<mx:DataGridColumn dataField="p" headerText=""/>				
+					<mx:DataGridColumn dataField="p" headerText=""/>	
+					<mx:DataGridColumn dataField="q" headerText="" width="110"/>
+					<mx:DataGridColumn dataField="r" headerText="" width="110"/>
 				</mx:columns>   
 			</mx:DataGrid>
 		</mx:VBox>
