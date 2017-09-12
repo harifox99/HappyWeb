@@ -10,8 +10,9 @@
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
 			import mx.utils.ObjectUtil;
-			import org.bear.util.Util;
+			
 			import org.bear.entity.TableWrapper;
+			import org.bear.util.Util;
 			[Bindable]
 			public var institution:int;
 			[Bindable]
@@ -35,7 +36,8 @@
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), 
-					parseInt(this.displayList.text), this.date.text, this.buyer.selectedLabel);
+					parseInt(this.displayList.text), this.date.text, this.buyer.selectedLabel,
+					this.priceDate.text, parseFloat(this.capital.text), parseFloat(this.price.text));
 			}
 			
 			public function dataCompare(field:String):Function
@@ -65,6 +67,7 @@
 					var eightHundred:String = listData.getItemAt(i).eightHundred;	
 					var thousand:String = listData.getItemAt(i).thousand;	
 					var capital:Number = listData.getItemAt(i).capital;
+					var price:Number = listData.getItemAt(i).price;
 					listOrderData.addItem(stockID);
 					listOrderData.addItem(stockName);
 					//佔股本比
@@ -84,6 +87,7 @@
 					listOrderData.addItem(eightHundred);
 					listOrderData.addItem(thousand);
 					listOrderData.addItem(capital);
+					listOrderData.addItem(price);
 					if (i == 0)
 					{
 						this.displayHeader(infoList);
@@ -116,6 +120,8 @@
 					headerJ.width = 90;
 					headerK.headerText = "股本(億)";
 					headerK.width = 90;
+					headerL.headerText = "股價";
+					headerL.width = 90;
 					return;
 				}
 				if (infoList.length >= 7)
@@ -137,6 +143,8 @@
 					headerK.width = 90;
 					headerL.headerText = "股本(億)";
 					headerL.width = 90;
+					headerM.headerText = "股價";
+					headerM.width = 90;
 					return;
 				}
 				if (infoList.length >= 10)
@@ -158,6 +166,8 @@
 					headerL.width = 90;
 					headerM.headerText = "股本(億)";
 					headerM.width = 90;
+					headerN.headerText = "股價";
+					headerN.width = 90;
 					return;
 				}
 				if (infoList.length >= 22)
@@ -174,6 +184,10 @@
 					headerM.width = 80;
 					headerN.headerText = "1000張(%)";
 					headerN.width = 90;
+					headerO.headerText = "股本(億)";
+					headerO.width = 90;
+					headerP.headerText = "股價";
+					headerP.width = 90;
 				}
 				else
 				{
@@ -189,7 +203,9 @@
 					headerM.width = 90;
 					headerN.headerText = "股本(億)";
 					headerN.width = 90;
-					//headerN.visible = false;				
+					headerO.headerText = "股價";
+					headerO.width = 90;
+					headerP.visible = false;				
 					return;
 				}
 			}
@@ -219,10 +235,15 @@
 		<mx:Label text="統計天數"/>
 		<mx:TextInput id="days" width="30" text="10"/>
 		<mx:Label text="~以累積幾日排序"/>
-		<mx:TextInput id="accumulation" width="30" text="2"/>
+		<mx:TextInput id="accumulation" width="30" text="5"/>
 		<mx:Label text="~只顯示前"/>
 		<mx:TextInput id="displayList" width="30" text="60"/>
 		<mx:Label text="名的股票~"/>
+		<mx:Label text="股本小於"/>
+		<mx:TextInput id="capital" width="30" text="30"/>
+		<mx:Label text="億~"/>
+		<mx:Label text="股價小於"/>
+		<mx:TextInput id="price" width="45" text="100"/>
 		<mx:ComboBox id="buyer">
 			<mx:ArrayCollection>
 				<fx:Object label="外資" data="0"/>
@@ -230,8 +251,12 @@
 				<fx:Object label="兩大" data="2"/>
 			</mx:ArrayCollection>
 		</mx:ComboBox>
+	</mx:FormItem>
+	<mx:FormItem direction="horizontal" width="100%">
 		<mx:Label text="集保日期"/>
 		<mx:DateField id="date" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
+		<mx:Label text="股價日期"/>
+		<mx:DateField id="priceDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
 		<mx:Button label="下載"
@@ -239,7 +264,7 @@
 				   click="doDownloadFile()"/>
 	</mx:FormItem>
 	<mx:Spacer height="10"/>
-	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1080">
+	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1180">
 		<mx:columns>     
 			<mx:DataGridColumn dataField="a" id="headerA" headerText="" width="60"/>     
 			<mx:DataGridColumn dataField="b" id="headerB" headerText="" width="80"/>     
@@ -255,6 +280,8 @@
 			<mx:DataGridColumn dataField="l" id="headerL" headerText="" sortCompareFunction="dataCompare('l')"/>
 			<mx:DataGridColumn dataField="m" id="headerM" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="n" id="headerN" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="o" id="headerO" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="p" id="headerP" headerText="" width="80"/>
 		</mx:columns>   
 	</mx:DataGrid>
 </mx:VBox>
