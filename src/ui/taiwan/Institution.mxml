@@ -37,7 +37,7 @@
 			{
 				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), 
 					parseInt(this.displayList.text), this.date.text, this.buyer.selectedLabel,
-					this.priceDate.text, parseFloat(this.capital.text), parseFloat(this.price.text));
+					this.priceDate.text, parseFloat(this.capital.text), parseFloat(this.price.text), this.isSmallCapital.selected);
 			}
 			
 			public function dataCompare(field:String):Function
@@ -239,7 +239,9 @@
 		<mx:Label text="~只顯示前"/>
 		<mx:TextInput id="displayList" width="30" text="60"/>
 		<mx:Label text="名的股票~"/>
-		<mx:Label text="股本小於"/>
+		<mx:Label text="股本"/>
+		<mx:CheckBox id="isSmallCapital" selected="true"/>
+		<mx:Label text="小於"/>
 		<mx:TextInput id="capital" width="30" text="30"/>
 		<mx:Label text="億~"/>
 		<mx:Label text="股價小於"/>
