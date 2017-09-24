@@ -242,7 +242,7 @@
 		<mx:Label text="股本"/>
 		<mx:CheckBox id="isSmallCapital" selected="true"/>
 		<mx:Label text="小於"/>
-		<mx:TextInput id="capital" width="30" text="30"/>
+		<mx:TextInput id="capital" width="45" text="30"/>
 		<mx:Label text="億~"/>
 		<mx:Label text="股價小於"/>
 		<mx:TextInput id="price" width="45" text="100"/>
