@@ -76,6 +76,7 @@
 				<s:GridColumn dataField="twseIndex" headerText="收盤指數" width="100"/>
 				<s:GridColumn dataField="change" headerText="漲跌幅" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 				<s:GridColumn dataField="stockLending" headerText="借券餘額" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
+				<s:GridColumn dataField="t50r" headerText="T50反" width="100" itemRenderer="org.bear.util.CellColorRenderer"/>
 			</s:ArrayList>
 		</s:columns>
 	</s:DataGrid>
