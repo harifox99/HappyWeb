@@ -68,8 +68,8 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     private var _internal_seasons : String;
     private var _internal_beginningCash : int;
     private var _internal_freeCashFlow : int;
-    private var _internal_endingCash : int;
     private var _internal_year : String;
+    private var _internal_endingCash : int;
     private var _internal_incomeSummary : int;
     private var _internal_stockID : String;
 
@@ -158,15 +158,15 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get endingCash() : int
-    {
-        return _internal_endingCash;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get endingCash() : int
+    {
+        return _internal_endingCash;
     }
 
     [Bindable(event="propertyChange")]
@@ -289,16 +289,6 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set endingCash(value:int) : void
-    {
-        var oldValue:int = _internal_endingCash;
-        if (oldValue !== value)
-        {
-            _internal_endingCash = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "endingCash", oldValue, _internal_endingCash));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -306,6 +296,16 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set endingCash(value:int) : void
+    {
+        var oldValue:int = _internal_endingCash;
+        if (oldValue !== value)
+        {
+            _internal_endingCash = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "endingCash", oldValue, _internal_endingCash));
         }
     }
 

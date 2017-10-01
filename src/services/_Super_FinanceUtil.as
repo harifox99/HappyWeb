@@ -39,8 +39,8 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
         // initialize RemoteClass alias for all entities returned by functions of this service
         valueObjects.RiskMapWrapper._initRemoteClassAlias();
         valueObjects.EarningPowerWrapper._initRemoteClassAlias();
-        valueObjects.CashFlowsWrapper._initRemoteClassAlias();
         valueObjects.NonOperatingAnalysisWrapper._initRemoteClassAlias();
+        valueObjects.CashFlowsWrapper._initRemoteClassAlias();
         valueObjects.PerShareWrapper._initRemoteClassAlias();
         valueObjects.ShortTermLiquidityWrapper._initRemoteClassAlias();
         valueObjects.LongTermInvestmentWrapper._initRemoteClassAlias();
@@ -58,12 +58,12 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
         operation = new mx.rpc.remoting.Operation(null, "getEarningPowerByYear");
          operation.resultElementType = valueObjects.EarningPowerWrapper;
         operations["getEarningPowerByYear"] = operation;
-        operation = new mx.rpc.remoting.Operation(null, "getCashFlowByYear");
-         operation.resultElementType = valueObjects.CashFlowsWrapper;
-        operations["getCashFlowByYear"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "getNonOperatingAnalysisBySeason");
          operation.resultElementType = valueObjects.NonOperatingAnalysisWrapper;
         operations["getNonOperatingAnalysisBySeason"] = operation;
+        operation = new mx.rpc.remoting.Operation(null, "getCashFlowByYear");
+         operation.resultElementType = valueObjects.CashFlowsWrapper;
+        operations["getCashFlowByYear"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "getEarningPowerBySeason");
          operation.resultElementType = valueObjects.EarningPowerWrapper;
         operations["getEarningPowerBySeason"] = operation;
@@ -166,24 +166,6 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     }
      
     /**
-      * This method is a generated wrapper used to call the 'getCashFlowByYear' operation. It returns an mx.rpc.AsyncToken whose 
-      * result property will be populated with the result of the operation when the server response is received. 
-      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
-      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
-      *
-      * @see mx.rpc.AsyncToken
-      * @see mx.rpc.CallResponder 
-      *
-      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
-      */
-    public function getCashFlowByYear(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
-    {
-        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getCashFlowByYear");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
-        return _internal_token;
-    }
-     
-    /**
       * This method is a generated wrapper used to call the 'getNonOperatingAnalysisBySeason' operation. It returns an mx.rpc.AsyncToken whose 
       * result property will be populated with the result of the operation when the server response is received. 
       * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
@@ -197,6 +179,24 @@ internal class _Super_FinanceUtil extends com.adobe.fiber.services.wrapper.Remot
     public function getNonOperatingAnalysisBySeason(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getNonOperatingAnalysisBySeason");
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
+        return _internal_token;
+    }
+     
+    /**
+      * This method is a generated wrapper used to call the 'getCashFlowByYear' operation. It returns an mx.rpc.AsyncToken whose 
+      * result property will be populated with the result of the operation when the server response is received. 
+      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
+      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
+      *
+      * @see mx.rpc.AsyncToken
+      * @see mx.rpc.CallResponder 
+      *
+      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
+      */
+    public function getCashFlowByYear(arg0:String, arg1:String, arg2:String) : mx.rpc.AsyncToken
+    {
+        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getCashFlowByYear");
 		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2) ;
         return _internal_token;
     }

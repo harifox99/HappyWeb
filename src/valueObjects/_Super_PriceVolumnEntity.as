@@ -60,11 +60,11 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      */
     private var _internal_averagePrice : Number;
     private var _internal_volumn : int;
-    private var _internal_price : Number;
     private var _internal_trend : String;
+    private var _internal_price : Number;
     private var _internal_averageVolumn : int;
-    private var _internal_direction : String;
     private var _internal_change : Number;
+    private var _internal_direction : String;
     private var _internal_policy : String;
     private var _internal_volumnComment : String;
     private var _internal_priceComment : String;
@@ -107,15 +107,15 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get price() : Number
-    {
-        return _internal_price;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get trend() : String
     {
         return _internal_trend;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get price() : Number
+    {
+        return _internal_price;
     }
 
     [Bindable(event="propertyChange")]
@@ -125,15 +125,15 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get direction() : String
-    {
-        return _internal_direction;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get change() : Number
     {
         return _internal_change;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get direction() : String
+    {
+        return _internal_direction;
     }
 
     [Bindable(event="propertyChange")]
@@ -188,16 +188,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set price(value:Number) : void
-    {
-        var oldValue:Number = _internal_price;
-        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_price = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
-        }
-    }
-
     public function set trend(value:String) : void
     {
         var oldValue:String = _internal_trend;
@@ -205,6 +195,16 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         {
             _internal_trend = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
+        }
+    }
+
+    public function set price(value:Number) : void
+    {
+        var oldValue:Number = _internal_price;
+        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_price = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
         }
     }
 
@@ -218,16 +218,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set direction(value:String) : void
-    {
-        var oldValue:String = _internal_direction;
-        if (oldValue !== value)
-        {
-            _internal_direction = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "direction", oldValue, _internal_direction));
-        }
-    }
-
     public function set change(value:Number) : void
     {
         var oldValue:Number = _internal_change;
@@ -235,6 +225,16 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         {
             _internal_change = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
+        }
+    }
+
+    public function set direction(value:String) : void
+    {
+        var oldValue:String = _internal_direction;
+        if (oldValue !== value)
+        {
+            _internal_direction = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "direction", oldValue, _internal_direction));
         }
     }
 
