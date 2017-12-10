@@ -10,7 +10,6 @@
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
 			import mx.utils.ObjectUtil;
-			
 			import org.bear.entity.TableWrapper;
 			import org.bear.util.Util;
 			[Bindable]
@@ -37,7 +36,8 @@
 			{
 				response.token = this.juristicAnalysis.getOrder(parseInt(this.days.text), parseInt(this.accumulation.text), 
 					parseInt(this.displayList.text), this.date.text, this.buyer.selectedLabel,
-					this.priceDate.text, parseFloat(this.capital.text), parseFloat(this.price.text), this.isSmallCapital.selected);
+					this.priceDate.text, parseFloat(this.capital.text), parseFloat(this.price.text), this.isSmallCapital.selected,
+					parseInt(this.priceRate.text), this.compareDate.text);
 			}
 			
 			public function dataCompare(field:String):Function
@@ -214,6 +214,15 @@
 			{
 				// TODO Auto-generated method stub
 				buyer.selectedIndex = institution;
+				var now:Date = new Date();
+				var daysAgo:Date = new Date(now.fullYear, 
+					now.month - 1,  
+					now.date, 
+					now.hours, 
+					now.minutes, 
+					now.seconds, 
+					now.milliseconds);				
+				compareDate.selectedDate = daysAgo;
 			}
 			
 			private function doDownloadFile():void
@@ -259,6 +268,10 @@
 		<mx:DateField id="date" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
 		<mx:Label text="股價日期"/>
 		<mx:DateField id="priceDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
+		<mx:Label text="股價比較日期"/>
+		<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYYMMDD"/>
+		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true" mouseEnabled="false"/>
+		<s:TextInput id="priceRate" maxChars="2" width="65" text="10"/>	
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
 		<mx:Button label="下載"
