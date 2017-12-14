@@ -49,7 +49,7 @@
 				totalRetail.selectedIndex = 4;
 				selectedRetail.selectedIndex = 1;
 				totalMajorShareholder.selectedIndex = 2;
-				selectedMajorShareholder.selectedIndex = 1;
+				selectedMajorShareholder.selectedIndex = 0;
 			}
 			
 		]]>
