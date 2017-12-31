@@ -48,7 +48,7 @@
 				// TODO Auto-generated method stub
 				totalRetail.selectedIndex = 4;
 				selectedRetail.selectedIndex = 1;
-				totalMajorShareholder.selectedIndex = 2;
+				//totalMajorShareholder.selectedIndex = 2;
 				selectedMajorShareholder.selectedIndex = 0;
 			}
 			
@@ -122,6 +122,7 @@
 			<mx:Label text="月中，有"/>
 			<mx:ComboBox id="selectedMajorShareholder">
 				<mx:ArrayCollection>
+					<fx:Object label="3" data="4"/>
 					<fx:Object label="4" data="4"/>
 					<fx:Object label="5" data="5"/>
 					<fx:Object label="6" data="6"/>
