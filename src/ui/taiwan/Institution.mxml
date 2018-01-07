@@ -257,7 +257,7 @@
 		<mx:TextInput id="capital" width="45" text="30"/>
 		<mx:Label text="億~"/>
 		<mx:Label text="股價小於"/>
-		<mx:TextInput id="price" width="45" text="100"/>
+		<mx:TextInput id="price" width="45" text="200"/>
 		<mx:ComboBox id="buyer">
 			<mx:ArrayCollection>
 				<fx:Object label="外資" data="0"/>
@@ -274,7 +274,7 @@
 		<mx:Label text="股價比較日期"/>
 		<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYYMMDD"/>
 		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true" mouseEnabled="false"/>
-		<s:TextInput id="priceRate" maxChars="2" width="65" text="10"/>	
+		<s:TextInput id="priceRate" maxChars="2" width="65" text="15"/>	
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
 		<mx:Button label="下載"
@@ -282,7 +282,7 @@
 				   click="doDownloadFile()"/>
 	</mx:FormItem>
 	<mx:Spacer height="10"/>
-	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1180">
+	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1250">
 		<mx:columns>     
 			<mx:DataGridColumn dataField="a" id="headerA" headerText="" width="60"/>     
 			<mx:DataGridColumn dataField="b" id="headerB" headerText="" width="80"/>     
