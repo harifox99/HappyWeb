@@ -21,14 +21,14 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("eightHundred", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
+    model_internal static var allProperties:Array = new Array("eightHundred", "rank", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("eightHundred", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("eightHundred", "rank", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("eightHundred", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
+    model_internal static var dataProperties:Array = new Array("eightHundred", "rank", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("eightHundred", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
+    model_internal static var nonDerivedProperties:Array = new Array("eightHundred", "rank", "price", "name", "fourHundred", "comment", "thousand", "capital", "stockID", "consecutiveDays", "info");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array("info");
     model_internal static var collectionBaseMap:Object;
@@ -49,6 +49,7 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
             // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["eightHundred"] = new Array();
+            model_internal::dependentsOnMap["rank"] = new Array();
             model_internal::dependentsOnMap["price"] = new Array();
             model_internal::dependentsOnMap["name"] = new Array();
             model_internal::dependentsOnMap["fourHundred"] = new Array();
@@ -67,6 +68,7 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
         // Property type Map
         model_internal::propertyTypeMap = new Object();
         model_internal::propertyTypeMap["eightHundred"] = "Number";
+        model_internal::propertyTypeMap["rank"] = "int";
         model_internal::propertyTypeMap["price"] = "Number";
         model_internal::propertyTypeMap["name"] = "String";
         model_internal::propertyTypeMap["fourHundred"] = "Number";
@@ -311,6 +313,12 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isRankAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isPriceAvailable():Boolean
     {
         return true;
@@ -376,6 +384,12 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
 
     [Bindable(event="propertyChange")]   
     public function get eightHundredStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get rankStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -64,8 +64,8 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     private var _internal_per : Number;
     private var _internal_seasons : String;
     private var _internal_pbr : Number;
-    private var _internal_peterLynchResult : Number;
     private var _internal_year : String;
+    private var _internal_peterLynchResult : Number;
     private var _internal_earningsGrowthRate : Number;
     private var _internal_stockID : String;
 
@@ -130,15 +130,15 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get peterLynchResult() : Number
-    {
-        return _internal_peterLynchResult;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get peterLynchResult() : Number
+    {
+        return _internal_peterLynchResult;
     }
 
     [Bindable(event="propertyChange")]
@@ -221,16 +221,6 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set peterLynchResult(value:Number) : void
-    {
-        var oldValue:Number = _internal_peterLynchResult;
-        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_peterLynchResult = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -238,6 +228,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set peterLynchResult(value:Number) : void
+    {
+        var oldValue:Number = _internal_peterLynchResult;
+        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_peterLynchResult = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
         }
     }
 

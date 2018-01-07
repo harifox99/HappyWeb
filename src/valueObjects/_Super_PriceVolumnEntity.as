@@ -58,8 +58,8 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     /**
      * properties
      */
-    private var _internal_averagePrice : Number;
     private var _internal_volumn : int;
+    private var _internal_averagePrice : Number;
     private var _internal_trend : String;
     private var _internal_price : Number;
     private var _internal_averageVolumn : int;
@@ -95,15 +95,15 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      */
 
     [Bindable(event="propertyChange")]
-    public function get averagePrice() : Number
-    {
-        return _internal_averagePrice;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get volumn() : int
     {
         return _internal_volumn;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get averagePrice() : Number
+    {
+        return _internal_averagePrice;
     }
 
     [Bindable(event="propertyChange")]
@@ -168,16 +168,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      * data/source property setters
      */
 
-    public function set averagePrice(value:Number) : void
-    {
-        var oldValue:Number = _internal_averagePrice;
-        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_averagePrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
-        }
-    }
-
     public function set volumn(value:int) : void
     {
         var oldValue:int = _internal_volumn;
@@ -185,6 +175,16 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         {
             _internal_volumn = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "volumn", oldValue, _internal_volumn));
+        }
+    }
+
+    public function set averagePrice(value:Number) : void
+    {
+        var oldValue:Number = _internal_averagePrice;
+        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_averagePrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
         }
     }
 

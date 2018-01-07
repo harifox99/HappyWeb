@@ -59,6 +59,7 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
      * properties
      */
     private var _internal_eightHundred : Number;
+    private var _internal_rank : int;
     private var _internal_price : Number;
     private var _internal_name : String;
     private var _internal_fourHundred : Number;
@@ -97,6 +98,12 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     public function get eightHundred() : Number
     {
         return _internal_eightHundred;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get rank() : int
+    {
+        return _internal_rank;
     }
 
     [Bindable(event="propertyChange")]
@@ -168,6 +175,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         {
             _internal_eightHundred = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "eightHundred", oldValue, _internal_eightHundred));
+        }
+    }
+
+    public function set rank(value:int) : void
+    {
+        var oldValue:int = _internal_rank;
+        if (oldValue !== value)
+        {
+            _internal_rank = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "rank", oldValue, _internal_rank));
         }
     }
 

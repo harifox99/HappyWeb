@@ -63,10 +63,10 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     private var _internal_spHigh : String;
     private var _internal_date : String;
     private var _internal_production : String;
-    private var _internal_pmi : String;
     private var _internal_yearMonth : Date;
-    private var _internal_inventories : String;
+    private var _internal_pmi : String;
     private var _internal_spOpen : String;
+    private var _internal_inventories : String;
     private var _internal_spLow : String;
     private var _internal_spClose : String;
     private var _internal_year : String;
@@ -126,27 +126,27 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get pmi() : String
-    {
-        return _internal_pmi;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get yearMonth() : Date
     {
         return _internal_yearMonth;
     }
 
     [Bindable(event="propertyChange")]
-    public function get inventories() : String
+    public function get pmi() : String
     {
-        return _internal_inventories;
+        return _internal_pmi;
     }
 
     [Bindable(event="propertyChange")]
     public function get spOpen() : String
     {
         return _internal_spOpen;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get inventories() : String
+    {
+        return _internal_inventories;
     }
 
     [Bindable(event="propertyChange")]
@@ -237,16 +237,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set pmi(value:String) : void
-    {
-        var oldValue:String = _internal_pmi;
-        if (oldValue !== value)
-        {
-            _internal_pmi = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
-        }
-    }
-
     public function set yearMonth(value:Date) : void
     {
         var oldValue:Date = _internal_yearMonth;
@@ -257,13 +247,13 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set inventories(value:String) : void
+    public function set pmi(value:String) : void
     {
-        var oldValue:String = _internal_inventories;
+        var oldValue:String = _internal_pmi;
         if (oldValue !== value)
         {
-            _internal_inventories = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventories", oldValue, _internal_inventories));
+            _internal_pmi = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
         }
     }
 
@@ -274,6 +264,16 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_spOpen = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spOpen", oldValue, _internal_spOpen));
+        }
+    }
+
+    public function set inventories(value:String) : void
+    {
+        var oldValue:String = _internal_inventories;
+        if (oldValue !== value)
+        {
+            _internal_inventories = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventories", oldValue, _internal_inventories));
         }
     }
 
