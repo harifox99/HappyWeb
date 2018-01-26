@@ -6,6 +6,8 @@
 	<fx:Script>
 		<![CDATA[
 			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.util.*;
 			[Bindable]
 			private var listData:ArrayCollection;
 			protected function juristicAnalysis_activateHandler(event:Event):void
@@ -32,6 +34,14 @@
 				listData = event.result as ArrayCollection;
 			}
 			
+			private function doDownloadFile():void
+			{
+				var serverUrl:String = "http://220.135.163.10/FinanceService";
+				var url:String = serverUrl + "/download/excelExport.jsp";
+				var util:DownloadUtil = new DownloadUtil();
+				util.loadDGInExcel(this.table, url);			
+			}
+			
 		]]>
 	</fx:Script>
 	
@@ -55,9 +65,12 @@
 				</mx:ArrayCollection>
 			</mx:ComboBox>
 			<s:Button label="送出" click="button_clickHandler(event)"/>
+			<s:Button label="下載"
+					   icon="@Embed('/style/icon/icon_excel24.png')"
+					   click="doDownloadFile()"/>
 		</mx:HBox>
 		
-		<s:DataGrid dataProvider="{this.listData}" width="1500" height="800">
+		<s:DataGrid id="table" dataProvider="{this.listData}" width="1500" height="800">
 			<s:columns>
 				<s:ArrayList>
 					<s:GridColumn dataField="exchangeDate" headerText="交易日期" labelFunction="dateFormat" width="100"/>
