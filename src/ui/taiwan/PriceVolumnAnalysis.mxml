@@ -62,6 +62,9 @@
 					<fx:Object label="20" data="20"/>
 					<fx:Object label="25" data="25"/>
 					<fx:Object label="30" data="30"/>
+					<fx:Object label="60" data="60"/>
+					<fx:Object label="100" data="100"/>
+					<fx:Object label="264" data="264"/>
 				</mx:ArrayCollection>
 			</mx:ComboBox>
 			<s:Button label="送出" click="button_clickHandler(event)"/>
