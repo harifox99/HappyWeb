@@ -20,14 +20,14 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "year", "peterLynchResult", "earningsGrowthRate", "stockID");
+    model_internal static var allProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "year", "peterLynchResult", "earningsGrowthRate", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "year", "peterLynchResult", "earningsGrowthRate", "stockID");
+    model_internal static var dataProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "year", "peterLynchResult", "earningsGrowthRate", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("grahamResult", "cashDiv", "price", "per", "seasons", "pbr", "peterLynchResult", "year", "earningsGrowthRate", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -53,8 +53,8 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
             model_internal::dependentsOnMap["per"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["pbr"] = new Array();
-            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["peterLynchResult"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["earningsGrowthRate"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
 
@@ -70,8 +70,8 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
         model_internal::propertyTypeMap["per"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["pbr"] = "Number";
-        model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["peterLynchResult"] = "Number";
+        model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["earningsGrowthRate"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
 
@@ -339,13 +339,13 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
+    public function get isPeterLynchResultAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPeterLynchResultAvailable():Boolean
+    public function get isYearAvailable():Boolean
     {
         return true;
     }
@@ -409,13 +409,13 @@ internal class _PeterLynchWrapperEntityMetadata extends com.adobe.fiber.valueobj
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
+    public function get peterLynchResultStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get peterLynchResultStyle():com.adobe.fiber.styles.Style
+    public function get yearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

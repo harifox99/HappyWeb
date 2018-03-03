@@ -67,8 +67,8 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     private var _internal_thousand : Number;
     private var _internal_capital : Number;
     private var _internal_stockID : String;
-    private var _internal_consecutiveDays : String;
     private var _internal_info : ArrayCollection;
+    private var _internal_consecutiveDays : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -149,15 +149,15 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get consecutiveDays() : String
-    {
-        return _internal_consecutiveDays;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get info() : ArrayCollection
     {
         return _internal_info;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get consecutiveDays() : String
+    {
+        return _internal_consecutiveDays;
     }
 
     public function clearAssociations() : void
@@ -258,16 +258,6 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set consecutiveDays(value:String) : void
-    {
-        var oldValue:String = _internal_consecutiveDays;
-        if (oldValue !== value)
-        {
-            _internal_consecutiveDays = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutiveDays", oldValue, _internal_consecutiveDays));
-        }
-    }
-
     public function set info(value:*) : void
     {
         var oldValue:ArrayCollection = _internal_info;
@@ -290,6 +280,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
                 throw new Error("value of info must be a collection");
             }
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "info", oldValue, _internal_info));
+        }
+    }
+
+    public function set consecutiveDays(value:String) : void
+    {
+        var oldValue:String = _internal_consecutiveDays;
+        if (oldValue !== value)
+        {
+            _internal_consecutiveDays = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutiveDays", oldValue, _internal_consecutiveDays));
         }
     }
 

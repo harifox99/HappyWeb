@@ -20,14 +20,14 @@ internal class _RevenueIncreaseWrapperEntityMetadata extends com.adobe.fiber.val
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "yearMonth", "turnoverRatio", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
+    model_internal static var allProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "turnoverRatio", "yearMonth", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "yearMonth", "turnoverRatio", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "turnoverRatio", "yearMonth", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "yearMonth", "turnoverRatio", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
+    model_internal static var dataProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "turnoverRatio", "yearMonth", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "yearMonth", "turnoverRatio", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
+    model_internal static var nonDerivedProperties:Array = new Array("highIndex", "lowIndex", "momRevenue", "turnoverRatio", "yearMonth", "openIndex", "closeIndex", "yoyRevenue", "accumulation", "accumulationOneYear");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -50,8 +50,8 @@ internal class _RevenueIncreaseWrapperEntityMetadata extends com.adobe.fiber.val
             model_internal::dependentsOnMap["highIndex"] = new Array();
             model_internal::dependentsOnMap["lowIndex"] = new Array();
             model_internal::dependentsOnMap["momRevenue"] = new Array();
-            model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["turnoverRatio"] = new Array();
+            model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["openIndex"] = new Array();
             model_internal::dependentsOnMap["closeIndex"] = new Array();
             model_internal::dependentsOnMap["yoyRevenue"] = new Array();
@@ -67,8 +67,8 @@ internal class _RevenueIncreaseWrapperEntityMetadata extends com.adobe.fiber.val
         model_internal::propertyTypeMap["highIndex"] = "String";
         model_internal::propertyTypeMap["lowIndex"] = "String";
         model_internal::propertyTypeMap["momRevenue"] = "Number";
-        model_internal::propertyTypeMap["yearMonth"] = "String";
         model_internal::propertyTypeMap["turnoverRatio"] = "Number";
+        model_internal::propertyTypeMap["yearMonth"] = "String";
         model_internal::propertyTypeMap["openIndex"] = "String";
         model_internal::propertyTypeMap["closeIndex"] = "String";
         model_internal::propertyTypeMap["yoyRevenue"] = "Number";
@@ -321,13 +321,13 @@ internal class _RevenueIncreaseWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]
-    public function get isYearMonthAvailable():Boolean
+    public function get isTurnoverRatioAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isTurnoverRatioAvailable():Boolean
+    public function get isYearMonthAvailable():Boolean
     {
         return true;
     }
@@ -391,13 +391,13 @@ internal class _RevenueIncreaseWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]   
-    public function get yearMonthStyle():com.adobe.fiber.styles.Style
+    public function get turnoverRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get turnoverRatioStyle():com.adobe.fiber.styles.Style
+    public function get yearMonthStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

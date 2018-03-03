@@ -59,8 +59,8 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
      * properties
      */
     private var _internal_yearMonth : String;
-    private var _internal_manager : Number;
     private var _internal_threeBig : Number;
+    private var _internal_manager : Number;
     private var _internal_supervisors : Number;
     private var _internal_mediumInvestor : Number;
     private var _internal_strongStockHolder : Number;
@@ -97,15 +97,15 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get manager() : Number
-    {
-        return _internal_manager;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get threeBig() : Number
     {
         return _internal_threeBig;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get manager() : Number
+    {
+        return _internal_manager;
     }
 
     [Bindable(event="propertyChange")]
@@ -162,16 +162,6 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set manager(value:Number) : void
-    {
-        var oldValue:Number = _internal_manager;
-        if (oldValue !== value)
-        {
-            _internal_manager = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "manager", oldValue, _internal_manager));
-        }
-    }
-
     public function set threeBig(value:Number) : void
     {
         var oldValue:Number = _internal_threeBig;
@@ -179,6 +169,16 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         {
             _internal_threeBig = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeBig", oldValue, _internal_threeBig));
+        }
+    }
+
+    public function set manager(value:Number) : void
+    {
+        var oldValue:Number = _internal_manager;
+        if (oldValue !== value)
+        {
+            _internal_manager = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "manager", oldValue, _internal_manager));
         }
     }
 

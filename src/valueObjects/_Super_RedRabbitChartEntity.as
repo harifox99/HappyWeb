@@ -61,11 +61,11 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
     private var _internal_fiveYearsAgo : int;
     private var _internal_beforeLastYear : int;
     private var _internal_lastYear : int;
-    private var _internal_month : String;
     private var _internal_latestYear : int;
+    private var _internal_month : String;
     private var _internal_year : String;
-    private var _internal_threeYearsAgo : int;
     private var _internal_fourYearsAgo : int;
+    private var _internal_threeYearsAgo : int;
 
     private static var emptyArray:Array = new Array();
 
@@ -108,15 +108,15 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
     }
 
     [Bindable(event="propertyChange")]
-    public function get month() : String
-    {
-        return _internal_month;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get latestYear() : int
     {
         return _internal_latestYear;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get month() : String
+    {
+        return _internal_month;
     }
 
     [Bindable(event="propertyChange")]
@@ -126,15 +126,15 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
     }
 
     [Bindable(event="propertyChange")]
-    public function get threeYearsAgo() : int
-    {
-        return _internal_threeYearsAgo;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get fourYearsAgo() : int
     {
         return _internal_fourYearsAgo;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get threeYearsAgo() : int
+    {
+        return _internal_threeYearsAgo;
     }
 
     public function clearAssociations() : void
@@ -175,16 +175,6 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
         }
     }
 
-    public function set month(value:String) : void
-    {
-        var oldValue:String = _internal_month;
-        if (oldValue !== value)
-        {
-            _internal_month = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "month", oldValue, _internal_month));
-        }
-    }
-
     public function set latestYear(value:int) : void
     {
         var oldValue:int = _internal_latestYear;
@@ -192,6 +182,16 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
         {
             _internal_latestYear = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "latestYear", oldValue, _internal_latestYear));
+        }
+    }
+
+    public function set month(value:String) : void
+    {
+        var oldValue:String = _internal_month;
+        if (oldValue !== value)
+        {
+            _internal_month = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "month", oldValue, _internal_month));
         }
     }
 
@@ -205,16 +205,6 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
         }
     }
 
-    public function set threeYearsAgo(value:int) : void
-    {
-        var oldValue:int = _internal_threeYearsAgo;
-        if (oldValue !== value)
-        {
-            _internal_threeYearsAgo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeYearsAgo", oldValue, _internal_threeYearsAgo));
-        }
-    }
-
     public function set fourYearsAgo(value:int) : void
     {
         var oldValue:int = _internal_fourYearsAgo;
@@ -222,6 +212,16 @@ public class _Super_RedRabbitChartEntity extends flash.events.EventDispatcher im
         {
             _internal_fourYearsAgo = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourYearsAgo", oldValue, _internal_fourYearsAgo));
+        }
+    }
+
+    public function set threeYearsAgo(value:int) : void
+    {
+        var oldValue:int = _internal_threeYearsAgo;
+        if (oldValue !== value)
+        {
+            _internal_threeYearsAgo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeYearsAgo", oldValue, _internal_threeYearsAgo));
         }
     }
 

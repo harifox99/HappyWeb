@@ -61,8 +61,8 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     private var _internal_highIndex : String;
     private var _internal_lowIndex : String;
     private var _internal_momRevenue : Number;
-    private var _internal_yearMonth : String;
     private var _internal_turnoverRatio : Number;
+    private var _internal_yearMonth : String;
     private var _internal_openIndex : String;
     private var _internal_closeIndex : String;
     private var _internal_yoyRevenue : Number;
@@ -112,15 +112,15 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get yearMonth() : String
-    {
-        return _internal_yearMonth;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get turnoverRatio() : Number
     {
         return _internal_turnoverRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get yearMonth() : String
+    {
+        return _internal_yearMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -191,16 +191,6 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set yearMonth(value:String) : void
-    {
-        var oldValue:String = _internal_yearMonth;
-        if (oldValue !== value)
-        {
-            _internal_yearMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
-        }
-    }
-
     public function set turnoverRatio(value:Number) : void
     {
         var oldValue:Number = _internal_turnoverRatio;
@@ -208,6 +198,16 @@ public class _Super_RevenueIncreaseWrapper extends flash.events.EventDispatcher 
         {
             _internal_turnoverRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "turnoverRatio", oldValue, _internal_turnoverRatio));
+        }
+    }
+
+    public function set yearMonth(value:String) : void
+    {
+        var oldValue:String = _internal_yearMonth;
+        if (oldValue !== value)
+        {
+            _internal_yearMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "yearMonth", oldValue, _internal_yearMonth));
         }
     }
 

@@ -63,8 +63,8 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     private var _internal_averageCollctionPeriod : Number;
     private var _internal_seasons : String;
     private var _internal_receivableTurnover : Number;
-    private var _internal_year : String;
     private var _internal_ccc : Number;
+    private var _internal_year : String;
     private var _internal_inventoryDays : Number;
     private var _internal_accountsPayableTurnover : Number;
     private var _internal_stockID : String;
@@ -124,15 +124,15 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
     }
 
     [Bindable(event="propertyChange")]
-    public function get year() : String
-    {
-        return _internal_year;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get ccc() : Number
     {
         return _internal_ccc;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
     }
 
     [Bindable(event="propertyChange")]
@@ -211,16 +211,6 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         }
     }
 
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
-        }
-    }
-
     public function set ccc(value:Number) : void
     {
         var oldValue:Number = _internal_ccc;
@@ -228,6 +218,16 @@ public class _Super_CashConversionCycleWrapper extends flash.events.EventDispatc
         {
             _internal_ccc = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "ccc", oldValue, _internal_ccc));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
         }
     }
 

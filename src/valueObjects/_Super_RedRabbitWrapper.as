@@ -62,12 +62,12 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     private var _internal_consecutive3MYoyGrow : int;
     private var _internal_consecutive3MAccumuYoyGrow : int;
     private var _internal_consecutive3MRevenueGrow : int;
-    private var _internal_sixYearHighYoy : int;
     private var _internal_sixYearLowYoy : int;
+    private var _internal_sixYearHighYoy : int;
     private var _internal_oneYearHigh : int;
     private var _internal_sixYearHigh : int;
-    private var _internal_momGrow : int;
     private var _internal_sixYearHighYoyLastMonth : int;
+    private var _internal_momGrow : int;
     private var _internal_sixYearAccumulationYoyHigh : int;
     private var _internal_stockID : String;
     private var _internal_monthSize : int;
@@ -120,15 +120,15 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get sixYearHighYoy() : int
-    {
-        return _internal_sixYearHighYoy;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get sixYearLowYoy() : int
     {
         return _internal_sixYearLowYoy;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get sixYearHighYoy() : int
+    {
+        return _internal_sixYearHighYoy;
     }
 
     [Bindable(event="propertyChange")]
@@ -144,15 +144,15 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
-    public function get momGrow() : int
-    {
-        return _internal_momGrow;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get sixYearHighYoyLastMonth() : int
     {
         return _internal_sixYearHighYoyLastMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get momGrow() : int
+    {
+        return _internal_momGrow;
     }
 
     [Bindable(event="propertyChange")]
@@ -227,16 +227,6 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set sixYearHighYoy(value:int) : void
-    {
-        var oldValue:int = _internal_sixYearHighYoy;
-        if (oldValue !== value)
-        {
-            _internal_sixYearHighYoy = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoy", oldValue, _internal_sixYearHighYoy));
-        }
-    }
-
     public function set sixYearLowYoy(value:int) : void
     {
         var oldValue:int = _internal_sixYearLowYoy;
@@ -244,6 +234,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_sixYearLowYoy = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearLowYoy", oldValue, _internal_sixYearLowYoy));
+        }
+    }
+
+    public function set sixYearHighYoy(value:int) : void
+    {
+        var oldValue:int = _internal_sixYearHighYoy;
+        if (oldValue !== value)
+        {
+            _internal_sixYearHighYoy = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoy", oldValue, _internal_sixYearHighYoy));
         }
     }
 
@@ -267,16 +267,6 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set momGrow(value:int) : void
-    {
-        var oldValue:int = _internal_momGrow;
-        if (oldValue !== value)
-        {
-            _internal_momGrow = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momGrow", oldValue, _internal_momGrow));
-        }
-    }
-
     public function set sixYearHighYoyLastMonth(value:int) : void
     {
         var oldValue:int = _internal_sixYearHighYoyLastMonth;
@@ -284,6 +274,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_sixYearHighYoyLastMonth = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "sixYearHighYoyLastMonth", oldValue, _internal_sixYearHighYoyLastMonth));
+        }
+    }
+
+    public function set momGrow(value:int) : void
+    {
+        var oldValue:int = _internal_momGrow;
+        if (oldValue !== value)
+        {
+            _internal_momGrow = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "momGrow", oldValue, _internal_momGrow));
         }
     }
 
