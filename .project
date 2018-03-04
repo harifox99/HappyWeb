@@ -19,7 +19,7 @@
 		<link>
 			<name>bin-debug</name>
 			<type>2</type>
-			<location>D:/SpringWorkspace/FinanceService/WebContent/HappyWeb-debug</location>
+			<location>D:/SpringWorkspace/FinanceService/WebContent/HappyWeb</location>
 		</link>
 	</linkedResources>
 </projectDescription>
