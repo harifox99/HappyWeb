@@ -304,14 +304,16 @@
 						<node label="林區/葛拉漢評價法"/>
 						<node label="連續年度ROE期望分析"/>
 						<node label="綜合選股法"/>
+						<node label="紅兔選股法"/>						
+					</class>	
+					<class label="每日籌碼分析">
 						<node label="台股風向球"/>
 						<node label="個股法人籌碼分析"/>	
 						<node label="十大個股法人進出"/>	
 						<node label="台股價量分析"/>	
-						<node label="紅兔選股法"/>
 						<node label="散戶指標"/>	
-					</class>	
-					<class label="機構投資人">
+					</class>
+					<class label="機構投資人籌碼">
 						<node label="外資買超佔股本比"/>
 						<node label="投信買超佔股本比"/>
 						<node label="兩大買超佔股本比"/>
@@ -325,7 +327,7 @@
 						<node label="查詢未結案交易日誌"/>
 						<node label="查詢已結案交易日誌"/>
 					</class>	
-					<class label="籌碼分析">
+					<class label="股權籌碼分析">
 						<node label="八大股權分配"/>
 					</class>
 				</system>
