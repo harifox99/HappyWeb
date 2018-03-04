@@ -252,7 +252,7 @@
 		<!-- Place non-visual elements (e.g., services, value objects) here -->		
 		<fx:XMLList id="treeData">
 			<root>
-				<system label="財務分析交易系統">
+				<system label="籌碼分析系統">
 					<class label="每日籌碼分析">
 						<node label="台股風向球"/>
 						<node label="個股法人籌碼分析"/>	
