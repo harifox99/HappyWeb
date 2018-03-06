@@ -6,9 +6,12 @@
 		 ">
 	<fx:Script>
 		<![CDATA[
-			import mx.collections.*;
+			import mx.collections.ArrayCollection;
+			import mx.collections.ArrayList;
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
+			
+			import org.bear.constant.ConstVar;
 			import org.bear.entity.TableWrapper;
 			import org.bear.util.Util;
 			[Bindable]
@@ -76,7 +79,7 @@
 			
 			private function doDownloadFile():void
 			{
-				var serverUrl:String = "http://220.135.163.10/FinanceService";
+				var serverUrl:String = ConstVar.serverUrl;
 				var url:String = serverUrl + "/download/excelExport.jsp";
 				var util:Util = new Util();
 				util.loadDGInExcel(this.table, url);			
