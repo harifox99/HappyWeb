@@ -215,11 +215,11 @@
 				{
 					functionViewStack.selectedIndex = 48; 
 				}
-				else if (leaf == "歷年同期營收比較圖")
+				else if (leaf == "紅兔兔同期營收比較圖")
 				{
 					functionViewStack.selectedIndex = 49; 
 				}
-				else if (leaf == "紅兔選股法")
+				else if (leaf == "紅兔兔選股法")
 				{
 					functionViewStack.selectedIndex = 50; 
 				}
@@ -269,6 +269,10 @@
 						<node label="交易賺錢時的正面結局與負面結局"/>
 						<node label="虧損的處理原則"/>
 					</class>	
+					<class label="紅兔兔選股分析">
+						<node label="紅兔兔同期營收比較圖"/>
+						<node label="紅兔兔選股法"/>
+					</class>
 					<class label="股權籌碼分析">
 						<node label="八大股權分配"/>
 					</class>
