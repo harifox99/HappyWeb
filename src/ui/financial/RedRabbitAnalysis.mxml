@@ -50,7 +50,7 @@
 				selectedRetail.selectedIndex = 1;
 				//totalMajorShareholder.selectedIndex = 2;
 				selectedMajorShareholder.selectedIndex = 0;
-				textArea.text = "連2個月營收創五年同期新高，而且散戶賣，大戶買";
+				textArea.text = "連2個月營收創五年同期新高，散戶賣，大戶買，且最近一季營業利益為正";
 			}
 			
 		]]>
