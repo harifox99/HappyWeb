@@ -24,6 +24,11 @@ package org.bear.entity
 		private var _s:String;
 		private var _t:String;
 		private var _u:String;
+		private var _v:String;
+		private var _w:String;
+		private var _x:String;
+		private var _y:String;
+		private var _z:String;
 		/*
 		public function TableWrapper()
 		public function TableWrapper(a:String, b:String, c:String, 
@@ -83,6 +88,16 @@ package org.bear.entity
 				this._t = arrayList.getItemAt(19).toString();
 			if (arrayList.length > 20)
 				this._u = arrayList.getItemAt(20).toString();
+			if (arrayList.length > 21)
+				this._v = arrayList.getItemAt(21).toString();
+			if (arrayList.length > 22)
+				this._w = arrayList.getItemAt(22).toString();
+			if (arrayList.length > 23)
+				this._x = arrayList.getItemAt(23).toString();
+			if (arrayList.length > 24)
+				this._y = arrayList.getItemAt(24).toString();
+			if (arrayList.length > 25)
+				this._z = arrayList.getItemAt(25).toString();
 		}
 		public function set a(value:String):void {
 			_a = value;
@@ -209,6 +224,36 @@ package org.bear.entity
 		}
 		public function get u():String {
 			return _u;
+		}
+		public function set v(value:String):void {
+			_v = value;
+		}
+		public function get v():String {
+			return _v;
+		}
+		public function set w(value:String):void {
+			_w = value;
+		}
+		public function get w():String {
+			return _w;
+		}
+		public function set x(value:String):void {
+			_x = value;
+		}
+		public function get x():String {
+			return _x;
+		}
+		public function set y(value:String):void {
+			_y = value;
+		}
+		public function get y():String {
+			return _y;
+		}
+		public function set z(value:String):void {
+			_z = value;
+		}
+		public function get z():String {
+			return _z;
 		}
 	}
 }
