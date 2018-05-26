@@ -192,7 +192,7 @@
 					headerN.width = 90;
 					headerO.headerText = "股價";
 					headerO.width = 90;
-					headerP.headerText = "排名";	
+					headerP.headerText = "量排名";	
 					headerP.width = 90;
 					headerQ.headerText = "外資比";
 					headerQ.width = 90;
@@ -227,7 +227,7 @@
 					headerM.width = 90;
 					headerN.headerText = "股價";
 					headerN.width = 90;
-					headerO.headerText = "排名";	
+					headerO.headerText = "量排名";	
 					headerO.width = 90;
 					headerP.headerText = "外資比";
 					headerP.width = 90;
@@ -331,10 +331,10 @@
 			<mx:DataGridColumn dataField="j" id="headerJ" headerText="" sortCompareFunction="dataCompare('j')"/>
 			<mx:DataGridColumn dataField="k" id="headerK" headerText="" sortCompareFunction="dataCompare('k')"/>
 			<mx:DataGridColumn dataField="l" id="headerL" headerText="" sortCompareFunction="dataCompare('l')"/>
-			<mx:DataGridColumn dataField="m" id="headerM" headerText="" width="80"/>
-			<mx:DataGridColumn dataField="n" id="headerN" headerText="" width="80"/>
-			<mx:DataGridColumn dataField="o" id="headerO" headerText="" width="80"/>
-			<mx:DataGridColumn dataField="p" id="headerP" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="m" id="headerM" headerText="" sortCompareFunction="dataCompare('m')" width="80"/>
+			<mx:DataGridColumn dataField="n" id="headerN" headerText="" sortCompareFunction="dataCompare('n')" width="80"/>
+			<mx:DataGridColumn dataField="o" id="headerO" headerText="" sortCompareFunction="dataCompare('o')" width="80"/>
+			<mx:DataGridColumn dataField="p" id="headerP" headerText="" sortCompareFunction="dataCompare('p')" width="80"/>
 			<mx:DataGridColumn dataField="q" id="headerQ" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="r" id="headerR" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="s" id="headerS" headerText="" width="80"/>
