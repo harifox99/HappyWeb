@@ -20,14 +20,14 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("fourMonthAgo", "enabled", "latestMonth", "stockName", "threeMonthAgo", "lastMonth", "capital", "pe", "stockType", "fiveMonthAgo", "beforeLastMonth", "stockBranch", "stockID");
+    model_internal static var allProperties:Array = new Array("latestMonth", "capital", "stockType", "stockBranch", "lastMonth", "enabled", "stockName", "pe", "beforeLastMonth", "threeMonthAgo", "stockID", "fiveMonthAgo", "fourMonthAgo");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("fourMonthAgo", "enabled", "latestMonth", "stockName", "threeMonthAgo", "lastMonth", "capital", "pe", "stockType", "fiveMonthAgo", "beforeLastMonth", "stockBranch", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("latestMonth", "capital", "stockType", "stockBranch", "lastMonth", "enabled", "stockName", "pe", "beforeLastMonth", "threeMonthAgo", "stockID", "fiveMonthAgo", "fourMonthAgo");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("fourMonthAgo", "enabled", "latestMonth", "stockName", "threeMonthAgo", "lastMonth", "capital", "pe", "stockType", "fiveMonthAgo", "beforeLastMonth", "stockBranch", "stockID");
+    model_internal static var dataProperties:Array = new Array("latestMonth", "capital", "stockType", "stockBranch", "lastMonth", "enabled", "stockName", "pe", "beforeLastMonth", "threeMonthAgo", "stockID", "fiveMonthAgo", "fourMonthAgo");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("fourMonthAgo", "enabled", "latestMonth", "stockName", "threeMonthAgo", "lastMonth", "capital", "pe", "stockType", "fiveMonthAgo", "beforeLastMonth", "stockBranch", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("latestMonth", "capital", "stockType", "stockBranch", "lastMonth", "enabled", "stockName", "pe", "beforeLastMonth", "threeMonthAgo", "stockID", "fiveMonthAgo", "fourMonthAgo");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,19 +47,19 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["fourMonthAgo"] = new Array();
-            model_internal::dependentsOnMap["enabled"] = new Array();
             model_internal::dependentsOnMap["latestMonth"] = new Array();
-            model_internal::dependentsOnMap["stockName"] = new Array();
-            model_internal::dependentsOnMap["threeMonthAgo"] = new Array();
-            model_internal::dependentsOnMap["lastMonth"] = new Array();
             model_internal::dependentsOnMap["capital"] = new Array();
-            model_internal::dependentsOnMap["pe"] = new Array();
             model_internal::dependentsOnMap["stockType"] = new Array();
-            model_internal::dependentsOnMap["fiveMonthAgo"] = new Array();
-            model_internal::dependentsOnMap["beforeLastMonth"] = new Array();
             model_internal::dependentsOnMap["stockBranch"] = new Array();
+            model_internal::dependentsOnMap["lastMonth"] = new Array();
+            model_internal::dependentsOnMap["enabled"] = new Array();
+            model_internal::dependentsOnMap["stockName"] = new Array();
+            model_internal::dependentsOnMap["pe"] = new Array();
+            model_internal::dependentsOnMap["beforeLastMonth"] = new Array();
+            model_internal::dependentsOnMap["threeMonthAgo"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
+            model_internal::dependentsOnMap["fiveMonthAgo"] = new Array();
+            model_internal::dependentsOnMap["fourMonthAgo"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -67,19 +67,19 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["fourMonthAgo"] = "Number";
-        model_internal::propertyTypeMap["enabled"] = "int";
         model_internal::propertyTypeMap["latestMonth"] = "Number";
-        model_internal::propertyTypeMap["stockName"] = "String";
-        model_internal::propertyTypeMap["threeMonthAgo"] = "Number";
-        model_internal::propertyTypeMap["lastMonth"] = "Number";
         model_internal::propertyTypeMap["capital"] = "Number";
-        model_internal::propertyTypeMap["pe"] = "Number";
         model_internal::propertyTypeMap["stockType"] = "int";
-        model_internal::propertyTypeMap["fiveMonthAgo"] = "Number";
-        model_internal::propertyTypeMap["beforeLastMonth"] = "Number";
         model_internal::propertyTypeMap["stockBranch"] = "int";
+        model_internal::propertyTypeMap["lastMonth"] = "Number";
+        model_internal::propertyTypeMap["enabled"] = "int";
+        model_internal::propertyTypeMap["stockName"] = "String";
+        model_internal::propertyTypeMap["pe"] = "Number";
+        model_internal::propertyTypeMap["beforeLastMonth"] = "Number";
+        model_internal::propertyTypeMap["threeMonthAgo"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
+        model_internal::propertyTypeMap["fiveMonthAgo"] = "Number";
+        model_internal::propertyTypeMap["fourMonthAgo"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -309,37 +309,7 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isFourMonthAgoAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isEnabledAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isLatestMonthAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isStockNameAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isThreeMonthAgoAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isLastMonthAvailable():Boolean
     {
         return true;
     }
@@ -351,25 +321,7 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPeAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isStockTypeAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isFiveMonthAgoAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isBeforeLastMonthAvailable():Boolean
     {
         return true;
     }
@@ -381,7 +333,55 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
+    public function get isLastMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isEnabledAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockNameAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isPeAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isBeforeLastMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isThreeMonthAgoAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isStockIDAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isFiveMonthAgoAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isFourMonthAgoAvailable():Boolean
     {
         return true;
     }
@@ -397,37 +397,7 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get fourMonthAgoStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get enabledStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get latestMonthStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get stockNameStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get threeMonthAgoStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get lastMonthStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -439,25 +409,7 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get peStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get stockTypeStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get fiveMonthAgoStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get beforeLastMonthStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -469,7 +421,55 @@ internal class _RedRabbitStockWrapperEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
+    public function get lastMonthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get enabledStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockNameStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get peStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get beforeLastMonthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get threeMonthAgoStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get fiveMonthAgoStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get fourMonthAgoStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

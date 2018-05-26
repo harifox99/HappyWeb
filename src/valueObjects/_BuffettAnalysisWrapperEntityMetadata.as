@@ -20,14 +20,14 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("reasonablePrice", "lowerBound", "reinvestmentRate", "price", "seasons", "pbr", "nav", "year", "upperBound", "roe", "stockID");
+    model_internal static var allProperties:Array = new Array("pbr", "nav", "reasonablePrice", "seasons", "year", "upperBound", "price", "stockID", "roe", "lowerBound", "reinvestmentRate");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("reasonablePrice", "lowerBound", "reinvestmentRate", "price", "seasons", "pbr", "nav", "year", "upperBound", "roe", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("pbr", "nav", "reasonablePrice", "seasons", "year", "upperBound", "price", "stockID", "roe", "lowerBound", "reinvestmentRate");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("reasonablePrice", "lowerBound", "reinvestmentRate", "price", "seasons", "pbr", "nav", "year", "upperBound", "roe", "stockID");
+    model_internal static var dataProperties:Array = new Array("pbr", "nav", "reasonablePrice", "seasons", "year", "upperBound", "price", "stockID", "roe", "lowerBound", "reinvestmentRate");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("reasonablePrice", "lowerBound", "reinvestmentRate", "price", "seasons", "pbr", "nav", "year", "upperBound", "roe", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("pbr", "nav", "reasonablePrice", "seasons", "year", "upperBound", "price", "stockID", "roe", "lowerBound", "reinvestmentRate");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,17 +47,17 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["reasonablePrice"] = new Array();
-            model_internal::dependentsOnMap["lowerBound"] = new Array();
-            model_internal::dependentsOnMap["reinvestmentRate"] = new Array();
-            model_internal::dependentsOnMap["price"] = new Array();
-            model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["pbr"] = new Array();
             model_internal::dependentsOnMap["nav"] = new Array();
+            model_internal::dependentsOnMap["reasonablePrice"] = new Array();
+            model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["upperBound"] = new Array();
-            model_internal::dependentsOnMap["roe"] = new Array();
+            model_internal::dependentsOnMap["price"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
+            model_internal::dependentsOnMap["roe"] = new Array();
+            model_internal::dependentsOnMap["lowerBound"] = new Array();
+            model_internal::dependentsOnMap["reinvestmentRate"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -65,17 +65,17 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["reasonablePrice"] = "Number";
-        model_internal::propertyTypeMap["lowerBound"] = "Number";
-        model_internal::propertyTypeMap["reinvestmentRate"] = "Number";
-        model_internal::propertyTypeMap["price"] = "Number";
-        model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["pbr"] = "Number";
         model_internal::propertyTypeMap["nav"] = "Number";
+        model_internal::propertyTypeMap["reasonablePrice"] = "Number";
+        model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["upperBound"] = "Number";
-        model_internal::propertyTypeMap["roe"] = "Number";
+        model_internal::propertyTypeMap["price"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
+        model_internal::propertyTypeMap["roe"] = "Number";
+        model_internal::propertyTypeMap["lowerBound"] = "Number";
+        model_internal::propertyTypeMap["reinvestmentRate"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -305,36 +305,6 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]
-    public function get isReasonablePriceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isLowerBoundAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isReinvestmentRateAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isPriceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isSeasonsAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isPbrAvailable():Boolean
     {
         return true;
@@ -342,6 +312,18 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
 
     [Bindable(event="propertyChange")]
     public function get isNavAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isReasonablePriceAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSeasonsAvailable():Boolean
     {
         return true;
     }
@@ -359,13 +341,31 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]
-    public function get isRoeAvailable():Boolean
+    public function get isPriceAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isStockIDAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isRoeAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isLowerBoundAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isReinvestmentRateAvailable():Boolean
     {
         return true;
     }
@@ -381,36 +381,6 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]   
-    public function get reasonablePriceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get lowerBoundStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get reinvestmentRateStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get priceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get seasonsStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get pbrStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -418,6 +388,18 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
 
     [Bindable(event="propertyChange")]   
     public function get navStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get reasonablePriceStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get seasonsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -435,13 +417,31 @@ internal class _BuffettAnalysisWrapperEntityMetadata extends com.adobe.fiber.val
     }
 
     [Bindable(event="propertyChange")]   
-    public function get roeStyle():com.adobe.fiber.styles.Style
+    public function get priceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get roeStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get lowerBoundStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get reinvestmentRateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -60,9 +60,9 @@ public class _Super_LongTermInvestmentWrapper extends flash.events.EventDispatch
      */
     private var _internal_seasons : String;
     private var _internal_year : String;
+    private var _internal_stockID : String;
     private var _internal_longTermTotalAssetRatio : Number;
     private var _internal_longTermCapitalRatio : Number;
-    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -101,6 +101,12 @@ public class _Super_LongTermInvestmentWrapper extends flash.events.EventDispatch
     }
 
     [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get longTermTotalAssetRatio() : Number
     {
         return _internal_longTermTotalAssetRatio;
@@ -110,12 +116,6 @@ public class _Super_LongTermInvestmentWrapper extends flash.events.EventDispatch
     public function get longTermCapitalRatio() : Number
     {
         return _internal_longTermCapitalRatio;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -146,6 +146,16 @@ public class _Super_LongTermInvestmentWrapper extends flash.events.EventDispatch
         }
     }
 
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
     public function set longTermTotalAssetRatio(value:Number) : void
     {
         var oldValue:Number = _internal_longTermTotalAssetRatio;
@@ -163,16 +173,6 @@ public class _Super_LongTermInvestmentWrapper extends flash.events.EventDispatch
         {
             _internal_longTermCapitalRatio = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "longTermCapitalRatio", oldValue, _internal_longTermCapitalRatio));
-        }
-    }
-
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

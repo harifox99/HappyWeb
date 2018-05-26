@@ -58,8 +58,8 @@ public class _Super_CommonJournalMetaWrapper extends flash.events.EventDispatche
     /**
      * properties
      */
-    private var _internal_id : int;
     private var _internal_name : String;
+    private var _internal_id : int;
 
     private static var emptyArray:Array = new Array();
 
@@ -84,15 +84,15 @@ public class _Super_CommonJournalMetaWrapper extends flash.events.EventDispatche
      */
 
     [Bindable(event="propertyChange")]
-    public function get id() : int
-    {
-        return _internal_id;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get name() : String
     {
         return _internal_name;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get id() : int
+    {
+        return _internal_id;
     }
 
     public function clearAssociations() : void
@@ -103,16 +103,6 @@ public class _Super_CommonJournalMetaWrapper extends flash.events.EventDispatche
      * data/source property setters
      */
 
-    public function set id(value:int) : void
-    {
-        var oldValue:int = _internal_id;
-        if (oldValue !== value)
-        {
-            _internal_id = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "id", oldValue, _internal_id));
-        }
-    }
-
     public function set name(value:String) : void
     {
         var oldValue:String = _internal_name;
@@ -120,6 +110,16 @@ public class _Super_CommonJournalMetaWrapper extends flash.events.EventDispatche
         {
             _internal_name = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "name", oldValue, _internal_name));
+        }
+    }
+
+    public function set id(value:int) : void
+    {
+        var oldValue:int = _internal_id;
+        if (oldValue !== value)
+        {
+            _internal_id = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "id", oldValue, _internal_id));
         }
     }
 

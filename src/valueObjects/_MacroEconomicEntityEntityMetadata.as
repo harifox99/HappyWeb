@@ -20,14 +20,14 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("stockMoneyIndex", "twseClose", "exportOrder", "generalIndex", "inventoryIndex", "pbRatio", "lightSignal", "overworkTime", "twseHigh", "generalIndexYoy", "demandDeposits", "m1bEnd", "sixMonthLeadIndex", "year", "semiIndex", "stockMoneyNumber", "nonTrendIndex", "m2Average", "twseLow", "confidence", "stockValue", "m2End", "stockMoneyYoY", "twseOpen", "yearMonth", "m1bTotalEnd", "m1bAverage", "month", "stockMoneyMoM");
+    model_internal static var allProperties:Array = new Array("generalIndex", "semiIndex", "year", "m1bTotalEnd", "stockMoneyYoY", "stockMoneyNumber", "m2Average", "stockValue", "stockMoneyMoM", "lightSignal", "m1bAverage", "twseLow", "inventoryIndex", "m1bEnd", "stockMoneyIndex", "pbRatio", "m2End", "overworkTime", "yearMonth", "confidence", "nonTrendIndex", "twseHigh", "month", "twseClose", "sixMonthLeadIndex", "exportOrder", "generalIndexYoy", "demandDeposits", "twseOpen");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("stockMoneyIndex", "twseClose", "exportOrder", "generalIndex", "inventoryIndex", "pbRatio", "lightSignal", "overworkTime", "twseHigh", "generalIndexYoy", "demandDeposits", "m1bEnd", "sixMonthLeadIndex", "year", "semiIndex", "stockMoneyNumber", "nonTrendIndex", "m2Average", "twseLow", "confidence", "stockValue", "m2End", "stockMoneyYoY", "twseOpen", "yearMonth", "m1bTotalEnd", "m1bAverage", "month", "stockMoneyMoM");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("generalIndex", "semiIndex", "year", "m1bTotalEnd", "stockMoneyYoY", "stockMoneyNumber", "m2Average", "stockValue", "stockMoneyMoM", "lightSignal", "m1bAverage", "twseLow", "inventoryIndex", "m1bEnd", "stockMoneyIndex", "pbRatio", "m2End", "overworkTime", "yearMonth", "confidence", "nonTrendIndex", "twseHigh", "month", "twseClose", "sixMonthLeadIndex", "exportOrder", "generalIndexYoy", "demandDeposits", "twseOpen");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("stockMoneyIndex", "twseClose", "exportOrder", "generalIndex", "inventoryIndex", "pbRatio", "lightSignal", "overworkTime", "twseHigh", "generalIndexYoy", "demandDeposits", "m1bEnd", "sixMonthLeadIndex", "year", "semiIndex", "stockMoneyNumber", "nonTrendIndex", "m2Average", "twseLow", "confidence", "stockValue", "m2End", "stockMoneyYoY", "twseOpen", "yearMonth", "m1bTotalEnd", "m1bAverage", "month", "stockMoneyMoM");
+    model_internal static var dataProperties:Array = new Array("generalIndex", "semiIndex", "year", "m1bTotalEnd", "stockMoneyYoY", "stockMoneyNumber", "m2Average", "stockValue", "stockMoneyMoM", "lightSignal", "m1bAverage", "twseLow", "inventoryIndex", "m1bEnd", "stockMoneyIndex", "pbRatio", "m2End", "overworkTime", "yearMonth", "confidence", "nonTrendIndex", "twseHigh", "month", "twseClose", "sixMonthLeadIndex", "exportOrder", "generalIndexYoy", "demandDeposits", "twseOpen");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("stockMoneyIndex", "twseClose", "exportOrder", "generalIndex", "inventoryIndex", "pbRatio", "lightSignal", "overworkTime", "twseHigh", "generalIndexYoy", "demandDeposits", "m1bEnd", "sixMonthLeadIndex", "year", "semiIndex", "stockMoneyNumber", "nonTrendIndex", "m2Average", "twseLow", "confidence", "stockValue", "m2End", "stockMoneyYoY", "twseOpen", "yearMonth", "m1bTotalEnd", "m1bAverage", "month", "stockMoneyMoM");
+    model_internal static var nonDerivedProperties:Array = new Array("generalIndex", "semiIndex", "year", "m1bTotalEnd", "stockMoneyYoY", "stockMoneyNumber", "m2Average", "stockValue", "stockMoneyMoM", "lightSignal", "m1bAverage", "twseLow", "inventoryIndex", "m1bEnd", "stockMoneyIndex", "pbRatio", "m2End", "overworkTime", "yearMonth", "confidence", "nonTrendIndex", "twseHigh", "month", "twseClose", "sixMonthLeadIndex", "exportOrder", "generalIndexYoy", "demandDeposits", "twseOpen");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,35 +47,35 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["stockMoneyIndex"] = new Array();
-            model_internal::dependentsOnMap["twseClose"] = new Array();
-            model_internal::dependentsOnMap["exportOrder"] = new Array();
             model_internal::dependentsOnMap["generalIndex"] = new Array();
-            model_internal::dependentsOnMap["inventoryIndex"] = new Array();
-            model_internal::dependentsOnMap["pbRatio"] = new Array();
+            model_internal::dependentsOnMap["semiIndex"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["m1bTotalEnd"] = new Array();
+            model_internal::dependentsOnMap["stockMoneyYoY"] = new Array();
+            model_internal::dependentsOnMap["stockMoneyNumber"] = new Array();
+            model_internal::dependentsOnMap["m2Average"] = new Array();
+            model_internal::dependentsOnMap["stockValue"] = new Array();
+            model_internal::dependentsOnMap["stockMoneyMoM"] = new Array();
             model_internal::dependentsOnMap["lightSignal"] = new Array();
+            model_internal::dependentsOnMap["m1bAverage"] = new Array();
+            model_internal::dependentsOnMap["twseLow"] = new Array();
+            model_internal::dependentsOnMap["inventoryIndex"] = new Array();
+            model_internal::dependentsOnMap["m1bEnd"] = new Array();
+            model_internal::dependentsOnMap["stockMoneyIndex"] = new Array();
+            model_internal::dependentsOnMap["pbRatio"] = new Array();
+            model_internal::dependentsOnMap["m2End"] = new Array();
             model_internal::dependentsOnMap["overworkTime"] = new Array();
+            model_internal::dependentsOnMap["yearMonth"] = new Array();
+            model_internal::dependentsOnMap["confidence"] = new Array();
+            model_internal::dependentsOnMap["nonTrendIndex"] = new Array();
             model_internal::dependentsOnMap["twseHigh"] = new Array();
+            model_internal::dependentsOnMap["month"] = new Array();
+            model_internal::dependentsOnMap["twseClose"] = new Array();
+            model_internal::dependentsOnMap["sixMonthLeadIndex"] = new Array();
+            model_internal::dependentsOnMap["exportOrder"] = new Array();
             model_internal::dependentsOnMap["generalIndexYoy"] = new Array();
             model_internal::dependentsOnMap["demandDeposits"] = new Array();
-            model_internal::dependentsOnMap["m1bEnd"] = new Array();
-            model_internal::dependentsOnMap["sixMonthLeadIndex"] = new Array();
-            model_internal::dependentsOnMap["year"] = new Array();
-            model_internal::dependentsOnMap["semiIndex"] = new Array();
-            model_internal::dependentsOnMap["stockMoneyNumber"] = new Array();
-            model_internal::dependentsOnMap["nonTrendIndex"] = new Array();
-            model_internal::dependentsOnMap["m2Average"] = new Array();
-            model_internal::dependentsOnMap["twseLow"] = new Array();
-            model_internal::dependentsOnMap["confidence"] = new Array();
-            model_internal::dependentsOnMap["stockValue"] = new Array();
-            model_internal::dependentsOnMap["m2End"] = new Array();
-            model_internal::dependentsOnMap["stockMoneyYoY"] = new Array();
             model_internal::dependentsOnMap["twseOpen"] = new Array();
-            model_internal::dependentsOnMap["yearMonth"] = new Array();
-            model_internal::dependentsOnMap["m1bTotalEnd"] = new Array();
-            model_internal::dependentsOnMap["m1bAverage"] = new Array();
-            model_internal::dependentsOnMap["month"] = new Array();
-            model_internal::dependentsOnMap["stockMoneyMoM"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -83,35 +83,35 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["stockMoneyIndex"] = "Number";
-        model_internal::propertyTypeMap["twseClose"] = "String";
-        model_internal::propertyTypeMap["exportOrder"] = "String";
         model_internal::propertyTypeMap["generalIndex"] = "String";
-        model_internal::propertyTypeMap["inventoryIndex"] = "String";
-        model_internal::propertyTypeMap["pbRatio"] = "Number";
+        model_internal::propertyTypeMap["semiIndex"] = "String";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["m1bTotalEnd"] = "String";
+        model_internal::propertyTypeMap["stockMoneyYoY"] = "Number";
+        model_internal::propertyTypeMap["stockMoneyNumber"] = "int";
+        model_internal::propertyTypeMap["m2Average"] = "String";
+        model_internal::propertyTypeMap["stockValue"] = "String";
+        model_internal::propertyTypeMap["stockMoneyMoM"] = "Number";
         model_internal::propertyTypeMap["lightSignal"] = "String";
+        model_internal::propertyTypeMap["m1bAverage"] = "String";
+        model_internal::propertyTypeMap["twseLow"] = "String";
+        model_internal::propertyTypeMap["inventoryIndex"] = "String";
+        model_internal::propertyTypeMap["m1bEnd"] = "String";
+        model_internal::propertyTypeMap["stockMoneyIndex"] = "Number";
+        model_internal::propertyTypeMap["pbRatio"] = "Number";
+        model_internal::propertyTypeMap["m2End"] = "String";
         model_internal::propertyTypeMap["overworkTime"] = "String";
+        model_internal::propertyTypeMap["yearMonth"] = "Date";
+        model_internal::propertyTypeMap["confidence"] = "String";
+        model_internal::propertyTypeMap["nonTrendIndex"] = "String";
         model_internal::propertyTypeMap["twseHigh"] = "String";
+        model_internal::propertyTypeMap["month"] = "String";
+        model_internal::propertyTypeMap["twseClose"] = "String";
+        model_internal::propertyTypeMap["sixMonthLeadIndex"] = "String";
+        model_internal::propertyTypeMap["exportOrder"] = "String";
         model_internal::propertyTypeMap["generalIndexYoy"] = "String";
         model_internal::propertyTypeMap["demandDeposits"] = "String";
-        model_internal::propertyTypeMap["m1bEnd"] = "String";
-        model_internal::propertyTypeMap["sixMonthLeadIndex"] = "String";
-        model_internal::propertyTypeMap["year"] = "String";
-        model_internal::propertyTypeMap["semiIndex"] = "String";
-        model_internal::propertyTypeMap["stockMoneyNumber"] = "int";
-        model_internal::propertyTypeMap["nonTrendIndex"] = "String";
-        model_internal::propertyTypeMap["m2Average"] = "String";
-        model_internal::propertyTypeMap["twseLow"] = "String";
-        model_internal::propertyTypeMap["confidence"] = "String";
-        model_internal::propertyTypeMap["stockValue"] = "String";
-        model_internal::propertyTypeMap["m2End"] = "String";
-        model_internal::propertyTypeMap["stockMoneyYoY"] = "Number";
         model_internal::propertyTypeMap["twseOpen"] = "String";
-        model_internal::propertyTypeMap["yearMonth"] = "Date";
-        model_internal::propertyTypeMap["m1bTotalEnd"] = "String";
-        model_internal::propertyTypeMap["m1bAverage"] = "String";
-        model_internal::propertyTypeMap["month"] = "String";
-        model_internal::propertyTypeMap["stockMoneyMoM"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -341,37 +341,55 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isStockMoneyIndexAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isTwseCloseAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isExportOrderAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isGeneralIndexAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isInventoryIndexAvailable():Boolean
+    public function get isSemiIndexAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPbRatioAvailable():Boolean
+    public function get isYearAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isM1bTotalEndAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockMoneyYoYAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockMoneyNumberAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isM2AverageAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockValueAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockMoneyMoMAvailable():Boolean
     {
         return true;
     }
@@ -383,13 +401,97 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isM1bAverageAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTwseLowAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isInventoryIndexAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isM1bEndAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isStockMoneyIndexAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isPbRatioAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isM2EndAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isOverworkTimeAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
+    public function get isYearMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isConfidenceAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isNonTrendIndexAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isTwseHighAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTwseCloseAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSixMonthLeadIndexAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isExportOrderAvailable():Boolean
     {
         return true;
     }
@@ -407,109 +509,7 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isM1bEndAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isSixMonthLeadIndexAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isSemiIndexAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isStockMoneyNumberAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isNonTrendIndexAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isM2AverageAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isTwseLowAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isConfidenceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isStockValueAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isM2EndAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isStockMoneyYoYAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isTwseOpenAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isYearMonthAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isM1bTotalEndAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isM1bAverageAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isMonthAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isStockMoneyMoMAvailable():Boolean
     {
         return true;
     }
@@ -525,37 +525,55 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get stockMoneyIndexStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get twseCloseStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get exportOrderStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get generalIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
+    public function get semiIndexStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get pbRatioStyle():com.adobe.fiber.styles.Style
+    public function get yearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get m1bTotalEndStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockMoneyYoYStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockMoneyNumberStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get m2AverageStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockValueStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockMoneyMoMStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -567,13 +585,97 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
+    public function get m1bAverageStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get twseLowStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get inventoryIndexStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get m1bEndStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockMoneyIndexStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get pbRatioStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get m2EndStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get overworkTimeStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
+    public function get yearMonthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get confidenceStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get nonTrendIndexStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get twseHighStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get monthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get twseCloseStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get sixMonthLeadIndexStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get exportOrderStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -591,109 +693,7 @@ internal class _MacroEconomicEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get m1bEndStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get sixMonthLeadIndexStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get semiIndexStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get stockMoneyNumberStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get nonTrendIndexStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get m2AverageStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get twseLowStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get confidenceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get stockValueStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get m2EndStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get stockMoneyYoYStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get twseOpenStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get yearMonthStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get m1bTotalEndStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get m1bAverageStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get monthStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get stockMoneyMoMStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

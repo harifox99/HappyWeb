@@ -59,10 +59,10 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
      * properties
      */
     private var _internal_stockName : String;
-    private var _internal_roeList : ArrayCollection;
-    private var _internal_roeSize : int;
     private var _internal_year : String;
+    private var _internal_roeList : ArrayCollection;
     private var _internal_stockID : String;
+    private var _internal_roeSize : int;
 
     private static var emptyArray:Array = new Array();
 
@@ -93,27 +93,27 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     }
 
     [Bindable(event="propertyChange")]
-    public function get roeList() : ArrayCollection
-    {
-        return _internal_roeList;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get roeSize() : int
-    {
-        return _internal_roeSize;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
     }
 
     [Bindable(event="propertyChange")]
+    public function get roeList() : ArrayCollection
+    {
+        return _internal_roeList;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get roeSize() : int
+    {
+        return _internal_roeSize;
     }
 
     public function clearAssociations() : void
@@ -131,6 +131,16 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         {
             _internal_stockName = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
         }
     }
 
@@ -159,26 +169,6 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         }
     }
 
-    public function set roeSize(value:int) : void
-    {
-        var oldValue:int = _internal_roeSize;
-        if (oldValue !== value)
-        {
-            _internal_roeSize = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roeSize", oldValue, _internal_roeSize));
-        }
-    }
-
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -186,6 +176,16 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set roeSize(value:int) : void
+    {
+        var oldValue:int = _internal_roeSize;
+        if (oldValue !== value)
+        {
+            _internal_roeSize = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roeSize", oldValue, _internal_roeSize));
         }
     }
 
