@@ -282,9 +282,9 @@
 		<mx:Label text="統計天數"/>
 		<mx:TextInput id="days" width="30" text="10"/>
 		<mx:Label text="~以累積幾日排序"/>
-		<mx:TextInput id="accumulation" width="30" text="5"/>
+		<mx:TextInput id="accumulation" width="30" text="3"/>
 		<mx:Label text="~只顯示前"/>
-		<mx:TextInput id="displayList" width="30" text="60"/>
+		<mx:TextInput id="displayList" width="30" text="30"/>
 		<mx:Label text="名的股票~"/>
 		<mx:Label text="股本"/>
 		<mx:CheckBox id="isSmallCapital" selected="true"/>
