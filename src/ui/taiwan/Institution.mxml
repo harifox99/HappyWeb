@@ -2,7 +2,8 @@
 <mx:VBox xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		 xmlns:s="library://ns.adobe.com/flex/spark" 
 		 xmlns:services="services.*"
-		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" creationComplete="creationCompleteHandler(event)">
+		 xmlns:mx="library://ns.adobe.com/flex/mx" width="100%" height="100%" creationComplete="creationCompleteHandler(event)"
+		 minHeight="0" minWidth="0">
 	
 	<fx:Script>
 		<![CDATA[			
@@ -316,7 +317,6 @@
 				   icon="@Embed('/style/icon/icon_excel24.png')"
 				   click="doDownloadFile()"/>
 	</mx:FormItem>
-	<mx:Spacer height="10"/>
 	<mx:DataGrid id="table" dataProvider="{this.tableData}" height="100%" width="1960">
 		<mx:columns>     
 			<mx:DataGridColumn dataField="a" id="headerA" headerText="" width="60"/>     
