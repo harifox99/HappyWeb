@@ -310,7 +310,7 @@
 		<mx:Label text="股價比較日期"/>
 		<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYYMMDD"/>
 		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true" mouseEnabled="false"/>
-		<s:TextInput id="priceRate" maxChars="2" width="65" text="15"/>	
+		<s:TextInput id="priceRate" maxChars="2" width="65" text="12"/>	
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
 		<mx:Button label="下載"
