@@ -103,6 +103,9 @@
 					listOrderData.addItem(thousand);
 					listOrderData.addItem(capital);
 					listOrderData.addItem(price);
+					//排名
+					listOrderData.addItem(i+1);
+					//量排名
 					listOrderData.addItem(rank);
 					listOrderData.addItem(foreignerRatio);
 					listOrderData.addItem(mutualFundRatio);
@@ -211,6 +214,8 @@
 					headerW.width = 70;
 					headerX.headerText = "KD20黃金交叉(週)";
 					headerX.width = 90;
+					//sheaderY.headerText = "比排名";
+					//headerY.width = 90;
 				}
 				else
 				{
@@ -227,25 +232,27 @@
 					headerM.headerText = "股本(億)";
 					headerM.width = 90;
 					headerN.headerText = "股價";
-					headerN.width = 90;
-					headerO.headerText = "量排名";	
-					headerO.width = 90;
-					headerP.headerText = "外資比";
-					headerP.width = 90;
-					headerQ.headerText = "投信比";
+					headerN.width = 80;
+					headerO.headerText = "排名";
+					headerO.width = 80;
+					headerP.headerText = "量排名";	
+					headerP.width = 80;
+					headerQ.headerText = "外資比";
 					headerQ.width = 90;
-					headerR.headerText = "K值(日)";
+					headerR.headerText = "投信比";
 					headerR.width = 90;
-					headerS.headerText = "D值(日)";
-					headerS.width = 90;
-					headerT.headerText = "KD20黃金交叉(日)";
-					headerT.width = 90;
-					headerU.headerText = "K值(週)";
+					headerS.headerText = "K值(日)";
+					headerS.width = 80;
+					headerT.headerText = "D值(日)";
+					headerT.width = 80;
+					headerU.headerText = "KD20黃金交叉(日)";
 					headerU.width = 90;
-					headerV.headerText = "D值(週)";
-					headerV.width = 90;
-					headerW.headerText = "KD20黃金交叉(週)";
-					headerW.width = 90;
+					headerV.headerText = "K值(週)";
+					headerV.width = 80;
+					headerW.headerText = "D值(週)";
+					headerW.width = 80;
+					headerX.headerText = "KD20黃金交叉(週)";
+					headerX.width = 90;
 					return;
 				}
 			}
