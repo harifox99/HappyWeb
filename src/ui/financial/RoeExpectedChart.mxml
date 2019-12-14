@@ -5,8 +5,9 @@
 
 	<fx:Script>
 		<![CDATA[
-			import mx.rpc.events.ResultEvent;
 			import mx.collections.*;
+			import mx.rpc.events.ResultEvent;
+			
 			import org.bear.entity.TableWrapper;
 			[Bindable]
 			private var listData:ArrayCollection;
@@ -23,8 +24,9 @@
 			
 			protected function button_clickHandler(event:MouseEvent):void
 			{
-				response.token = this.roeAnalysis.getDemandROEList(parseInt(this.totalYear.text), 
-				parseInt(this.demandYear.text), parseInt(this.roe.text), this.discountRate.text);
+				response.token = this.roeAnalysis.getDemandRoeList(parseInt(this.totalYear.text), 
+				parseInt(this.demandYear.text), parseInt(this.roe.text), this.discountRate.text,
+				isBurstRevenue.selected, parseInt(this.shortTerm.text), parseInt(this.longTerm.text));
 			}
 
 			protected function callresponder_resultHandler(event:ResultEvent):void
@@ -65,7 +67,8 @@
 							roeList.addItem(listData.getItemAt(i).stockID);
 							roeList.addItem(listData.getItemAt(i).stockName);
 						}
-						roeList.addItem(listData.getItemAt(i).roeList[j]);
+						var roe:String = listData.getItemAt(i).roeList[j] + "%";
+						roeList.addItem(roe);
 					}
 					tableData.addItem(new TableWrapper(roeList));
 				}
@@ -93,10 +96,17 @@
 				<mx:Label text="請輸入期望折現率(%，空白表示不期望)"/>
 				<s:TextInput id="discountRate" maxChars="6" width="65" text="15"/>
 				<mx:Spacer width="10"/>
-				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 				<mx:Label text="共"/>
 				<mx:Label text="{this.listData.length}"/>
 				<mx:Label text="筆"/>
+			</mx:FormItem>
+			<mx:FormItem direction="horizontal" width="100%"> 
+				<mx:CheckBox id="isBurstRevenue" label="營收爆發" selected="true"/>
+				<mx:Label text="短期營收平均"/>
+				<s:TextInput id="shortTerm" maxChars="2" width="50" text="3"/>
+				<mx:Label text=" > 長期營收平均"/>
+				<s:TextInput id="longTerm" maxChars="2" width="50" text="12"/>	
+				<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 			</mx:FormItem>
 			<mx:Spacer height="10"/>
 			<mx:DataGrid id="table" dataProvider="{this.tableData}" width="1200" height="2000">
