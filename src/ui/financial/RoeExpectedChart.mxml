@@ -53,6 +53,8 @@
 							{
 								roeList.addItem("年份/股票代碼");
 								roeList.addItem("股票名稱");
+								roeList.addItem("短期營收");
+								roeList.addItem("長期營收");
 							}
 							roeList.addItem(this.initYear++);	
 						}						
@@ -66,6 +68,8 @@
 							//第一個Column為股票代碼
 							roeList.addItem(listData.getItemAt(i).stockID);
 							roeList.addItem(listData.getItemAt(i).stockName);
+							roeList.addItem(listData.getItemAt(i).shortRevenue);
+							roeList.addItem(listData.getItemAt(i).longRevenue);
 						}
 						var roe:String = listData.getItemAt(i).roeList[j] + "%";
 						roeList.addItem(roe);
@@ -122,6 +126,7 @@
 					<mx:DataGridColumn dataField="i" headerText=""/>  
 					<mx:DataGridColumn dataField="j" headerText=""/>  
 					<mx:DataGridColumn dataField="k" headerText=""/>  
+					<mx:DataGridColumn dataField="l" headerText=""/>  
 				</mx:columns>   
 			</mx:DataGrid>
 		</mx:VBox>
