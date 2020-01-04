@@ -196,26 +196,26 @@
 					headerN.width = 90;
 					headerO.headerText = "股價";
 					headerO.width = 90;
-					headerP.headerText = "量排名";	
+					headerP.headerText = "排名";	
 					headerP.width = 90;
-					headerQ.headerText = "外資比";
+					headerQ.headerText = "量排名";	
 					headerQ.width = 90;
-					headerR.headerText = "投信比";
+					headerR.headerText = "外資比";
 					headerR.width = 90;
-					headerS.headerText = "K值(日)";
-					headerS.width = 70;
-					headerT.headerText = "D值(日)";
+					headerS.headerText = "投信比";
+					headerS.width = 90;
+					headerT.headerText = "K值(日)";
 					headerT.width = 70;
-					headerU.headerText = "KD20黃金(日)";
-					headerU.width = 110;
-					headerV.headerText = "K值(週)";
-					headerV.width = 70;
-					headerW.headerText = "D值(週)";
+					headerU.headerText = "D值(日)";
+					headerU.width = 70;
+					headerV.headerText = "KD20黃金(日)";
+					headerV.width = 110;
+					headerW.headerText = "K值(週)";
 					headerW.width = 70;
-					headerX.headerText = "KD20黃金交叉(週)";
-					headerX.width = 90;
-					//sheaderY.headerText = "比排名";
-					//headerY.width = 90;
+					headerX.headerText = "D值(週)";
+					headerX.width = 70;
+					headerY.headerText = "KD20黃金交叉(週)";
+					headerY.width = 90;
 				}
 				else
 				{
@@ -317,7 +317,7 @@
 		<mx:Label text="股價比較日期"/>
 		<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYYMMDD"/>
 		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true" mouseEnabled="false"/>
-		<s:TextInput id="priceRate" maxChars="2" width="65" text="12"/>	
+		<s:TextInput id="priceRate" maxChars="2" width="65" text="20"/>	
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
 		<mx:Button label="下載"
@@ -350,6 +350,7 @@
 			<mx:DataGridColumn dataField="v" id="headerV" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="w" id="headerW" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="x" id="headerX" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="y" id="headerY" headerText="" width="80"/>
 		</mx:columns>   
 	</mx:DataGrid>
 </mx:VBox>
