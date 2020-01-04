@@ -61,11 +61,15 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     private var _internal_stockName : String;
     private var _internal_year : String;
     private var _internal_roeList : ArrayCollection;
+    private var _internal_shortRevenue : Number;
     private var _internal_stockID : String;
+    private var _internal_longRevenue : Number;
     private var _internal_roeSize : int;
 
     private static var emptyArray:Array = new Array();
 
+    // Change this value according to your application's floating-point precision
+    private static var epsilon:Number = 0.0001;
 
     /**
      * derived property cache initialization
@@ -105,9 +109,21 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
     }
 
     [Bindable(event="propertyChange")]
+    public function get shortRevenue() : Number
+    {
+        return _internal_shortRevenue;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get longRevenue() : Number
+    {
+        return _internal_longRevenue;
     }
 
     [Bindable(event="propertyChange")]
@@ -169,6 +185,16 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         }
     }
 
+    public function set shortRevenue(value:Number) : void
+    {
+        var oldValue:Number = _internal_shortRevenue;
+        if (isNaN(_internal_shortRevenue) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_shortRevenue = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "shortRevenue", oldValue, _internal_shortRevenue));
+        }
+    }
+
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -176,6 +202,16 @@ public class _Super_RoeYearWrapper extends flash.events.EventDispatcher implemen
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set longRevenue(value:Number) : void
+    {
+        var oldValue:Number = _internal_longRevenue;
+        if (isNaN(_internal_longRevenue) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_longRevenue = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "longRevenue", oldValue, _internal_longRevenue));
         }
     }
 

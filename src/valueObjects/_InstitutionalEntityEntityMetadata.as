@@ -21,14 +21,14 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "price", "week_d", "foreignerRatio", "name", "stockID", "rank", "week_kd_20", "comment", "thousand", "info", "mutualFund");
+    model_internal static var allProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "foreignerRatio", "price", "week_d", "name", "stockID", "rank", "comment", "week_kd_20", "thousand", "info", "mutualFund");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "price", "week_d", "foreignerRatio", "name", "stockID", "rank", "week_kd_20", "comment", "thousand", "info", "mutualFund");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "foreignerRatio", "price", "week_d", "name", "stockID", "rank", "comment", "week_kd_20", "thousand", "info", "mutualFund");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "price", "week_d", "foreignerRatio", "name", "stockID", "rank", "week_kd_20", "comment", "thousand", "info", "mutualFund");
+    model_internal static var dataProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "foreignerRatio", "price", "week_d", "name", "stockID", "rank", "comment", "week_kd_20", "thousand", "info", "mutualFund");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "price", "week_d", "foreignerRatio", "name", "stockID", "rank", "week_kd_20", "comment", "thousand", "info", "mutualFund");
+    model_internal static var nonDerivedProperties:Array = new Array("fourHundred", "capital", "day_k", "consecutiveDays", "day_d", "day_kd_20", "week_k", "eightHundred", "foreignerRatio", "price", "week_d", "name", "stockID", "rank", "comment", "week_kd_20", "thousand", "info", "mutualFund");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array("info");
     model_internal static var collectionBaseMap:Object;
@@ -56,14 +56,14 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
             model_internal::dependentsOnMap["day_kd_20"] = new Array();
             model_internal::dependentsOnMap["week_k"] = new Array();
             model_internal::dependentsOnMap["eightHundred"] = new Array();
+            model_internal::dependentsOnMap["foreignerRatio"] = new Array();
             model_internal::dependentsOnMap["price"] = new Array();
             model_internal::dependentsOnMap["week_d"] = new Array();
-            model_internal::dependentsOnMap["foreignerRatio"] = new Array();
             model_internal::dependentsOnMap["name"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
             model_internal::dependentsOnMap["rank"] = new Array();
-            model_internal::dependentsOnMap["week_kd_20"] = new Array();
             model_internal::dependentsOnMap["comment"] = new Array();
+            model_internal::dependentsOnMap["week_kd_20"] = new Array();
             model_internal::dependentsOnMap["thousand"] = new Array();
             model_internal::dependentsOnMap["info"] = new Array();
             model_internal::dependentsOnMap["mutualFund"] = new Array();
@@ -83,14 +83,14 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
         model_internal::propertyTypeMap["day_kd_20"] = "String";
         model_internal::propertyTypeMap["week_k"] = "String";
         model_internal::propertyTypeMap["eightHundred"] = "Number";
+        model_internal::propertyTypeMap["foreignerRatio"] = "Number";
         model_internal::propertyTypeMap["price"] = "Number";
         model_internal::propertyTypeMap["week_d"] = "String";
-        model_internal::propertyTypeMap["foreignerRatio"] = "Number";
         model_internal::propertyTypeMap["name"] = "String";
         model_internal::propertyTypeMap["stockID"] = "String";
         model_internal::propertyTypeMap["rank"] = "int";
-        model_internal::propertyTypeMap["week_kd_20"] = "String";
         model_internal::propertyTypeMap["comment"] = "String";
+        model_internal::propertyTypeMap["week_kd_20"] = "String";
         model_internal::propertyTypeMap["thousand"] = "Number";
         model_internal::propertyTypeMap["info"] = "ArrayCollection";
         model_internal::propertyTypeMap["mutualFund"] = "Number";
@@ -371,6 +371,12 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isForeignerRatioAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isPriceAvailable():Boolean
     {
         return true;
@@ -378,12 +384,6 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
 
     [Bindable(event="propertyChange")]
     public function get isWeek_dAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isForeignerRatioAvailable():Boolean
     {
         return true;
     }
@@ -407,13 +407,13 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isWeek_kd_20Available():Boolean
+    public function get isCommentAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isCommentAvailable():Boolean
+    public function get isWeek_kd_20Available():Boolean
     {
         return true;
     }
@@ -495,6 +495,12 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
+    public function get foreignerRatioStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get priceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -502,12 +508,6 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
 
     [Bindable(event="propertyChange")]   
     public function get week_dStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get foreignerRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -531,13 +531,13 @@ internal class _InstitutionalEntityEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get week_kd_20Style():com.adobe.fiber.styles.Style
+    public function get commentStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get commentStyle():com.adobe.fiber.styles.Style
+    public function get week_kd_20Style():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

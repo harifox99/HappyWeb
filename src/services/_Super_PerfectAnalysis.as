@@ -61,10 +61,10 @@ internal class _Super_PerfectAnalysis extends com.adobe.fiber.services.wrapper.R
       *
       * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
       */
-    public function analysis(arg0:int, arg1:int, arg2:int, arg3:int, arg4:int, arg5:int, arg6:int, arg7:int, arg8:int, arg9:Boolean, arg10:Boolean, arg11:Boolean, arg12:Boolean, arg13:Boolean, arg14:Boolean, arg15:int, arg16:String, arg17:String, arg18:Boolean) : mx.rpc.AsyncToken
+    public function analysis(arg0:int, arg1:int, arg2:int, arg3:int, arg4:int, arg5:int, arg6:int, arg7:int, arg8:int, arg9:Boolean, arg10:Boolean, arg11:Boolean, arg12:Boolean, arg13:Boolean, arg14:Boolean, arg15:int, arg16:String, arg17:String, arg18:Boolean, arg19:Boolean, arg20:String, arg21:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("analysis");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11,arg12,arg13,arg14,arg15,arg16,arg17,arg18) ;
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11,arg12,arg13,arg14,arg15,arg16,arg17,arg18,arg19,arg20,arg21) ;
         return _internal_token;
     }
      
