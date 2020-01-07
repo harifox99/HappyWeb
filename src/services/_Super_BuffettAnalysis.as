@@ -31,15 +31,15 @@ internal class _Super_BuffettAnalysis extends com.adobe.fiber.services.wrapper.R
         var operations:Object = new Object();
         var operation:mx.rpc.remoting.Operation;
 
+        operation = new mx.rpc.remoting.Operation(null, "getBuffettAnalysis");
+         operation.resultType = valueObjects.BuffettAnalysisWrapper;
+        operations["getBuffettAnalysis"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "getBuffettData");
          operation.resultType = valueObjects.BuffettAnalysisWrapper;
         operations["getBuffettData"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "expectedRate");
          operation.resultType = Number;
         operations["expectedRate"] = operation;
-        operation = new mx.rpc.remoting.Operation(null, "getBuffettAnalysis");
-         operation.resultType = valueObjects.BuffettAnalysisWrapper;
-        operations["getBuffettAnalysis"] = operation;
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
@@ -57,6 +57,24 @@ internal class _Super_BuffettAnalysis extends com.adobe.fiber.services.wrapper.R
     }
     
 
+    /**
+      * This method is a generated wrapper used to call the 'getBuffettAnalysis' operation. It returns an mx.rpc.AsyncToken whose 
+      * result property will be populated with the result of the operation when the server response is received. 
+      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
+      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
+      *
+      * @see mx.rpc.AsyncToken
+      * @see mx.rpc.CallResponder 
+      *
+      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
+      */
+    public function getBuffettAnalysis(arg0:String) : mx.rpc.AsyncToken
+    {
+        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getBuffettAnalysis");
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
+        return _internal_token;
+    }
+     
     /**
       * This method is a generated wrapper used to call the 'getBuffettData' operation. It returns an mx.rpc.AsyncToken whose 
       * result property will be populated with the result of the operation when the server response is received. 
@@ -90,24 +108,6 @@ internal class _Super_BuffettAnalysis extends com.adobe.fiber.services.wrapper.R
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("expectedRate");
 		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
-        return _internal_token;
-    }
-     
-    /**
-      * This method is a generated wrapper used to call the 'getBuffettAnalysis' operation. It returns an mx.rpc.AsyncToken whose 
-      * result property will be populated with the result of the operation when the server response is received. 
-      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
-      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
-      *
-      * @see mx.rpc.AsyncToken
-      * @see mx.rpc.CallResponder 
-      *
-      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
-      */
-    public function getBuffettAnalysis(arg0:String) : mx.rpc.AsyncToken
-    {
-        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getBuffettAnalysis");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      

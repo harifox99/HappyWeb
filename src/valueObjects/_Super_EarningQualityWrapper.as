@@ -58,20 +58,20 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     /**
      * properties
      */
-    private var _internal_seasons : String;
-    private var _internal_receivableRatio : Number;
     private var _internal_receivableIndex : Number;
-    private var _internal_year : String;
+    private var _internal_inventoryIndex : Number;
+    private var _internal_grossProfitRatio : Number;
+    private var _internal_accountsPayableRatio : Number;
+    private var _internal_accountsPayableIndex : Number;
+    private var _internal_seasons : String;
     private var _internal_operatingExpensesRatio : Number;
     private var _internal_grossProfitIndex : Number;
+    private var _internal_year : String;
     private var _internal_inventoryRatio : Number;
-    private var _internal_accountsPayableRatio : Number;
-    private var _internal_stockID : String;
-    private var _internal_grossProfitRatio : Number;
-    private var _internal_operatingRevenueRatio : Number;
+    private var _internal_receivableRatio : Number;
     private var _internal_operatingExpensesIndex : Number;
-    private var _internal_inventoryIndex : Number;
-    private var _internal_accountsPayableIndex : Number;
+    private var _internal_operatingRevenueRatio : Number;
+    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -98,27 +98,39 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
      */
 
     [Bindable(event="propertyChange")]
-    public function get seasons() : String
-    {
-        return _internal_seasons;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get receivableRatio() : Number
-    {
-        return _internal_receivableRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get receivableIndex() : Number
     {
         return _internal_receivableIndex;
     }
 
     [Bindable(event="propertyChange")]
-    public function get year() : String
+    public function get inventoryIndex() : Number
     {
-        return _internal_year;
+        return _internal_inventoryIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get grossProfitRatio() : Number
+    {
+        return _internal_grossProfitRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get accountsPayableRatio() : Number
+    {
+        return _internal_accountsPayableRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get accountsPayableIndex() : Number
+    {
+        return _internal_accountsPayableIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get seasons() : String
+    {
+        return _internal_seasons;
     }
 
     [Bindable(event="propertyChange")]
@@ -134,33 +146,21 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get inventoryRatio() : Number
     {
         return _internal_inventoryRatio;
     }
 
     [Bindable(event="propertyChange")]
-    public function get accountsPayableRatio() : Number
+    public function get receivableRatio() : Number
     {
-        return _internal_accountsPayableRatio;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get grossProfitRatio() : Number
-    {
-        return _internal_grossProfitRatio;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get operatingRevenueRatio() : Number
-    {
-        return _internal_operatingRevenueRatio;
+        return _internal_receivableRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -170,15 +170,15 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get inventoryIndex() : Number
+    public function get operatingRevenueRatio() : Number
     {
-        return _internal_inventoryIndex;
+        return _internal_operatingRevenueRatio;
     }
 
     [Bindable(event="propertyChange")]
-    public function get accountsPayableIndex() : Number
+    public function get stockID() : String
     {
-        return _internal_accountsPayableIndex;
+        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -188,26 +188,6 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
     /**
      * data/source property setters
      */
-
-    public function set seasons(value:String) : void
-    {
-        var oldValue:String = _internal_seasons;
-        if (oldValue !== value)
-        {
-            _internal_seasons = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
-        }
-    }
-
-    public function set receivableRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_receivableRatio;
-        if (isNaN(_internal_receivableRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_receivableRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableRatio", oldValue, _internal_receivableRatio));
-        }
-    }
 
     public function set receivableIndex(value:Number) : void
     {
@@ -219,13 +199,53 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set year(value:String) : void
+    public function set inventoryIndex(value:Number) : void
     {
-        var oldValue:String = _internal_year;
+        var oldValue:Number = _internal_inventoryIndex;
+        if (isNaN(_internal_inventoryIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_inventoryIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryIndex", oldValue, _internal_inventoryIndex));
+        }
+    }
+
+    public function set grossProfitRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_grossProfitRatio;
+        if (isNaN(_internal_grossProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_grossProfitRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grossProfitRatio", oldValue, _internal_grossProfitRatio));
+        }
+    }
+
+    public function set accountsPayableRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_accountsPayableRatio;
+        if (isNaN(_internal_accountsPayableRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_accountsPayableRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableRatio", oldValue, _internal_accountsPayableRatio));
+        }
+    }
+
+    public function set accountsPayableIndex(value:Number) : void
+    {
+        var oldValue:Number = _internal_accountsPayableIndex;
+        if (isNaN(_internal_accountsPayableIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_accountsPayableIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableIndex", oldValue, _internal_accountsPayableIndex));
+        }
+    }
+
+    public function set seasons(value:String) : void
+    {
+        var oldValue:String = _internal_seasons;
         if (oldValue !== value)
         {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+            _internal_seasons = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
         }
     }
 
@@ -249,6 +269,16 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
     public function set inventoryRatio(value:Number) : void
     {
         var oldValue:Number = _internal_inventoryRatio;
@@ -259,43 +289,13 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set accountsPayableRatio(value:Number) : void
+    public function set receivableRatio(value:Number) : void
     {
-        var oldValue:Number = _internal_accountsPayableRatio;
-        if (isNaN(_internal_accountsPayableRatio) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_receivableRatio;
+        if (isNaN(_internal_receivableRatio) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_accountsPayableRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableRatio", oldValue, _internal_accountsPayableRatio));
-        }
-    }
-
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
-    public function set grossProfitRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_grossProfitRatio;
-        if (isNaN(_internal_grossProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_grossProfitRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grossProfitRatio", oldValue, _internal_grossProfitRatio));
-        }
-    }
-
-    public function set operatingRevenueRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_operatingRevenueRatio;
-        if (isNaN(_internal_operatingRevenueRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_operatingRevenueRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingRevenueRatio", oldValue, _internal_operatingRevenueRatio));
+            _internal_receivableRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "receivableRatio", oldValue, _internal_receivableRatio));
         }
     }
 
@@ -309,23 +309,23 @@ public class _Super_EarningQualityWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set inventoryIndex(value:Number) : void
+    public function set operatingRevenueRatio(value:Number) : void
     {
-        var oldValue:Number = _internal_inventoryIndex;
-        if (isNaN(_internal_inventoryIndex) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_operatingRevenueRatio;
+        if (isNaN(_internal_operatingRevenueRatio) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_inventoryIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryIndex", oldValue, _internal_inventoryIndex));
+            _internal_operatingRevenueRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingRevenueRatio", oldValue, _internal_operatingRevenueRatio));
         }
     }
 
-    public function set accountsPayableIndex(value:Number) : void
+    public function set stockID(value:String) : void
     {
-        var oldValue:Number = _internal_accountsPayableIndex;
-        if (isNaN(_internal_accountsPayableIndex) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
         {
-            _internal_accountsPayableIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "accountsPayableIndex", oldValue, _internal_accountsPayableIndex));
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

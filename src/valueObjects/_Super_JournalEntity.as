@@ -58,14 +58,14 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
     /**
      * properties
      */
-    private var _internal_date : String;
-    private var _internal_investment : String;
-    private var _internal_comment : String;
-    private var _internal_category : int;
-    private var _internal_signal : String;
-    private var _internal_transactionID : String;
     private var _internal_serialNo : int;
+    private var _internal_category : int;
     private var _internal_status : String;
+    private var _internal_signal : String;
+    private var _internal_date : String;
+    private var _internal_comment : String;
+    private var _internal_transactionID : String;
+    private var _internal_investment : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -90,21 +90,9 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
      */
 
     [Bindable(event="propertyChange")]
-    public function get date() : String
+    public function get serialNo() : int
     {
-        return _internal_date;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get investment() : String
-    {
-        return _internal_investment;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get comment() : String
-    {
-        return _internal_comment;
+        return _internal_serialNo;
     }
 
     [Bindable(event="propertyChange")]
@@ -114,9 +102,27 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
+    public function get status() : String
+    {
+        return _internal_status;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get signal() : String
     {
         return _internal_signal;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get date() : String
+    {
+        return _internal_date;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get comment() : String
+    {
+        return _internal_comment;
     }
 
     [Bindable(event="propertyChange")]
@@ -126,15 +132,9 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get serialNo() : int
+    public function get investment() : String
     {
-        return _internal_serialNo;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get status() : String
-    {
-        return _internal_status;
+        return _internal_investment;
     }
 
     public function clearAssociations() : void
@@ -145,33 +145,13 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
      * data/source property setters
      */
 
-    public function set date(value:String) : void
+    public function set serialNo(value:int) : void
     {
-        var oldValue:String = _internal_date;
+        var oldValue:int = _internal_serialNo;
         if (oldValue !== value)
         {
-            _internal_date = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "date", oldValue, _internal_date));
-        }
-    }
-
-    public function set investment(value:String) : void
-    {
-        var oldValue:String = _internal_investment;
-        if (oldValue !== value)
-        {
-            _internal_investment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "investment", oldValue, _internal_investment));
-        }
-    }
-
-    public function set comment(value:String) : void
-    {
-        var oldValue:String = _internal_comment;
-        if (oldValue !== value)
-        {
-            _internal_comment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "comment", oldValue, _internal_comment));
+            _internal_serialNo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "serialNo", oldValue, _internal_serialNo));
         }
     }
 
@@ -185,6 +165,16 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
         }
     }
 
+    public function set status(value:String) : void
+    {
+        var oldValue:String = _internal_status;
+        if (oldValue !== value)
+        {
+            _internal_status = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "status", oldValue, _internal_status));
+        }
+    }
+
     public function set signal(value:String) : void
     {
         var oldValue:String = _internal_signal;
@@ -192,6 +182,26 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
         {
             _internal_signal = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "signal", oldValue, _internal_signal));
+        }
+    }
+
+    public function set date(value:String) : void
+    {
+        var oldValue:String = _internal_date;
+        if (oldValue !== value)
+        {
+            _internal_date = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "date", oldValue, _internal_date));
+        }
+    }
+
+    public function set comment(value:String) : void
+    {
+        var oldValue:String = _internal_comment;
+        if (oldValue !== value)
+        {
+            _internal_comment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "comment", oldValue, _internal_comment));
         }
     }
 
@@ -205,23 +215,13 @@ public class _Super_JournalEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set serialNo(value:int) : void
+    public function set investment(value:String) : void
     {
-        var oldValue:int = _internal_serialNo;
+        var oldValue:String = _internal_investment;
         if (oldValue !== value)
         {
-            _internal_serialNo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "serialNo", oldValue, _internal_serialNo));
-        }
-    }
-
-    public function set status(value:String) : void
-    {
-        var oldValue:String = _internal_status;
-        if (oldValue !== value)
-        {
-            _internal_status = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "status", oldValue, _internal_status));
+            _internal_investment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "investment", oldValue, _internal_investment));
         }
     }
 

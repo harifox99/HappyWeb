@@ -58,17 +58,17 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     /**
      * properties
      */
-    private var _internal_pbr : Number;
-    private var _internal_nav : Number;
     private var _internal_reasonablePrice : Number;
-    private var _internal_seasons : String;
-    private var _internal_year : String;
-    private var _internal_upperBound : Number;
-    private var _internal_price : Number;
-    private var _internal_stockID : String;
-    private var _internal_roe : Number;
     private var _internal_lowerBound : Number;
     private var _internal_reinvestmentRate : Number;
+    private var _internal_price : Number;
+    private var _internal_seasons : String;
+    private var _internal_pbr : Number;
+    private var _internal_nav : Number;
+    private var _internal_year : String;
+    private var _internal_upperBound : Number;
+    private var _internal_roe : Number;
+    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -95,6 +95,36 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
      */
 
     [Bindable(event="propertyChange")]
+    public function get reasonablePrice() : Number
+    {
+        return _internal_reasonablePrice;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get lowerBound() : Number
+    {
+        return _internal_lowerBound;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get reinvestmentRate() : Number
+    {
+        return _internal_reinvestmentRate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get price() : Number
+    {
+        return _internal_price;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get seasons() : String
+    {
+        return _internal_seasons;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get pbr() : Number
     {
         return _internal_pbr;
@@ -104,18 +134,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     public function get nav() : Number
     {
         return _internal_nav;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get reasonablePrice() : Number
-    {
-        return _internal_reasonablePrice;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get seasons() : String
-    {
-        return _internal_seasons;
     }
 
     [Bindable(event="propertyChange")]
@@ -131,33 +149,15 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get price() : Number
-    {
-        return _internal_price;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get roe() : Number
     {
         return _internal_roe;
     }
 
     [Bindable(event="propertyChange")]
-    public function get lowerBound() : Number
+    public function get stockID() : String
     {
-        return _internal_lowerBound;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get reinvestmentRate() : Number
-    {
-        return _internal_reinvestmentRate;
+        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -167,6 +167,56 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
     /**
      * data/source property setters
      */
+
+    public function set reasonablePrice(value:Number) : void
+    {
+        var oldValue:Number = _internal_reasonablePrice;
+        if (isNaN(_internal_reasonablePrice) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_reasonablePrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reasonablePrice", oldValue, _internal_reasonablePrice));
+        }
+    }
+
+    public function set lowerBound(value:Number) : void
+    {
+        var oldValue:Number = _internal_lowerBound;
+        if (isNaN(_internal_lowerBound) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_lowerBound = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowerBound", oldValue, _internal_lowerBound));
+        }
+    }
+
+    public function set reinvestmentRate(value:Number) : void
+    {
+        var oldValue:Number = _internal_reinvestmentRate;
+        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_reinvestmentRate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+        }
+    }
+
+    public function set price(value:Number) : void
+    {
+        var oldValue:Number = _internal_price;
+        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_price = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
+        }
+    }
+
+    public function set seasons(value:String) : void
+    {
+        var oldValue:String = _internal_seasons;
+        if (oldValue !== value)
+        {
+            _internal_seasons = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
+        }
+    }
 
     public function set pbr(value:Number) : void
     {
@@ -185,26 +235,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         {
             _internal_nav = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nav", oldValue, _internal_nav));
-        }
-    }
-
-    public function set reasonablePrice(value:Number) : void
-    {
-        var oldValue:Number = _internal_reasonablePrice;
-        if (isNaN(_internal_reasonablePrice) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_reasonablePrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reasonablePrice", oldValue, _internal_reasonablePrice));
-        }
-    }
-
-    public function set seasons(value:String) : void
-    {
-        var oldValue:String = _internal_seasons;
-        if (oldValue !== value)
-        {
-            _internal_seasons = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
         }
     }
 
@@ -228,26 +258,6 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set price(value:Number) : void
-    {
-        var oldValue:Number = _internal_price;
-        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_price = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
-        }
-    }
-
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
     public function set roe(value:Number) : void
     {
         var oldValue:Number = _internal_roe;
@@ -258,23 +268,13 @@ public class _Super_BuffettAnalysisWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set lowerBound(value:Number) : void
+    public function set stockID(value:String) : void
     {
-        var oldValue:Number = _internal_lowerBound;
-        if (isNaN(_internal_lowerBound) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
         {
-            _internal_lowerBound = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lowerBound", oldValue, _internal_lowerBound));
-        }
-    }
-
-    public function set reinvestmentRate(value:Number) : void
-    {
-        var oldValue:Number = _internal_reinvestmentRate;
-        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_reinvestmentRate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

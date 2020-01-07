@@ -58,16 +58,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     /**
      * properties
      */
-    private var _internal_pbr : Number;
-    private var _internal_seasons : String;
-    private var _internal_earningsGrowthRate : Number;
-    private var _internal_year : String;
     private var _internal_grahamResult : Number;
-    private var _internal_price : Number;
-    private var _internal_peterLynchResult : Number;
-    private var _internal_stockID : String;
-    private var _internal_per : Number;
     private var _internal_cashDiv : Number;
+    private var _internal_price : Number;
+    private var _internal_per : Number;
+    private var _internal_seasons : String;
+    private var _internal_pbr : Number;
+    private var _internal_peterLynchResult : Number;
+    private var _internal_year : String;
+    private var _internal_earningsGrowthRate : Number;
+    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -94,33 +94,15 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
      */
 
     [Bindable(event="propertyChange")]
-    public function get pbr() : Number
-    {
-        return _internal_pbr;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get seasons() : String
-    {
-        return _internal_seasons;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get earningsGrowthRate() : Number
-    {
-        return _internal_earningsGrowthRate;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get year() : String
-    {
-        return _internal_year;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get grahamResult() : Number
     {
         return _internal_grahamResult;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get cashDiv() : Number
+    {
+        return _internal_cashDiv;
     }
 
     [Bindable(event="propertyChange")]
@@ -130,27 +112,45 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get peterLynchResult() : Number
-    {
-        return _internal_peterLynchResult;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get per() : Number
     {
         return _internal_per;
     }
 
     [Bindable(event="propertyChange")]
-    public function get cashDiv() : Number
+    public function get seasons() : String
     {
-        return _internal_cashDiv;
+        return _internal_seasons;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get pbr() : Number
+    {
+        return _internal_pbr;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get peterLynchResult() : Number
+    {
+        return _internal_peterLynchResult;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get earningsGrowthRate() : Number
+    {
+        return _internal_earningsGrowthRate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -161,46 +161,6 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
      * data/source property setters
      */
 
-    public function set pbr(value:Number) : void
-    {
-        var oldValue:Number = _internal_pbr;
-        if (isNaN(_internal_pbr) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_pbr = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pbr", oldValue, _internal_pbr));
-        }
-    }
-
-    public function set seasons(value:String) : void
-    {
-        var oldValue:String = _internal_seasons;
-        if (oldValue !== value)
-        {
-            _internal_seasons = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
-        }
-    }
-
-    public function set earningsGrowthRate(value:Number) : void
-    {
-        var oldValue:Number = _internal_earningsGrowthRate;
-        if (isNaN(_internal_earningsGrowthRate) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_earningsGrowthRate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "earningsGrowthRate", oldValue, _internal_earningsGrowthRate));
-        }
-    }
-
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
-        }
-    }
-
     public function set grahamResult(value:Number) : void
     {
         var oldValue:Number = _internal_grahamResult;
@@ -208,6 +168,16 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         {
             _internal_grahamResult = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grahamResult", oldValue, _internal_grahamResult));
+        }
+    }
+
+    public function set cashDiv(value:Number) : void
+    {
+        var oldValue:Number = _internal_cashDiv;
+        if (isNaN(_internal_cashDiv) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_cashDiv = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashDiv", oldValue, _internal_cashDiv));
         }
     }
 
@@ -221,26 +191,6 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set peterLynchResult(value:Number) : void
-    {
-        var oldValue:Number = _internal_peterLynchResult;
-        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_peterLynchResult = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
-        }
-    }
-
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
     public function set per(value:Number) : void
     {
         var oldValue:Number = _internal_per;
@@ -251,13 +201,63 @@ public class _Super_PeterLynchWrapper extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set cashDiv(value:Number) : void
+    public function set seasons(value:String) : void
     {
-        var oldValue:Number = _internal_cashDiv;
-        if (isNaN(_internal_cashDiv) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:String = _internal_seasons;
+        if (oldValue !== value)
         {
-            _internal_cashDiv = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashDiv", oldValue, _internal_cashDiv));
+            _internal_seasons = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
+        }
+    }
+
+    public function set pbr(value:Number) : void
+    {
+        var oldValue:Number = _internal_pbr;
+        if (isNaN(_internal_pbr) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_pbr = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pbr", oldValue, _internal_pbr));
+        }
+    }
+
+    public function set peterLynchResult(value:Number) : void
+    {
+        var oldValue:Number = _internal_peterLynchResult;
+        if (isNaN(_internal_peterLynchResult) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_peterLynchResult = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peterLynchResult", oldValue, _internal_peterLynchResult));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set earningsGrowthRate(value:Number) : void
+    {
+        var oldValue:Number = _internal_earningsGrowthRate;
+        if (isNaN(_internal_earningsGrowthRate) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_earningsGrowthRate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "earningsGrowthRate", oldValue, _internal_earningsGrowthRate));
+        }
+    }
+
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

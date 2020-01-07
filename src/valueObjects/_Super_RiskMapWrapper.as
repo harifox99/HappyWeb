@@ -58,21 +58,21 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
     /**
      * properties
      */
+    private var _internal_maxKn : Number;
+    private var _internal_minKn : Number;
+    private var _internal_reinvestmentRate : Number;
+    private var _internal_maxPbr : Number;
+    private var _internal_maxPrice : Number;
+    private var _internal_minPbr : Number;
+    private var _internal_kn : Number;
+    private var _internal_averagePrice : Number;
+    private var _internal_seasons : String;
     private var _internal_pbr : Number;
     private var _internal_nav : Number;
-    private var _internal_seasons : String;
-    private var _internal_kn : Number;
-    private var _internal_minKn : Number;
     private var _internal_year : String;
     private var _internal_roe : Number;
-    private var _internal_maxKn : Number;
-    private var _internal_maxPbr : Number;
-    private var _internal_minPbr : Number;
-    private var _internal_minPrice : Number;
     private var _internal_stockID : String;
-    private var _internal_averagePrice : Number;
-    private var _internal_maxPrice : Number;
-    private var _internal_reinvestmentRate : Number;
+    private var _internal_minPrice : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -99,21 +99,39 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
      */
 
     [Bindable(event="propertyChange")]
-    public function get pbr() : Number
+    public function get maxKn() : Number
     {
-        return _internal_pbr;
+        return _internal_maxKn;
     }
 
     [Bindable(event="propertyChange")]
-    public function get nav() : Number
+    public function get minKn() : Number
     {
-        return _internal_nav;
+        return _internal_minKn;
     }
 
     [Bindable(event="propertyChange")]
-    public function get seasons() : String
+    public function get reinvestmentRate() : Number
     {
-        return _internal_seasons;
+        return _internal_reinvestmentRate;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get maxPbr() : Number
+    {
+        return _internal_maxPbr;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get maxPrice() : Number
+    {
+        return _internal_maxPrice;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get minPbr() : Number
+    {
+        return _internal_minPbr;
     }
 
     [Bindable(event="propertyChange")]
@@ -123,9 +141,27 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
     }
 
     [Bindable(event="propertyChange")]
-    public function get minKn() : Number
+    public function get averagePrice() : Number
     {
-        return _internal_minKn;
+        return _internal_averagePrice;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get seasons() : String
+    {
+        return _internal_seasons;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get pbr() : Number
+    {
+        return _internal_pbr;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get nav() : Number
+    {
+        return _internal_nav;
     }
 
     [Bindable(event="propertyChange")]
@@ -141,51 +177,15 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
     }
 
     [Bindable(event="propertyChange")]
-    public function get maxKn() : Number
-    {
-        return _internal_maxKn;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get maxPbr() : Number
-    {
-        return _internal_maxPbr;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get minPbr() : Number
-    {
-        return _internal_minPbr;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get minPrice() : Number
-    {
-        return _internal_minPrice;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
     }
 
     [Bindable(event="propertyChange")]
-    public function get averagePrice() : Number
+    public function get minPrice() : Number
     {
-        return _internal_averagePrice;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get maxPrice() : Number
-    {
-        return _internal_maxPrice;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get reinvestmentRate() : Number
-    {
-        return _internal_reinvestmentRate;
+        return _internal_minPrice;
     }
 
     public function clearAssociations() : void
@@ -195,6 +195,96 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
     /**
      * data/source property setters
      */
+
+    public function set maxKn(value:Number) : void
+    {
+        var oldValue:Number = _internal_maxKn;
+        if (isNaN(_internal_maxKn) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_maxKn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxKn", oldValue, _internal_maxKn));
+        }
+    }
+
+    public function set minKn(value:Number) : void
+    {
+        var oldValue:Number = _internal_minKn;
+        if (isNaN(_internal_minKn) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_minKn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minKn", oldValue, _internal_minKn));
+        }
+    }
+
+    public function set reinvestmentRate(value:Number) : void
+    {
+        var oldValue:Number = _internal_reinvestmentRate;
+        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_reinvestmentRate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+        }
+    }
+
+    public function set maxPbr(value:Number) : void
+    {
+        var oldValue:Number = _internal_maxPbr;
+        if (isNaN(_internal_maxPbr) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_maxPbr = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxPbr", oldValue, _internal_maxPbr));
+        }
+    }
+
+    public function set maxPrice(value:Number) : void
+    {
+        var oldValue:Number = _internal_maxPrice;
+        if (isNaN(_internal_maxPrice) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_maxPrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxPrice", oldValue, _internal_maxPrice));
+        }
+    }
+
+    public function set minPbr(value:Number) : void
+    {
+        var oldValue:Number = _internal_minPbr;
+        if (isNaN(_internal_minPbr) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_minPbr = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minPbr", oldValue, _internal_minPbr));
+        }
+    }
+
+    public function set kn(value:Number) : void
+    {
+        var oldValue:Number = _internal_kn;
+        if (isNaN(_internal_kn) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_kn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "kn", oldValue, _internal_kn));
+        }
+    }
+
+    public function set averagePrice(value:Number) : void
+    {
+        var oldValue:Number = _internal_averagePrice;
+        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_averagePrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
+        }
+    }
+
+    public function set seasons(value:String) : void
+    {
+        var oldValue:String = _internal_seasons;
+        if (oldValue !== value)
+        {
+            _internal_seasons = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
+        }
+    }
 
     public function set pbr(value:Number) : void
     {
@@ -213,36 +303,6 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
         {
             _internal_nav = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nav", oldValue, _internal_nav));
-        }
-    }
-
-    public function set seasons(value:String) : void
-    {
-        var oldValue:String = _internal_seasons;
-        if (oldValue !== value)
-        {
-            _internal_seasons = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
-        }
-    }
-
-    public function set kn(value:Number) : void
-    {
-        var oldValue:Number = _internal_kn;
-        if (isNaN(_internal_kn) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_kn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "kn", oldValue, _internal_kn));
-        }
-    }
-
-    public function set minKn(value:Number) : void
-    {
-        var oldValue:Number = _internal_minKn;
-        if (isNaN(_internal_minKn) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_minKn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minKn", oldValue, _internal_minKn));
         }
     }
 
@@ -266,46 +326,6 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
         }
     }
 
-    public function set maxKn(value:Number) : void
-    {
-        var oldValue:Number = _internal_maxKn;
-        if (isNaN(_internal_maxKn) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_maxKn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxKn", oldValue, _internal_maxKn));
-        }
-    }
-
-    public function set maxPbr(value:Number) : void
-    {
-        var oldValue:Number = _internal_maxPbr;
-        if (isNaN(_internal_maxPbr) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_maxPbr = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxPbr", oldValue, _internal_maxPbr));
-        }
-    }
-
-    public function set minPbr(value:Number) : void
-    {
-        var oldValue:Number = _internal_minPbr;
-        if (isNaN(_internal_minPbr) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_minPbr = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minPbr", oldValue, _internal_minPbr));
-        }
-    }
-
-    public function set minPrice(value:Number) : void
-    {
-        var oldValue:Number = _internal_minPrice;
-        if (isNaN(_internal_minPrice) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_minPrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minPrice", oldValue, _internal_minPrice));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -316,33 +336,13 @@ public class _Super_RiskMapWrapper extends flash.events.EventDispatcher implemen
         }
     }
 
-    public function set averagePrice(value:Number) : void
+    public function set minPrice(value:Number) : void
     {
-        var oldValue:Number = _internal_averagePrice;
-        if (isNaN(_internal_averagePrice) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_minPrice;
+        if (isNaN(_internal_minPrice) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_averagePrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averagePrice", oldValue, _internal_averagePrice));
-        }
-    }
-
-    public function set maxPrice(value:Number) : void
-    {
-        var oldValue:Number = _internal_maxPrice;
-        if (isNaN(_internal_maxPrice) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_maxPrice = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "maxPrice", oldValue, _internal_maxPrice));
-        }
-    }
-
-    public function set reinvestmentRate(value:Number) : void
-    {
-        var oldValue:Number = _internal_reinvestmentRate;
-        if (isNaN(_internal_reinvestmentRate) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_reinvestmentRate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "reinvestmentRate", oldValue, _internal_reinvestmentRate));
+            _internal_minPrice = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "minPrice", oldValue, _internal_minPrice));
         }
     }
 

@@ -58,20 +58,20 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     /**
      * properties
      */
-    private var _internal_seasons : String;
-    private var _internal_year : String;
-    private var _internal_incomeSummary : int;
-    private var _internal_beginningCash : int;
-    private var _internal_cashFlowToCurrentDebt : Number;
-    private var _internal_operatingActivity : int;
-    private var _internal_freeCashFlow : int;
-    private var _internal_netCashFlows : int;
-    private var _internal_financingActivity : int;
-    private var _internal_stockID : String;
-    private var _internal_difference : int;
     private var _internal_cashNetRatio : Number;
     private var _internal_investingActivity : int;
+    private var _internal_netCashFlows : int;
+    private var _internal_operatingActivity : int;
+    private var _internal_cashFlowToCurrentDebt : Number;
+    private var _internal_difference : int;
+    private var _internal_financingActivity : int;
+    private var _internal_seasons : String;
+    private var _internal_beginningCash : int;
+    private var _internal_freeCashFlow : int;
+    private var _internal_year : String;
     private var _internal_endingCash : int;
+    private var _internal_incomeSummary : int;
+    private var _internal_stockID : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -98,72 +98,6 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
      */
 
     [Bindable(event="propertyChange")]
-    public function get seasons() : String
-    {
-        return _internal_seasons;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get year() : String
-    {
-        return _internal_year;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get incomeSummary() : int
-    {
-        return _internal_incomeSummary;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get beginningCash() : int
-    {
-        return _internal_beginningCash;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get cashFlowToCurrentDebt() : Number
-    {
-        return _internal_cashFlowToCurrentDebt;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get operatingActivity() : int
-    {
-        return _internal_operatingActivity;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get freeCashFlow() : int
-    {
-        return _internal_freeCashFlow;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get netCashFlows() : int
-    {
-        return _internal_netCashFlows;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get financingActivity() : int
-    {
-        return _internal_financingActivity;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockID() : String
-    {
-        return _internal_stockID;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get difference() : int
-    {
-        return _internal_difference;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get cashNetRatio() : Number
     {
         return _internal_cashNetRatio;
@@ -176,9 +110,75 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
+    public function get netCashFlows() : int
+    {
+        return _internal_netCashFlows;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get operatingActivity() : int
+    {
+        return _internal_operatingActivity;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get cashFlowToCurrentDebt() : Number
+    {
+        return _internal_cashFlowToCurrentDebt;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get difference() : int
+    {
+        return _internal_difference;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get financingActivity() : int
+    {
+        return _internal_financingActivity;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get seasons() : String
+    {
+        return _internal_seasons;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get beginningCash() : int
+    {
+        return _internal_beginningCash;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get freeCashFlow() : int
+    {
+        return _internal_freeCashFlow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get endingCash() : int
     {
         return _internal_endingCash;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get incomeSummary() : int
+    {
+        return _internal_incomeSummary;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockID() : String
+    {
+        return _internal_stockID;
     }
 
     public function clearAssociations() : void
@@ -188,116 +188,6 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
     /**
      * data/source property setters
      */
-
-    public function set seasons(value:String) : void
-    {
-        var oldValue:String = _internal_seasons;
-        if (oldValue !== value)
-        {
-            _internal_seasons = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
-        }
-    }
-
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
-        }
-    }
-
-    public function set incomeSummary(value:int) : void
-    {
-        var oldValue:int = _internal_incomeSummary;
-        if (oldValue !== value)
-        {
-            _internal_incomeSummary = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomeSummary", oldValue, _internal_incomeSummary));
-        }
-    }
-
-    public function set beginningCash(value:int) : void
-    {
-        var oldValue:int = _internal_beginningCash;
-        if (oldValue !== value)
-        {
-            _internal_beginningCash = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "beginningCash", oldValue, _internal_beginningCash));
-        }
-    }
-
-    public function set cashFlowToCurrentDebt(value:Number) : void
-    {
-        var oldValue:Number = _internal_cashFlowToCurrentDebt;
-        if (isNaN(_internal_cashFlowToCurrentDebt) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_cashFlowToCurrentDebt = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashFlowToCurrentDebt", oldValue, _internal_cashFlowToCurrentDebt));
-        }
-    }
-
-    public function set operatingActivity(value:int) : void
-    {
-        var oldValue:int = _internal_operatingActivity;
-        if (oldValue !== value)
-        {
-            _internal_operatingActivity = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingActivity", oldValue, _internal_operatingActivity));
-        }
-    }
-
-    public function set freeCashFlow(value:int) : void
-    {
-        var oldValue:int = _internal_freeCashFlow;
-        if (oldValue !== value)
-        {
-            _internal_freeCashFlow = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "freeCashFlow", oldValue, _internal_freeCashFlow));
-        }
-    }
-
-    public function set netCashFlows(value:int) : void
-    {
-        var oldValue:int = _internal_netCashFlows;
-        if (oldValue !== value)
-        {
-            _internal_netCashFlows = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "netCashFlows", oldValue, _internal_netCashFlows));
-        }
-    }
-
-    public function set financingActivity(value:int) : void
-    {
-        var oldValue:int = _internal_financingActivity;
-        if (oldValue !== value)
-        {
-            _internal_financingActivity = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "financingActivity", oldValue, _internal_financingActivity));
-        }
-    }
-
-    public function set stockID(value:String) : void
-    {
-        var oldValue:String = _internal_stockID;
-        if (oldValue !== value)
-        {
-            _internal_stockID = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
-    public function set difference(value:int) : void
-    {
-        var oldValue:int = _internal_difference;
-        if (oldValue !== value)
-        {
-            _internal_difference = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "difference", oldValue, _internal_difference));
-        }
-    }
 
     public function set cashNetRatio(value:Number) : void
     {
@@ -319,6 +209,96 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         }
     }
 
+    public function set netCashFlows(value:int) : void
+    {
+        var oldValue:int = _internal_netCashFlows;
+        if (oldValue !== value)
+        {
+            _internal_netCashFlows = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "netCashFlows", oldValue, _internal_netCashFlows));
+        }
+    }
+
+    public function set operatingActivity(value:int) : void
+    {
+        var oldValue:int = _internal_operatingActivity;
+        if (oldValue !== value)
+        {
+            _internal_operatingActivity = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingActivity", oldValue, _internal_operatingActivity));
+        }
+    }
+
+    public function set cashFlowToCurrentDebt(value:Number) : void
+    {
+        var oldValue:Number = _internal_cashFlowToCurrentDebt;
+        if (isNaN(_internal_cashFlowToCurrentDebt) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_cashFlowToCurrentDebt = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "cashFlowToCurrentDebt", oldValue, _internal_cashFlowToCurrentDebt));
+        }
+    }
+
+    public function set difference(value:int) : void
+    {
+        var oldValue:int = _internal_difference;
+        if (oldValue !== value)
+        {
+            _internal_difference = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "difference", oldValue, _internal_difference));
+        }
+    }
+
+    public function set financingActivity(value:int) : void
+    {
+        var oldValue:int = _internal_financingActivity;
+        if (oldValue !== value)
+        {
+            _internal_financingActivity = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "financingActivity", oldValue, _internal_financingActivity));
+        }
+    }
+
+    public function set seasons(value:String) : void
+    {
+        var oldValue:String = _internal_seasons;
+        if (oldValue !== value)
+        {
+            _internal_seasons = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
+        }
+    }
+
+    public function set beginningCash(value:int) : void
+    {
+        var oldValue:int = _internal_beginningCash;
+        if (oldValue !== value)
+        {
+            _internal_beginningCash = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "beginningCash", oldValue, _internal_beginningCash));
+        }
+    }
+
+    public function set freeCashFlow(value:int) : void
+    {
+        var oldValue:int = _internal_freeCashFlow;
+        if (oldValue !== value)
+        {
+            _internal_freeCashFlow = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "freeCashFlow", oldValue, _internal_freeCashFlow));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
     public function set endingCash(value:int) : void
     {
         var oldValue:int = _internal_endingCash;
@@ -326,6 +306,26 @@ public class _Super_CashFlowsWrapper extends flash.events.EventDispatcher implem
         {
             _internal_endingCash = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "endingCash", oldValue, _internal_endingCash));
+        }
+    }
+
+    public function set incomeSummary(value:int) : void
+    {
+        var oldValue:int = _internal_incomeSummary;
+        if (oldValue !== value)
+        {
+            _internal_incomeSummary = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomeSummary", oldValue, _internal_incomeSummary));
+        }
+    }
+
+    public function set stockID(value:String) : void
+    {
+        var oldValue:String = _internal_stockID;
+        if (oldValue !== value)
+        {
+            _internal_stockID = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
         }
     }
 

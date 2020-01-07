@@ -58,17 +58,17 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     /**
      * properties
      */
-    private var _internal_exchangeDate : Date;
-    private var _internal_averageVolumn : int;
-    private var _internal_trend : String;
-    private var _internal_volumnComment : String;
-    private var _internal_price : Number;
-    private var _internal_change : Number;
     private var _internal_volumn : int;
     private var _internal_averagePrice : Number;
-    private var _internal_priceComment : String;
-    private var _internal_policy : String;
+    private var _internal_trend : String;
+    private var _internal_price : Number;
+    private var _internal_averageVolumn : int;
     private var _internal_direction : String;
+    private var _internal_change : Number;
+    private var _internal_policy : String;
+    private var _internal_volumnComment : String;
+    private var _internal_priceComment : String;
+    private var _internal_exchangeDate : Date;
 
     private static var emptyArray:Array = new Array();
 
@@ -95,42 +95,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
      */
 
     [Bindable(event="propertyChange")]
-    public function get exchangeDate() : Date
-    {
-        return _internal_exchangeDate;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get averageVolumn() : int
-    {
-        return _internal_averageVolumn;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get trend() : String
-    {
-        return _internal_trend;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get volumnComment() : String
-    {
-        return _internal_volumnComment;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get price() : Number
-    {
-        return _internal_price;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get change() : Number
-    {
-        return _internal_change;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get volumn() : int
     {
         return _internal_volumn;
@@ -143,9 +107,33 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get priceComment() : String
+    public function get trend() : String
     {
-        return _internal_priceComment;
+        return _internal_trend;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get price() : Number
+    {
+        return _internal_price;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get averageVolumn() : int
+    {
+        return _internal_averageVolumn;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get direction() : String
+    {
+        return _internal_direction;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get change() : Number
+    {
+        return _internal_change;
     }
 
     [Bindable(event="propertyChange")]
@@ -155,9 +143,21 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     }
 
     [Bindable(event="propertyChange")]
-    public function get direction() : String
+    public function get volumnComment() : String
     {
-        return _internal_direction;
+        return _internal_volumnComment;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get priceComment() : String
+    {
+        return _internal_priceComment;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get exchangeDate() : Date
+    {
+        return _internal_exchangeDate;
     }
 
     public function clearAssociations() : void
@@ -167,66 +167,6 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
     /**
      * data/source property setters
      */
-
-    public function set exchangeDate(value:Date) : void
-    {
-        var oldValue:Date = _internal_exchangeDate;
-        if (oldValue !== value)
-        {
-            _internal_exchangeDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
-        }
-    }
-
-    public function set averageVolumn(value:int) : void
-    {
-        var oldValue:int = _internal_averageVolumn;
-        if (oldValue !== value)
-        {
-            _internal_averageVolumn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averageVolumn", oldValue, _internal_averageVolumn));
-        }
-    }
-
-    public function set trend(value:String) : void
-    {
-        var oldValue:String = _internal_trend;
-        if (oldValue !== value)
-        {
-            _internal_trend = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
-        }
-    }
-
-    public function set volumnComment(value:String) : void
-    {
-        var oldValue:String = _internal_volumnComment;
-        if (oldValue !== value)
-        {
-            _internal_volumnComment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "volumnComment", oldValue, _internal_volumnComment));
-        }
-    }
-
-    public function set price(value:Number) : void
-    {
-        var oldValue:Number = _internal_price;
-        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_price = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
-        }
-    }
-
-    public function set change(value:Number) : void
-    {
-        var oldValue:Number = _internal_change;
-        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_change = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
-        }
-    }
 
     public function set volumn(value:int) : void
     {
@@ -248,13 +188,53 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set priceComment(value:String) : void
+    public function set trend(value:String) : void
     {
-        var oldValue:String = _internal_priceComment;
+        var oldValue:String = _internal_trend;
         if (oldValue !== value)
         {
-            _internal_priceComment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "priceComment", oldValue, _internal_priceComment));
+            _internal_trend = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "trend", oldValue, _internal_trend));
+        }
+    }
+
+    public function set price(value:Number) : void
+    {
+        var oldValue:Number = _internal_price;
+        if (isNaN(_internal_price) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_price = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
+        }
+    }
+
+    public function set averageVolumn(value:int) : void
+    {
+        var oldValue:int = _internal_averageVolumn;
+        if (oldValue !== value)
+        {
+            _internal_averageVolumn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "averageVolumn", oldValue, _internal_averageVolumn));
+        }
+    }
+
+    public function set direction(value:String) : void
+    {
+        var oldValue:String = _internal_direction;
+        if (oldValue !== value)
+        {
+            _internal_direction = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "direction", oldValue, _internal_direction));
+        }
+    }
+
+    public function set change(value:Number) : void
+    {
+        var oldValue:Number = _internal_change;
+        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_change = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
         }
     }
 
@@ -268,13 +248,33 @@ public class _Super_PriceVolumnEntity extends flash.events.EventDispatcher imple
         }
     }
 
-    public function set direction(value:String) : void
+    public function set volumnComment(value:String) : void
     {
-        var oldValue:String = _internal_direction;
+        var oldValue:String = _internal_volumnComment;
         if (oldValue !== value)
         {
-            _internal_direction = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "direction", oldValue, _internal_direction));
+            _internal_volumnComment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "volumnComment", oldValue, _internal_volumnComment));
+        }
+    }
+
+    public function set priceComment(value:String) : void
+    {
+        var oldValue:String = _internal_priceComment;
+        if (oldValue !== value)
+        {
+            _internal_priceComment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "priceComment", oldValue, _internal_priceComment));
+        }
+    }
+
+    public function set exchangeDate(value:Date) : void
+    {
+        var oldValue:Date = _internal_exchangeDate;
+        if (oldValue !== value)
+        {
+            _internal_exchangeDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 

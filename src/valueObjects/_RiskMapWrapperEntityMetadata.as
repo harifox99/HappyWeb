@@ -20,14 +20,14 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("pbr", "nav", "seasons", "kn", "minKn", "year", "roe", "maxKn", "maxPbr", "minPbr", "minPrice", "stockID", "averagePrice", "maxPrice", "reinvestmentRate");
+    model_internal static var allProperties:Array = new Array("maxKn", "minKn", "reinvestmentRate", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("pbr", "nav", "seasons", "kn", "minKn", "year", "roe", "maxKn", "maxPbr", "minPbr", "minPrice", "stockID", "averagePrice", "maxPrice", "reinvestmentRate");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("maxKn", "minKn", "reinvestmentRate", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("pbr", "nav", "seasons", "kn", "minKn", "year", "roe", "maxKn", "maxPbr", "minPbr", "minPrice", "stockID", "averagePrice", "maxPrice", "reinvestmentRate");
+    model_internal static var dataProperties:Array = new Array("maxKn", "minKn", "reinvestmentRate", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("pbr", "nav", "seasons", "kn", "minKn", "year", "roe", "maxKn", "maxPbr", "minPbr", "minPrice", "stockID", "averagePrice", "maxPrice", "reinvestmentRate");
+    model_internal static var nonDerivedProperties:Array = new Array("maxKn", "minKn", "reinvestmentRate", "maxPbr", "maxPrice", "minPbr", "kn", "averagePrice", "seasons", "pbr", "nav", "year", "roe", "stockID", "minPrice");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,21 +47,21 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
+            model_internal::dependentsOnMap["maxKn"] = new Array();
+            model_internal::dependentsOnMap["minKn"] = new Array();
+            model_internal::dependentsOnMap["reinvestmentRate"] = new Array();
+            model_internal::dependentsOnMap["maxPbr"] = new Array();
+            model_internal::dependentsOnMap["maxPrice"] = new Array();
+            model_internal::dependentsOnMap["minPbr"] = new Array();
+            model_internal::dependentsOnMap["kn"] = new Array();
+            model_internal::dependentsOnMap["averagePrice"] = new Array();
+            model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["pbr"] = new Array();
             model_internal::dependentsOnMap["nav"] = new Array();
-            model_internal::dependentsOnMap["seasons"] = new Array();
-            model_internal::dependentsOnMap["kn"] = new Array();
-            model_internal::dependentsOnMap["minKn"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["roe"] = new Array();
-            model_internal::dependentsOnMap["maxKn"] = new Array();
-            model_internal::dependentsOnMap["maxPbr"] = new Array();
-            model_internal::dependentsOnMap["minPbr"] = new Array();
-            model_internal::dependentsOnMap["minPrice"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
-            model_internal::dependentsOnMap["averagePrice"] = new Array();
-            model_internal::dependentsOnMap["maxPrice"] = new Array();
-            model_internal::dependentsOnMap["reinvestmentRate"] = new Array();
+            model_internal::dependentsOnMap["minPrice"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -69,21 +69,21 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["maxKn"] = "Number";
+        model_internal::propertyTypeMap["minKn"] = "Number";
+        model_internal::propertyTypeMap["reinvestmentRate"] = "Number";
+        model_internal::propertyTypeMap["maxPbr"] = "Number";
+        model_internal::propertyTypeMap["maxPrice"] = "Number";
+        model_internal::propertyTypeMap["minPbr"] = "Number";
+        model_internal::propertyTypeMap["kn"] = "Number";
+        model_internal::propertyTypeMap["averagePrice"] = "Number";
+        model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["pbr"] = "Number";
         model_internal::propertyTypeMap["nav"] = "Number";
-        model_internal::propertyTypeMap["seasons"] = "String";
-        model_internal::propertyTypeMap["kn"] = "Number";
-        model_internal::propertyTypeMap["minKn"] = "Number";
         model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["roe"] = "Number";
-        model_internal::propertyTypeMap["maxKn"] = "Number";
-        model_internal::propertyTypeMap["maxPbr"] = "Number";
-        model_internal::propertyTypeMap["minPbr"] = "Number";
-        model_internal::propertyTypeMap["minPrice"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
-        model_internal::propertyTypeMap["averagePrice"] = "Number";
-        model_internal::propertyTypeMap["maxPrice"] = "Number";
-        model_internal::propertyTypeMap["reinvestmentRate"] = "Number";
+        model_internal::propertyTypeMap["minPrice"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -313,19 +313,37 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]
-    public function get isPbrAvailable():Boolean
+    public function get isMaxKnAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isNavAvailable():Boolean
+    public function get isMinKnAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSeasonsAvailable():Boolean
+    public function get isReinvestmentRateAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMaxPbrAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMaxPriceAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMinPbrAvailable():Boolean
     {
         return true;
     }
@@ -337,7 +355,25 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMinKnAvailable():Boolean
+    public function get isAveragePriceAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isSeasonsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isPbrAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isNavAvailable():Boolean
     {
         return true;
     }
@@ -355,49 +391,13 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMaxKnAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isMaxPbrAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isMinPbrAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isMinPriceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isStockIDAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAveragePriceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isMaxPriceAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isReinvestmentRateAvailable():Boolean
+    public function get isMinPriceAvailable():Boolean
     {
         return true;
     }
@@ -413,19 +413,37 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]   
-    public function get pbrStyle():com.adobe.fiber.styles.Style
+    public function get maxKnStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get navStyle():com.adobe.fiber.styles.Style
+    public function get minKnStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get seasonsStyle():com.adobe.fiber.styles.Style
+    public function get reinvestmentRateStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get maxPbrStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get maxPriceStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get minPbrStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -437,7 +455,25 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]   
-    public function get minKnStyle():com.adobe.fiber.styles.Style
+    public function get averagePriceStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get seasonsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get pbrStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get navStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -455,49 +491,13 @@ internal class _RiskMapWrapperEntityMetadata extends com.adobe.fiber.valueobject
     }
 
     [Bindable(event="propertyChange")]   
-    public function get maxKnStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get maxPbrStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get minPbrStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get minPriceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get averagePriceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get maxPriceStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get reinvestmentRateStyle():com.adobe.fiber.styles.Style
+    public function get minPriceStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

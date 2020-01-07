@@ -58,28 +58,28 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     /**
      * properties
      */
-    private var _internal_exchangeDate : Date;
-    private var _internal_totalSmallLot : int;
-    private var _internal_amount : Number;
-    private var _internal_change : Number;
-    private var _internal_dealerPut : int;
-    private var _internal_volumn : int;
-    private var _internal_newLot : int;
-    private var _internal_newSmallLot : int;
-    private var _internal_topTenNextDiff : int;
-    private var _internal_topTenLotBuyTotal : int;
-    private var _internal_twseIndex : Number;
-    private var _internal_foreignerPut : int;
-    private var _internal_topTenMonthDiff : int;
-    private var _internal_topTenLotSellMonth : int;
-    private var _internal_foreignerComment : String;
-    private var _internal_dealerCall : int;
-    private var _internal_stockLending : int;
-    private var _internal_t50r : int;
-    private var _internal_topTenLotBuyMonth : int;
     private var _internal_totalLot : int;
-    private var _internal_topTenLotSellTotal : int;
+    private var _internal_dealerPut : int;
+    private var _internal_newSmallLot : int;
+    private var _internal_volumn : int;
+    private var _internal_foreignerComment : String;
+    private var _internal_change : Number;
+    private var _internal_stockLending : int;
+    private var _internal_twseIndex : Number;
+    private var _internal_dealerCall : int;
+    private var _internal_topTenLotBuyMonth : int;
+    private var _internal_topTenNextDiff : int;
+    private var _internal_topTenLotSellMonth : int;
+    private var _internal_amount : Number;
+    private var _internal_newLot : int;
+    private var _internal_topTenMonthDiff : int;
     private var _internal_foreignerCall : int;
+    private var _internal_topTenLotBuyTotal : int;
+    private var _internal_totalSmallLot : int;
+    private var _internal_foreignerPut : int;
+    private var _internal_exchangeDate : Date;
+    private var _internal_topTenLotSellTotal : int;
+    private var _internal_t50r : int;
 
     private static var emptyArray:Array = new Array();
 
@@ -106,27 +106,9 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
      */
 
     [Bindable(event="propertyChange")]
-    public function get exchangeDate() : Date
+    public function get totalLot() : int
     {
-        return _internal_exchangeDate;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get totalSmallLot() : int
-    {
-        return _internal_totalSmallLot;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get amount() : Number
-    {
-        return _internal_amount;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get change() : Number
-    {
-        return _internal_change;
+        return _internal_totalLot;
     }
 
     [Bindable(event="propertyChange")]
@@ -136,57 +118,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get volumn() : int
-    {
-        return _internal_volumn;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get newLot() : int
-    {
-        return _internal_newLot;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get newSmallLot() : int
     {
         return _internal_newSmallLot;
     }
 
     [Bindable(event="propertyChange")]
-    public function get topTenNextDiff() : int
+    public function get volumn() : int
     {
-        return _internal_topTenNextDiff;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get topTenLotBuyTotal() : int
-    {
-        return _internal_topTenLotBuyTotal;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get twseIndex() : Number
-    {
-        return _internal_twseIndex;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get foreignerPut() : int
-    {
-        return _internal_foreignerPut;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get topTenMonthDiff() : int
-    {
-        return _internal_topTenMonthDiff;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get topTenLotSellMonth() : int
-    {
-        return _internal_topTenLotSellMonth;
+        return _internal_volumn;
     }
 
     [Bindable(event="propertyChange")]
@@ -196,9 +136,9 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get dealerCall() : int
+    public function get change() : Number
     {
-        return _internal_dealerCall;
+        return _internal_change;
     }
 
     [Bindable(event="propertyChange")]
@@ -208,9 +148,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get t50r() : int
+    public function get twseIndex() : Number
     {
-        return _internal_t50r;
+        return _internal_twseIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get dealerCall() : int
+    {
+        return _internal_dealerCall;
     }
 
     [Bindable(event="propertyChange")]
@@ -220,9 +166,63 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get totalLot() : int
+    public function get topTenNextDiff() : int
     {
-        return _internal_totalLot;
+        return _internal_topTenNextDiff;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get topTenLotSellMonth() : int
+    {
+        return _internal_topTenLotSellMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get amount() : Number
+    {
+        return _internal_amount;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get newLot() : int
+    {
+        return _internal_newLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get topTenMonthDiff() : int
+    {
+        return _internal_topTenMonthDiff;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get foreignerCall() : int
+    {
+        return _internal_foreignerCall;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get topTenLotBuyTotal() : int
+    {
+        return _internal_topTenLotBuyTotal;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get totalSmallLot() : int
+    {
+        return _internal_totalSmallLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get foreignerPut() : int
+    {
+        return _internal_foreignerPut;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get exchangeDate() : Date
+    {
+        return _internal_exchangeDate;
     }
 
     [Bindable(event="propertyChange")]
@@ -232,9 +232,9 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get foreignerCall() : int
+    public function get t50r() : int
     {
-        return _internal_foreignerCall;
+        return _internal_t50r;
     }
 
     public function clearAssociations() : void
@@ -245,43 +245,13 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
      * data/source property setters
      */
 
-    public function set exchangeDate(value:Date) : void
+    public function set totalLot(value:int) : void
     {
-        var oldValue:Date = _internal_exchangeDate;
+        var oldValue:int = _internal_totalLot;
         if (oldValue !== value)
         {
-            _internal_exchangeDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
-        }
-    }
-
-    public function set totalSmallLot(value:int) : void
-    {
-        var oldValue:int = _internal_totalSmallLot;
-        if (oldValue !== value)
-        {
-            _internal_totalSmallLot = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalSmallLot", oldValue, _internal_totalSmallLot));
-        }
-    }
-
-    public function set amount(value:Number) : void
-    {
-        var oldValue:Number = _internal_amount;
-        if (oldValue !== value)
-        {
-            _internal_amount = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
-        }
-    }
-
-    public function set change(value:Number) : void
-    {
-        var oldValue:Number = _internal_change;
-        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_change = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
+            _internal_totalLot = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalLot", oldValue, _internal_totalLot));
         }
     }
 
@@ -295,26 +265,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set volumn(value:int) : void
-    {
-        var oldValue:int = _internal_volumn;
-        if (oldValue !== value)
-        {
-            _internal_volumn = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "volumn", oldValue, _internal_volumn));
-        }
-    }
-
-    public function set newLot(value:int) : void
-    {
-        var oldValue:int = _internal_newLot;
-        if (oldValue !== value)
-        {
-            _internal_newLot = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "newLot", oldValue, _internal_newLot));
-        }
-    }
-
     public function set newSmallLot(value:int) : void
     {
         var oldValue:int = _internal_newSmallLot;
@@ -325,63 +275,13 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set topTenNextDiff(value:int) : void
+    public function set volumn(value:int) : void
     {
-        var oldValue:int = _internal_topTenNextDiff;
+        var oldValue:int = _internal_volumn;
         if (oldValue !== value)
         {
-            _internal_topTenNextDiff = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenNextDiff", oldValue, _internal_topTenNextDiff));
-        }
-    }
-
-    public function set topTenLotBuyTotal(value:int) : void
-    {
-        var oldValue:int = _internal_topTenLotBuyTotal;
-        if (oldValue !== value)
-        {
-            _internal_topTenLotBuyTotal = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotBuyTotal", oldValue, _internal_topTenLotBuyTotal));
-        }
-    }
-
-    public function set twseIndex(value:Number) : void
-    {
-        var oldValue:Number = _internal_twseIndex;
-        if (isNaN(_internal_twseIndex) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_twseIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseIndex", oldValue, _internal_twseIndex));
-        }
-    }
-
-    public function set foreignerPut(value:int) : void
-    {
-        var oldValue:int = _internal_foreignerPut;
-        if (oldValue !== value)
-        {
-            _internal_foreignerPut = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerPut", oldValue, _internal_foreignerPut));
-        }
-    }
-
-    public function set topTenMonthDiff(value:int) : void
-    {
-        var oldValue:int = _internal_topTenMonthDiff;
-        if (oldValue !== value)
-        {
-            _internal_topTenMonthDiff = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenMonthDiff", oldValue, _internal_topTenMonthDiff));
-        }
-    }
-
-    public function set topTenLotSellMonth(value:int) : void
-    {
-        var oldValue:int = _internal_topTenLotSellMonth;
-        if (oldValue !== value)
-        {
-            _internal_topTenLotSellMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotSellMonth", oldValue, _internal_topTenLotSellMonth));
+            _internal_volumn = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "volumn", oldValue, _internal_volumn));
         }
     }
 
@@ -395,13 +295,13 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set dealerCall(value:int) : void
+    public function set change(value:Number) : void
     {
-        var oldValue:int = _internal_dealerCall;
-        if (oldValue !== value)
+        var oldValue:Number = _internal_change;
+        if (isNaN(_internal_change) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_dealerCall = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dealerCall", oldValue, _internal_dealerCall));
+            _internal_change = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "change", oldValue, _internal_change));
         }
     }
 
@@ -415,13 +315,23 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set t50r(value:int) : void
+    public function set twseIndex(value:Number) : void
     {
-        var oldValue:int = _internal_t50r;
+        var oldValue:Number = _internal_twseIndex;
+        if (isNaN(_internal_twseIndex) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_twseIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twseIndex", oldValue, _internal_twseIndex));
+        }
+    }
+
+    public function set dealerCall(value:int) : void
+    {
+        var oldValue:int = _internal_dealerCall;
         if (oldValue !== value)
         {
-            _internal_t50r = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "t50r", oldValue, _internal_t50r));
+            _internal_dealerCall = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "dealerCall", oldValue, _internal_dealerCall));
         }
     }
 
@@ -435,13 +345,103 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set totalLot(value:int) : void
+    public function set topTenNextDiff(value:int) : void
     {
-        var oldValue:int = _internal_totalLot;
+        var oldValue:int = _internal_topTenNextDiff;
         if (oldValue !== value)
         {
-            _internal_totalLot = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalLot", oldValue, _internal_totalLot));
+            _internal_topTenNextDiff = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenNextDiff", oldValue, _internal_topTenNextDiff));
+        }
+    }
+
+    public function set topTenLotSellMonth(value:int) : void
+    {
+        var oldValue:int = _internal_topTenLotSellMonth;
+        if (oldValue !== value)
+        {
+            _internal_topTenLotSellMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotSellMonth", oldValue, _internal_topTenLotSellMonth));
+        }
+    }
+
+    public function set amount(value:Number) : void
+    {
+        var oldValue:Number = _internal_amount;
+        if (oldValue !== value)
+        {
+            _internal_amount = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
+        }
+    }
+
+    public function set newLot(value:int) : void
+    {
+        var oldValue:int = _internal_newLot;
+        if (oldValue !== value)
+        {
+            _internal_newLot = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "newLot", oldValue, _internal_newLot));
+        }
+    }
+
+    public function set topTenMonthDiff(value:int) : void
+    {
+        var oldValue:int = _internal_topTenMonthDiff;
+        if (oldValue !== value)
+        {
+            _internal_topTenMonthDiff = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenMonthDiff", oldValue, _internal_topTenMonthDiff));
+        }
+    }
+
+    public function set foreignerCall(value:int) : void
+    {
+        var oldValue:int = _internal_foreignerCall;
+        if (oldValue !== value)
+        {
+            _internal_foreignerCall = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerCall", oldValue, _internal_foreignerCall));
+        }
+    }
+
+    public function set topTenLotBuyTotal(value:int) : void
+    {
+        var oldValue:int = _internal_topTenLotBuyTotal;
+        if (oldValue !== value)
+        {
+            _internal_topTenLotBuyTotal = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotBuyTotal", oldValue, _internal_topTenLotBuyTotal));
+        }
+    }
+
+    public function set totalSmallLot(value:int) : void
+    {
+        var oldValue:int = _internal_totalSmallLot;
+        if (oldValue !== value)
+        {
+            _internal_totalSmallLot = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalSmallLot", oldValue, _internal_totalSmallLot));
+        }
+    }
+
+    public function set foreignerPut(value:int) : void
+    {
+        var oldValue:int = _internal_foreignerPut;
+        if (oldValue !== value)
+        {
+            _internal_foreignerPut = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerPut", oldValue, _internal_foreignerPut));
+        }
+    }
+
+    public function set exchangeDate(value:Date) : void
+    {
+        var oldValue:Date = _internal_exchangeDate;
+        if (oldValue !== value)
+        {
+            _internal_exchangeDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 
@@ -455,13 +455,13 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set foreignerCall(value:int) : void
+    public function set t50r(value:int) : void
     {
-        var oldValue:int = _internal_foreignerCall;
+        var oldValue:int = _internal_t50r;
         if (oldValue !== value)
         {
-            _internal_foreignerCall = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerCall", oldValue, _internal_foreignerCall));
+            _internal_t50r = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "t50r", oldValue, _internal_t50r));
         }
     }
 

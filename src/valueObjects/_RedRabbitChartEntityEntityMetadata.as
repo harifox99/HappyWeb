@@ -20,14 +20,14 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("fourYearsAgo", "month", "latestYear", "year", "lastYear", "fiveYearsAgo", "threeYearsAgo", "beforeLastYear");
+    model_internal static var allProperties:Array = new Array("fiveYearsAgo", "beforeLastYear", "lastYear", "latestYear", "month", "year", "fourYearsAgo", "threeYearsAgo");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("fourYearsAgo", "month", "latestYear", "year", "lastYear", "fiveYearsAgo", "threeYearsAgo", "beforeLastYear");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("fiveYearsAgo", "beforeLastYear", "lastYear", "latestYear", "month", "year", "fourYearsAgo", "threeYearsAgo");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("fourYearsAgo", "month", "latestYear", "year", "lastYear", "fiveYearsAgo", "threeYearsAgo", "beforeLastYear");
+    model_internal static var dataProperties:Array = new Array("fiveYearsAgo", "beforeLastYear", "lastYear", "latestYear", "month", "year", "fourYearsAgo", "threeYearsAgo");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("fourYearsAgo", "month", "latestYear", "year", "lastYear", "fiveYearsAgo", "threeYearsAgo", "beforeLastYear");
+    model_internal static var nonDerivedProperties:Array = new Array("fiveYearsAgo", "beforeLastYear", "lastYear", "latestYear", "month", "year", "fourYearsAgo", "threeYearsAgo");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,14 +47,14 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["fourYearsAgo"] = new Array();
-            model_internal::dependentsOnMap["month"] = new Array();
-            model_internal::dependentsOnMap["latestYear"] = new Array();
-            model_internal::dependentsOnMap["year"] = new Array();
-            model_internal::dependentsOnMap["lastYear"] = new Array();
             model_internal::dependentsOnMap["fiveYearsAgo"] = new Array();
-            model_internal::dependentsOnMap["threeYearsAgo"] = new Array();
             model_internal::dependentsOnMap["beforeLastYear"] = new Array();
+            model_internal::dependentsOnMap["lastYear"] = new Array();
+            model_internal::dependentsOnMap["latestYear"] = new Array();
+            model_internal::dependentsOnMap["month"] = new Array();
+            model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["fourYearsAgo"] = new Array();
+            model_internal::dependentsOnMap["threeYearsAgo"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -62,14 +62,14 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["fourYearsAgo"] = "int";
-        model_internal::propertyTypeMap["month"] = "String";
-        model_internal::propertyTypeMap["latestYear"] = "int";
-        model_internal::propertyTypeMap["year"] = "String";
-        model_internal::propertyTypeMap["lastYear"] = "int";
         model_internal::propertyTypeMap["fiveYearsAgo"] = "int";
-        model_internal::propertyTypeMap["threeYearsAgo"] = "int";
         model_internal::propertyTypeMap["beforeLastYear"] = "int";
+        model_internal::propertyTypeMap["lastYear"] = "int";
+        model_internal::propertyTypeMap["latestYear"] = "int";
+        model_internal::propertyTypeMap["month"] = "String";
+        model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["fourYearsAgo"] = "int";
+        model_internal::propertyTypeMap["threeYearsAgo"] = "int";
 
         model_internal::_instance = value;
     }
@@ -299,25 +299,13 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
     }
 
     [Bindable(event="propertyChange")]
-    public function get isFourYearsAgoAvailable():Boolean
+    public function get isFiveYearsAgoAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMonthAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isLatestYearAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isYearAvailable():Boolean
+    public function get isBeforeLastYearAvailable():Boolean
     {
         return true;
     }
@@ -329,19 +317,31 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
     }
 
     [Bindable(event="propertyChange")]
-    public function get isFiveYearsAgoAvailable():Boolean
+    public function get isLatestYearAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isMonthAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isYearAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isFourYearsAgoAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isThreeYearsAgoAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isBeforeLastYearAvailable():Boolean
     {
         return true;
     }
@@ -357,25 +357,13 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
     }
 
     [Bindable(event="propertyChange")]   
-    public function get fourYearsAgoStyle():com.adobe.fiber.styles.Style
+    public function get fiveYearsAgoStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get monthStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get latestYearStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get yearStyle():com.adobe.fiber.styles.Style
+    public function get beforeLastYearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -387,19 +375,31 @@ internal class _RedRabbitChartEntityEntityMetadata extends com.adobe.fiber.value
     }
 
     [Bindable(event="propertyChange")]   
-    public function get fiveYearsAgoStyle():com.adobe.fiber.styles.Style
+    public function get latestYearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get monthStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get yearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get fourYearsAgoStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get threeYearsAgoStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get beforeLastYearStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

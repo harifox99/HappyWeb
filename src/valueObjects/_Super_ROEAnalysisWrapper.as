@@ -58,13 +58,13 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
     /**
      * properties
      */
-    private var _internal_netProfitMargin : Number;
-    private var _internal_seasons : String;
     private var _internal_totalAssetTurnover : Number;
-    private var _internal_equityMultiplier : Number;
+    private var _internal_seasons : String;
+    private var _internal_netProfitMargin : Number;
     private var _internal_year : String;
-    private var _internal_stockID : String;
     private var _internal_roe : Number;
+    private var _internal_stockID : String;
+    private var _internal_equityMultiplier : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -91,9 +91,9 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
      */
 
     [Bindable(event="propertyChange")]
-    public function get netProfitMargin() : Number
+    public function get totalAssetTurnover() : Number
     {
-        return _internal_netProfitMargin;
+        return _internal_totalAssetTurnover;
     }
 
     [Bindable(event="propertyChange")]
@@ -103,15 +103,9 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
     }
 
     [Bindable(event="propertyChange")]
-    public function get totalAssetTurnover() : Number
+    public function get netProfitMargin() : Number
     {
-        return _internal_totalAssetTurnover;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get equityMultiplier() : Number
-    {
-        return _internal_equityMultiplier;
+        return _internal_netProfitMargin;
     }
 
     [Bindable(event="propertyChange")]
@@ -121,15 +115,21 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
     }
 
     [Bindable(event="propertyChange")]
+    public function get roe() : Number
+    {
+        return _internal_roe;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
     }
 
     [Bindable(event="propertyChange")]
-    public function get roe() : Number
+    public function get equityMultiplier() : Number
     {
-        return _internal_roe;
+        return _internal_equityMultiplier;
     }
 
     public function clearAssociations() : void
@@ -140,13 +140,13 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
      * data/source property setters
      */
 
-    public function set netProfitMargin(value:Number) : void
+    public function set totalAssetTurnover(value:Number) : void
     {
-        var oldValue:Number = _internal_netProfitMargin;
-        if (isNaN(_internal_netProfitMargin) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_totalAssetTurnover;
+        if (isNaN(_internal_totalAssetTurnover) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_netProfitMargin = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "netProfitMargin", oldValue, _internal_netProfitMargin));
+            _internal_totalAssetTurnover = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalAssetTurnover", oldValue, _internal_totalAssetTurnover));
         }
     }
 
@@ -160,23 +160,13 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
         }
     }
 
-    public function set totalAssetTurnover(value:Number) : void
+    public function set netProfitMargin(value:Number) : void
     {
-        var oldValue:Number = _internal_totalAssetTurnover;
-        if (isNaN(_internal_totalAssetTurnover) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_netProfitMargin;
+        if (isNaN(_internal_netProfitMargin) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_totalAssetTurnover = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalAssetTurnover", oldValue, _internal_totalAssetTurnover));
-        }
-    }
-
-    public function set equityMultiplier(value:Number) : void
-    {
-        var oldValue:Number = _internal_equityMultiplier;
-        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_equityMultiplier = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
+            _internal_netProfitMargin = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "netProfitMargin", oldValue, _internal_netProfitMargin));
         }
     }
 
@@ -190,6 +180,16 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
         }
     }
 
+    public function set roe(value:Number) : void
+    {
+        var oldValue:Number = _internal_roe;
+        if (isNaN(_internal_roe) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_roe = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roe", oldValue, _internal_roe));
+        }
+    }
+
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -200,13 +200,13 @@ public class _Super_ROEAnalysisWrapper extends flash.events.EventDispatcher impl
         }
     }
 
-    public function set roe(value:Number) : void
+    public function set equityMultiplier(value:Number) : void
     {
-        var oldValue:Number = _internal_roe;
-        if (isNaN(_internal_roe) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_equityMultiplier;
+        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_roe = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "roe", oldValue, _internal_roe));
+            _internal_equityMultiplier = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
         }
     }
 

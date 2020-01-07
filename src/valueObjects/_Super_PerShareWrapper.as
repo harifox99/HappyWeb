@@ -58,12 +58,12 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
     /**
      * properties
      */
+    private var _internal_eps : Number;
+    private var _internal_incomePerShare : Number;
     private var _internal_seasons : String;
+    private var _internal_revenuePerShare : Number;
     private var _internal_year : String;
     private var _internal_stockID : String;
-    private var _internal_eps : Number;
-    private var _internal_revenuePerShare : Number;
-    private var _internal_incomePerShare : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -90,9 +90,27 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
      */
 
     [Bindable(event="propertyChange")]
+    public function get eps() : Number
+    {
+        return _internal_eps;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get incomePerShare() : Number
+    {
+        return _internal_incomePerShare;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get seasons() : String
     {
         return _internal_seasons;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get revenuePerShare() : Number
+    {
+        return _internal_revenuePerShare;
     }
 
     [Bindable(event="propertyChange")]
@@ -107,24 +125,6 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
         return _internal_stockID;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get eps() : Number
-    {
-        return _internal_eps;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get revenuePerShare() : Number
-    {
-        return _internal_revenuePerShare;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get incomePerShare() : Number
-    {
-        return _internal_incomePerShare;
-    }
-
     public function clearAssociations() : void
     {
     }
@@ -133,6 +133,26 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
      * data/source property setters
      */
 
+    public function set eps(value:Number) : void
+    {
+        var oldValue:Number = _internal_eps;
+        if (isNaN(_internal_eps) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_eps = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "eps", oldValue, _internal_eps));
+        }
+    }
+
+    public function set incomePerShare(value:Number) : void
+    {
+        var oldValue:Number = _internal_incomePerShare;
+        if (isNaN(_internal_incomePerShare) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_incomePerShare = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomePerShare", oldValue, _internal_incomePerShare));
+        }
+    }
+
     public function set seasons(value:String) : void
     {
         var oldValue:String = _internal_seasons;
@@ -140,6 +160,16 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
         {
             _internal_seasons = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "seasons", oldValue, _internal_seasons));
+        }
+    }
+
+    public function set revenuePerShare(value:Number) : void
+    {
+        var oldValue:Number = _internal_revenuePerShare;
+        if (isNaN(_internal_revenuePerShare) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_revenuePerShare = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "revenuePerShare", oldValue, _internal_revenuePerShare));
         }
     }
 
@@ -160,36 +190,6 @@ public class _Super_PerShareWrapper extends flash.events.EventDispatcher impleme
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
-        }
-    }
-
-    public function set eps(value:Number) : void
-    {
-        var oldValue:Number = _internal_eps;
-        if (isNaN(_internal_eps) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_eps = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "eps", oldValue, _internal_eps));
-        }
-    }
-
-    public function set revenuePerShare(value:Number) : void
-    {
-        var oldValue:Number = _internal_revenuePerShare;
-        if (isNaN(_internal_revenuePerShare) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_revenuePerShare = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "revenuePerShare", oldValue, _internal_revenuePerShare));
-        }
-    }
-
-    public function set incomePerShare(value:Number) : void
-    {
-        var oldValue:Number = _internal_incomePerShare;
-        if (isNaN(_internal_incomePerShare) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_incomePerShare = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomePerShare", oldValue, _internal_incomePerShare));
         }
     }
 

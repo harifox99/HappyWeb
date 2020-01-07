@@ -58,20 +58,20 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     /**
      * properties
      */
+    private var _internal_employment : String;
+    private var _internal_newOrders : String;
+    private var _internal_spHigh : String;
     private var _internal_date : String;
-    private var _internal_year : String;
     private var _internal_production : String;
     private var _internal_yearMonth : Date;
-    private var _internal_spOpen : String;
-    private var _internal_employment : String;
-    private var _internal_baseline : String;
     private var _internal_pmi : String;
-    private var _internal_newOrders : String;
-    private var _internal_deliveries : String;
     private var _internal_inventories : String;
-    private var _internal_spClose : String;
-    private var _internal_spHigh : String;
+    private var _internal_spOpen : String;
     private var _internal_spLow : String;
+    private var _internal_spClose : String;
+    private var _internal_year : String;
+    private var _internal_baseline : String;
+    private var _internal_deliveries : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -96,15 +96,27 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
      */
 
     [Bindable(event="propertyChange")]
-    public function get date() : String
+    public function get employment() : String
     {
-        return _internal_date;
+        return _internal_employment;
     }
 
     [Bindable(event="propertyChange")]
-    public function get year() : String
+    public function get newOrders() : String
     {
-        return _internal_year;
+        return _internal_newOrders;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get spHigh() : String
+    {
+        return _internal_spHigh;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get date() : String
+    {
+        return _internal_date;
     }
 
     [Bindable(event="propertyChange")]
@@ -120,39 +132,9 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get spOpen() : String
-    {
-        return _internal_spOpen;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get employment() : String
-    {
-        return _internal_employment;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get baseline() : String
-    {
-        return _internal_baseline;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get pmi() : String
     {
         return _internal_pmi;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get newOrders() : String
-    {
-        return _internal_newOrders;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get deliveries() : String
-    {
-        return _internal_deliveries;
     }
 
     [Bindable(event="propertyChange")]
@@ -162,21 +144,39 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
     }
 
     [Bindable(event="propertyChange")]
-    public function get spClose() : String
+    public function get spOpen() : String
     {
-        return _internal_spClose;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get spHigh() : String
-    {
-        return _internal_spHigh;
+        return _internal_spOpen;
     }
 
     [Bindable(event="propertyChange")]
     public function get spLow() : String
     {
         return _internal_spLow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get spClose() : String
+    {
+        return _internal_spClose;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get year() : String
+    {
+        return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get baseline() : String
+    {
+        return _internal_baseline;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get deliveries() : String
+    {
+        return _internal_deliveries;
     }
 
     public function clearAssociations() : void
@@ -187,6 +187,36 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
      * data/source property setters
      */
 
+    public function set employment(value:String) : void
+    {
+        var oldValue:String = _internal_employment;
+        if (oldValue !== value)
+        {
+            _internal_employment = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "employment", oldValue, _internal_employment));
+        }
+    }
+
+    public function set newOrders(value:String) : void
+    {
+        var oldValue:String = _internal_newOrders;
+        if (oldValue !== value)
+        {
+            _internal_newOrders = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "newOrders", oldValue, _internal_newOrders));
+        }
+    }
+
+    public function set spHigh(value:String) : void
+    {
+        var oldValue:String = _internal_spHigh;
+        if (oldValue !== value)
+        {
+            _internal_spHigh = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spHigh", oldValue, _internal_spHigh));
+        }
+    }
+
     public function set date(value:String) : void
     {
         var oldValue:String = _internal_date;
@@ -194,16 +224,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_date = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "date", oldValue, _internal_date));
-        }
-    }
-
-    public function set year(value:String) : void
-    {
-        var oldValue:String = _internal_year;
-        if (oldValue !== value)
-        {
-            _internal_year = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
         }
     }
 
@@ -227,36 +247,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set spOpen(value:String) : void
-    {
-        var oldValue:String = _internal_spOpen;
-        if (oldValue !== value)
-        {
-            _internal_spOpen = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spOpen", oldValue, _internal_spOpen));
-        }
-    }
-
-    public function set employment(value:String) : void
-    {
-        var oldValue:String = _internal_employment;
-        if (oldValue !== value)
-        {
-            _internal_employment = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "employment", oldValue, _internal_employment));
-        }
-    }
-
-    public function set baseline(value:String) : void
-    {
-        var oldValue:String = _internal_baseline;
-        if (oldValue !== value)
-        {
-            _internal_baseline = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "baseline", oldValue, _internal_baseline));
-        }
-    }
-
     public function set pmi(value:String) : void
     {
         var oldValue:String = _internal_pmi;
@@ -264,26 +254,6 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_pmi = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pmi", oldValue, _internal_pmi));
-        }
-    }
-
-    public function set newOrders(value:String) : void
-    {
-        var oldValue:String = _internal_newOrders;
-        if (oldValue !== value)
-        {
-            _internal_newOrders = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "newOrders", oldValue, _internal_newOrders));
-        }
-    }
-
-    public function set deliveries(value:String) : void
-    {
-        var oldValue:String = _internal_deliveries;
-        if (oldValue !== value)
-        {
-            _internal_deliveries = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "deliveries", oldValue, _internal_deliveries));
         }
     }
 
@@ -297,23 +267,13 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         }
     }
 
-    public function set spClose(value:String) : void
+    public function set spOpen(value:String) : void
     {
-        var oldValue:String = _internal_spClose;
+        var oldValue:String = _internal_spOpen;
         if (oldValue !== value)
         {
-            _internal_spClose = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spClose", oldValue, _internal_spClose));
-        }
-    }
-
-    public function set spHigh(value:String) : void
-    {
-        var oldValue:String = _internal_spHigh;
-        if (oldValue !== value)
-        {
-            _internal_spHigh = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spHigh", oldValue, _internal_spHigh));
+            _internal_spOpen = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spOpen", oldValue, _internal_spOpen));
         }
     }
 
@@ -324,6 +284,46 @@ public class _Super_PMIndexEntity extends flash.events.EventDispatcher implement
         {
             _internal_spLow = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spLow", oldValue, _internal_spLow));
+        }
+    }
+
+    public function set spClose(value:String) : void
+    {
+        var oldValue:String = _internal_spClose;
+        if (oldValue !== value)
+        {
+            _internal_spClose = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "spClose", oldValue, _internal_spClose));
+        }
+    }
+
+    public function set year(value:String) : void
+    {
+        var oldValue:String = _internal_year;
+        if (oldValue !== value)
+        {
+            _internal_year = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set baseline(value:String) : void
+    {
+        var oldValue:String = _internal_baseline;
+        if (oldValue !== value)
+        {
+            _internal_baseline = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "baseline", oldValue, _internal_baseline));
+        }
+    }
+
+    public function set deliveries(value:String) : void
+    {
+        var oldValue:String = _internal_deliveries;
+        if (oldValue !== value)
+        {
+            _internal_deliveries = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "deliveries", oldValue, _internal_deliveries));
         }
     }
 

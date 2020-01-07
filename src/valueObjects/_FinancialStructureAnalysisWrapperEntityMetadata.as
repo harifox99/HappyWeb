@@ -20,14 +20,14 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("debtRatio", "seasons", "equityMultiplier", "year", "stockID", "bankLiability", "holdersEquityRatio");
+    model_internal static var allProperties:Array = new Array("seasons", "holdersEquityRatio", "debtRatio", "year", "equityMultiplier", "stockID", "bankLiability");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("debtRatio", "seasons", "equityMultiplier", "year", "stockID", "bankLiability", "holdersEquityRatio");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("seasons", "holdersEquityRatio", "debtRatio", "year", "equityMultiplier", "stockID", "bankLiability");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("debtRatio", "seasons", "equityMultiplier", "year", "stockID", "bankLiability", "holdersEquityRatio");
+    model_internal static var dataProperties:Array = new Array("seasons", "holdersEquityRatio", "debtRatio", "year", "equityMultiplier", "stockID", "bankLiability");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("debtRatio", "seasons", "equityMultiplier", "year", "stockID", "bankLiability", "holdersEquityRatio");
+    model_internal static var nonDerivedProperties:Array = new Array("seasons", "holdersEquityRatio", "debtRatio", "year", "equityMultiplier", "stockID", "bankLiability");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,13 +47,13 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["debtRatio"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
-            model_internal::dependentsOnMap["equityMultiplier"] = new Array();
+            model_internal::dependentsOnMap["holdersEquityRatio"] = new Array();
+            model_internal::dependentsOnMap["debtRatio"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
+            model_internal::dependentsOnMap["equityMultiplier"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
             model_internal::dependentsOnMap["bankLiability"] = new Array();
-            model_internal::dependentsOnMap["holdersEquityRatio"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -61,13 +61,13 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["debtRatio"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
-        model_internal::propertyTypeMap["equityMultiplier"] = "Number";
+        model_internal::propertyTypeMap["holdersEquityRatio"] = "Number";
+        model_internal::propertyTypeMap["debtRatio"] = "Number";
         model_internal::propertyTypeMap["year"] = "String";
+        model_internal::propertyTypeMap["equityMultiplier"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
         model_internal::propertyTypeMap["bankLiability"] = "Number";
-        model_internal::propertyTypeMap["holdersEquityRatio"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -297,25 +297,31 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
     }
 
     [Bindable(event="propertyChange")]
-    public function get isDebtRatioAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isSeasonsAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isEquityMultiplierAvailable():Boolean
+    public function get isHoldersEquityRatioAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isDebtRatioAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isYearAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isEquityMultiplierAvailable():Boolean
     {
         return true;
     }
@@ -332,12 +338,6 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
         return true;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get isHoldersEquityRatioAvailable():Boolean
-    {
-        return true;
-    }
-
 
     /**
      * derived property recalculation
@@ -349,25 +349,31 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
     }
 
     [Bindable(event="propertyChange")]   
-    public function get debtRatioStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get seasonsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get equityMultiplierStyle():com.adobe.fiber.styles.Style
+    public function get holdersEquityRatioStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get debtRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get yearStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get equityMultiplierStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -380,12 +386,6 @@ internal class _FinancialStructureAnalysisWrapperEntityMetadata extends com.adob
 
     [Bindable(event="propertyChange")]   
     public function get bankLiabilityStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get holdersEquityRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

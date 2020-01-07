@@ -58,13 +58,13 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     /**
      * properties
      */
-    private var _internal_debtRatio : Number;
     private var _internal_seasons : String;
-    private var _internal_equityMultiplier : Number;
+    private var _internal_holdersEquityRatio : Number;
+    private var _internal_debtRatio : Number;
     private var _internal_year : String;
+    private var _internal_equityMultiplier : Number;
     private var _internal_stockID : String;
     private var _internal_bankLiability : Number;
-    private var _internal_holdersEquityRatio : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -91,27 +91,33 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
      */
 
     [Bindable(event="propertyChange")]
-    public function get debtRatio() : Number
-    {
-        return _internal_debtRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get seasons() : String
     {
         return _internal_seasons;
     }
 
     [Bindable(event="propertyChange")]
-    public function get equityMultiplier() : Number
+    public function get holdersEquityRatio() : Number
     {
-        return _internal_equityMultiplier;
+        return _internal_holdersEquityRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get debtRatio() : Number
+    {
+        return _internal_debtRatio;
     }
 
     [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get equityMultiplier() : Number
+    {
+        return _internal_equityMultiplier;
     }
 
     [Bindable(event="propertyChange")]
@@ -126,12 +132,6 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         return _internal_bankLiability;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get holdersEquityRatio() : Number
-    {
-        return _internal_holdersEquityRatio;
-    }
-
     public function clearAssociations() : void
     {
     }
@@ -139,16 +139,6 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
     /**
      * data/source property setters
      */
-
-    public function set debtRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_debtRatio;
-        if (isNaN(_internal_debtRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_debtRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "debtRatio", oldValue, _internal_debtRatio));
-        }
-    }
 
     public function set seasons(value:String) : void
     {
@@ -160,13 +150,23 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         }
     }
 
-    public function set equityMultiplier(value:Number) : void
+    public function set holdersEquityRatio(value:Number) : void
     {
-        var oldValue:Number = _internal_equityMultiplier;
-        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_holdersEquityRatio;
+        if (isNaN(_internal_holdersEquityRatio) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_equityMultiplier = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
+            _internal_holdersEquityRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "holdersEquityRatio", oldValue, _internal_holdersEquityRatio));
+        }
+    }
+
+    public function set debtRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_debtRatio;
+        if (isNaN(_internal_debtRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_debtRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "debtRatio", oldValue, _internal_debtRatio));
         }
     }
 
@@ -177,6 +177,16 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         {
             _internal_year = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "year", oldValue, _internal_year));
+        }
+    }
+
+    public function set equityMultiplier(value:Number) : void
+    {
+        var oldValue:Number = _internal_equityMultiplier;
+        if (isNaN(_internal_equityMultiplier) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_equityMultiplier = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "equityMultiplier", oldValue, _internal_equityMultiplier));
         }
     }
 
@@ -197,16 +207,6 @@ public class _Super_FinancialStructureAnalysisWrapper extends flash.events.Event
         {
             _internal_bankLiability = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "bankLiability", oldValue, _internal_bankLiability));
-        }
-    }
-
-    public function set holdersEquityRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_holdersEquityRatio;
-        if (isNaN(_internal_holdersEquityRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_holdersEquityRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "holdersEquityRatio", oldValue, _internal_holdersEquityRatio));
         }
     }
 

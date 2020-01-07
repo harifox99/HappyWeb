@@ -20,14 +20,14 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("api_key", "file_type", "limit", "observation_start", "observation_init", "observation_end");
+    model_internal static var allProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("api_key", "file_type", "limit", "observation_start", "observation_init", "observation_end");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("api_key", "file_type", "limit", "observation_start", "observation_init", "observation_end");
+    model_internal static var dataProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("api_key", "file_type", "limit", "observation_start", "observation_init", "observation_end");
+    model_internal static var nonDerivedProperties:Array = new Array("limit", "observation_init", "observation_end", "api_key", "observation_start", "file_type");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,12 +47,12 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["api_key"] = new Array();
-            model_internal::dependentsOnMap["file_type"] = new Array();
             model_internal::dependentsOnMap["limit"] = new Array();
-            model_internal::dependentsOnMap["observation_start"] = new Array();
             model_internal::dependentsOnMap["observation_init"] = new Array();
             model_internal::dependentsOnMap["observation_end"] = new Array();
+            model_internal::dependentsOnMap["api_key"] = new Array();
+            model_internal::dependentsOnMap["observation_start"] = new Array();
+            model_internal::dependentsOnMap["file_type"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -60,12 +60,12 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["api_key"] = "String";
-        model_internal::propertyTypeMap["file_type"] = "String";
         model_internal::propertyTypeMap["limit"] = "String";
-        model_internal::propertyTypeMap["observation_start"] = "String";
         model_internal::propertyTypeMap["observation_init"] = "String";
         model_internal::propertyTypeMap["observation_end"] = "String";
+        model_internal::propertyTypeMap["api_key"] = "String";
+        model_internal::propertyTypeMap["observation_start"] = "String";
+        model_internal::propertyTypeMap["file_type"] = "String";
 
         model_internal::_instance = value;
     }
@@ -295,25 +295,7 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
     }
 
     [Bindable(event="propertyChange")]
-    public function get isApi_keyAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isFile_typeAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isLimitAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isObservation_startAvailable():Boolean
     {
         return true;
     }
@@ -330,6 +312,24 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
         return true;
     }
 
+    [Bindable(event="propertyChange")]
+    public function get isApi_keyAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isObservation_startAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isFile_typeAvailable():Boolean
+    {
+        return true;
+    }
+
 
     /**
      * derived property recalculation
@@ -341,25 +341,7 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
     }
 
     [Bindable(event="propertyChange")]   
-    public function get api_keyStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get file_typeStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get limitStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get observation_startStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -372,6 +354,24 @@ internal class _FredEconomicUrlEntityMetadata extends com.adobe.fiber.valueobjec
 
     [Bindable(event="propertyChange")]   
     public function get observation_endStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get api_keyStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get observation_startStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get file_typeStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

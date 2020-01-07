@@ -20,14 +20,14 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("seasons", "inventoryRevenueRatio", "year", "grossProfitRatio", "stockID", "incomeBeforeTaxRatio", "operatingProfitRatio");
+    model_internal static var allProperties:Array = new Array("incomeBeforeTaxRatio", "seasons", "grossProfitRatio", "inventoryRevenueRatio", "year", "operatingProfitRatio", "stockID");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("seasons", "inventoryRevenueRatio", "year", "grossProfitRatio", "stockID", "incomeBeforeTaxRatio", "operatingProfitRatio");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("incomeBeforeTaxRatio", "seasons", "grossProfitRatio", "inventoryRevenueRatio", "year", "operatingProfitRatio", "stockID");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("seasons", "inventoryRevenueRatio", "year", "grossProfitRatio", "stockID", "incomeBeforeTaxRatio", "operatingProfitRatio");
+    model_internal static var dataProperties:Array = new Array("incomeBeforeTaxRatio", "seasons", "grossProfitRatio", "inventoryRevenueRatio", "year", "operatingProfitRatio", "stockID");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("seasons", "inventoryRevenueRatio", "year", "grossProfitRatio", "stockID", "incomeBeforeTaxRatio", "operatingProfitRatio");
+    model_internal static var nonDerivedProperties:Array = new Array("incomeBeforeTaxRatio", "seasons", "grossProfitRatio", "inventoryRevenueRatio", "year", "operatingProfitRatio", "stockID");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,13 +47,13 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
+            model_internal::dependentsOnMap["incomeBeforeTaxRatio"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
+            model_internal::dependentsOnMap["grossProfitRatio"] = new Array();
             model_internal::dependentsOnMap["inventoryRevenueRatio"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
-            model_internal::dependentsOnMap["grossProfitRatio"] = new Array();
-            model_internal::dependentsOnMap["stockID"] = new Array();
-            model_internal::dependentsOnMap["incomeBeforeTaxRatio"] = new Array();
             model_internal::dependentsOnMap["operatingProfitRatio"] = new Array();
+            model_internal::dependentsOnMap["stockID"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -61,13 +61,13 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
+        model_internal::propertyTypeMap["incomeBeforeTaxRatio"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
+        model_internal::propertyTypeMap["grossProfitRatio"] = "Number";
         model_internal::propertyTypeMap["inventoryRevenueRatio"] = "Number";
         model_internal::propertyTypeMap["year"] = "String";
-        model_internal::propertyTypeMap["grossProfitRatio"] = "Number";
-        model_internal::propertyTypeMap["stockID"] = "String";
-        model_internal::propertyTypeMap["incomeBeforeTaxRatio"] = "Number";
         model_internal::propertyTypeMap["operatingProfitRatio"] = "Number";
+        model_internal::propertyTypeMap["stockID"] = "String";
 
         model_internal::_instance = value;
     }
@@ -297,7 +297,19 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isIncomeBeforeTaxRatioAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isSeasonsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isGrossProfitRatioAvailable():Boolean
     {
         return true;
     }
@@ -315,25 +327,13 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isGrossProfitRatioAvailable():Boolean
+    public function get isOperatingProfitRatioAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isStockIDAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isIncomeBeforeTaxRatioAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isOperatingProfitRatioAvailable():Boolean
     {
         return true;
     }
@@ -349,7 +349,19 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
+    public function get incomeBeforeTaxRatioStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
     public function get seasonsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get grossProfitRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -367,25 +379,13 @@ internal class _EarningPowerWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get grossProfitRatioStyle():com.adobe.fiber.styles.Style
+    public function get operatingProfitRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get incomeBeforeTaxRatioStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get operatingProfitRatioStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

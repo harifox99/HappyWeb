@@ -58,12 +58,12 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
     /**
      * properties
      */
+    private var _internal_nonOperatingRevenue : Number;
     private var _internal_seasons : String;
     private var _internal_year : String;
+    private var _internal_nonOperatingTotal : Number;
     private var _internal_stockID : String;
     private var _internal_nonOperatingExpense : Number;
-    private var _internal_nonOperatingTotal : Number;
-    private var _internal_nonOperatingRevenue : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -90,6 +90,12 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
      */
 
     [Bindable(event="propertyChange")]
+    public function get nonOperatingRevenue() : Number
+    {
+        return _internal_nonOperatingRevenue;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get seasons() : String
     {
         return _internal_seasons;
@@ -99,6 +105,12 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
     public function get year() : String
     {
         return _internal_year;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get nonOperatingTotal() : Number
+    {
+        return _internal_nonOperatingTotal;
     }
 
     [Bindable(event="propertyChange")]
@@ -113,18 +125,6 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
         return _internal_nonOperatingExpense;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get nonOperatingTotal() : Number
-    {
-        return _internal_nonOperatingTotal;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get nonOperatingRevenue() : Number
-    {
-        return _internal_nonOperatingRevenue;
-    }
-
     public function clearAssociations() : void
     {
     }
@@ -132,6 +132,16 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
     /**
      * data/source property setters
      */
+
+    public function set nonOperatingRevenue(value:Number) : void
+    {
+        var oldValue:Number = _internal_nonOperatingRevenue;
+        if (isNaN(_internal_nonOperatingRevenue) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_nonOperatingRevenue = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nonOperatingRevenue", oldValue, _internal_nonOperatingRevenue));
+        }
+    }
 
     public function set seasons(value:String) : void
     {
@@ -153,6 +163,16 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
         }
     }
 
+    public function set nonOperatingTotal(value:Number) : void
+    {
+        var oldValue:Number = _internal_nonOperatingTotal;
+        if (isNaN(_internal_nonOperatingTotal) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_nonOperatingTotal = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nonOperatingTotal", oldValue, _internal_nonOperatingTotal));
+        }
+    }
+
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -170,26 +190,6 @@ public class _Super_NonOperatingAnalysisWrapper extends flash.events.EventDispat
         {
             _internal_nonOperatingExpense = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nonOperatingExpense", oldValue, _internal_nonOperatingExpense));
-        }
-    }
-
-    public function set nonOperatingTotal(value:Number) : void
-    {
-        var oldValue:Number = _internal_nonOperatingTotal;
-        if (isNaN(_internal_nonOperatingTotal) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_nonOperatingTotal = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nonOperatingTotal", oldValue, _internal_nonOperatingTotal));
-        }
-    }
-
-    public function set nonOperatingRevenue(value:Number) : void
-    {
-        var oldValue:Number = _internal_nonOperatingRevenue;
-        if (isNaN(_internal_nonOperatingRevenue) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_nonOperatingRevenue = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "nonOperatingRevenue", oldValue, _internal_nonOperatingRevenue));
         }
     }
 

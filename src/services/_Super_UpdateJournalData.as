@@ -32,18 +32,18 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
         var operations:Object = new Object();
         var operation:mx.rpc.remoting.Operation;
 
-        operation = new mx.rpc.remoting.Operation(null, "insertJournalData");
-         operation.resultType = String;
-        operations["insertJournalData"] = operation;
-        operation = new mx.rpc.remoting.Operation(null, "findJournalList");
-         operation.resultElementType = valueObjects.JournalEntity;
-        operations["findJournalList"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "closeJournalData");
          operation.resultType = String;
         operations["closeJournalData"] = operation;
+        operation = new mx.rpc.remoting.Operation(null, "insertJournalData");
+         operation.resultType = String;
+        operations["insertJournalData"] = operation;
         operation = new mx.rpc.remoting.Operation(null, "findJournal");
          operation.resultType = valueObjects.JournalEntity;
         operations["findJournal"] = operation;
+        operation = new mx.rpc.remoting.Operation(null, "findJournalList");
+         operation.resultElementType = valueObjects.JournalEntity;
+        operations["findJournalList"] = operation;
 
         _serviceControl.operations = operations;
         _serviceControl.convertResultHandler = com.adobe.serializers.utility.TypeUtility.convertResultHandler;
@@ -61,42 +61,6 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     }
     
 
-    /**
-      * This method is a generated wrapper used to call the 'insertJournalData' operation. It returns an mx.rpc.AsyncToken whose 
-      * result property will be populated with the result of the operation when the server response is received. 
-      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
-      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
-      *
-      * @see mx.rpc.AsyncToken
-      * @see mx.rpc.CallResponder 
-      *
-      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
-      */
-    public function insertJournalData(arg0:valueObjects.JournalEntity) : mx.rpc.AsyncToken
-    {
-        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertJournalData");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-        return _internal_token;
-    }
-     
-    /**
-      * This method is a generated wrapper used to call the 'findJournalList' operation. It returns an mx.rpc.AsyncToken whose 
-      * result property will be populated with the result of the operation when the server response is received. 
-      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
-      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
-      *
-      * @see mx.rpc.AsyncToken
-      * @see mx.rpc.CallResponder 
-      *
-      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
-      */
-    public function findJournalList(arg0:String) : mx.rpc.AsyncToken
-    {
-        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findJournalList");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
-        return _internal_token;
-    }
-     
     /**
       * This method is a generated wrapper used to call the 'closeJournalData' operation. It returns an mx.rpc.AsyncToken whose 
       * result property will be populated with the result of the operation when the server response is received. 
@@ -116,6 +80,24 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     }
      
     /**
+      * This method is a generated wrapper used to call the 'insertJournalData' operation. It returns an mx.rpc.AsyncToken whose 
+      * result property will be populated with the result of the operation when the server response is received. 
+      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
+      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
+      *
+      * @see mx.rpc.AsyncToken
+      * @see mx.rpc.CallResponder 
+      *
+      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
+      */
+    public function insertJournalData(arg0:valueObjects.JournalEntity) : mx.rpc.AsyncToken
+    {
+        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("insertJournalData");
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
+        return _internal_token;
+    }
+     
+    /**
       * This method is a generated wrapper used to call the 'findJournal' operation. It returns an mx.rpc.AsyncToken whose 
       * result property will be populated with the result of the operation when the server response is received. 
       * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
@@ -130,6 +112,24 @@ internal class _Super_UpdateJournalData extends com.adobe.fiber.services.wrapper
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findJournal");
 		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1) ;
+        return _internal_token;
+    }
+     
+    /**
+      * This method is a generated wrapper used to call the 'findJournalList' operation. It returns an mx.rpc.AsyncToken whose 
+      * result property will be populated with the result of the operation when the server response is received. 
+      * To use this result from MXML code, define a CallResponder component and assign its token property to this method's return value. 
+      * You can then bind to CallResponder.lastResult or listen for the CallResponder.result or fault events.
+      *
+      * @see mx.rpc.AsyncToken
+      * @see mx.rpc.CallResponder 
+      *
+      * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
+      */
+    public function findJournalList(arg0:String) : mx.rpc.AsyncToken
+    {
+        var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("findJournalList");
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0) ;
         return _internal_token;
     }
      

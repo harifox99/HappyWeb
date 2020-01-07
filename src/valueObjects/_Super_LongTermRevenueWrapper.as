@@ -58,14 +58,14 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
     /**
      * properties
      */
-    private var _internal_twelveAverage : int;
+    private var _internal_difference : int;
+    private var _internal_highIndex : String;
     private var _internal_lowIndex : String;
     private var _internal_yearMonth : String;
-    private var _internal_threeAverage : int;
-    private var _internal_difference : int;
     private var _internal_openIndex : String;
-    private var _internal_highIndex : String;
+    private var _internal_threeAverage : int;
     private var _internal_closeIndex : String;
+    private var _internal_twelveAverage : int;
 
     private static var emptyArray:Array = new Array();
 
@@ -90,9 +90,15 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
      */
 
     [Bindable(event="propertyChange")]
-    public function get twelveAverage() : int
+    public function get difference() : int
     {
-        return _internal_twelveAverage;
+        return _internal_difference;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get highIndex() : String
+    {
+        return _internal_highIndex;
     }
 
     [Bindable(event="propertyChange")]
@@ -108,33 +114,27 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get threeAverage() : int
-    {
-        return _internal_threeAverage;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get difference() : int
-    {
-        return _internal_difference;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get openIndex() : String
     {
         return _internal_openIndex;
     }
 
     [Bindable(event="propertyChange")]
-    public function get highIndex() : String
+    public function get threeAverage() : int
     {
-        return _internal_highIndex;
+        return _internal_threeAverage;
     }
 
     [Bindable(event="propertyChange")]
     public function get closeIndex() : String
     {
         return _internal_closeIndex;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get twelveAverage() : int
+    {
+        return _internal_twelveAverage;
     }
 
     public function clearAssociations() : void
@@ -145,13 +145,23 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
      * data/source property setters
      */
 
-    public function set twelveAverage(value:int) : void
+    public function set difference(value:int) : void
     {
-        var oldValue:int = _internal_twelveAverage;
+        var oldValue:int = _internal_difference;
         if (oldValue !== value)
         {
-            _internal_twelveAverage = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twelveAverage", oldValue, _internal_twelveAverage));
+            _internal_difference = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "difference", oldValue, _internal_difference));
+        }
+    }
+
+    public function set highIndex(value:String) : void
+    {
+        var oldValue:String = _internal_highIndex;
+        if (oldValue !== value)
+        {
+            _internal_highIndex = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "highIndex", oldValue, _internal_highIndex));
         }
     }
 
@@ -175,26 +185,6 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set threeAverage(value:int) : void
-    {
-        var oldValue:int = _internal_threeAverage;
-        if (oldValue !== value)
-        {
-            _internal_threeAverage = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeAverage", oldValue, _internal_threeAverage));
-        }
-    }
-
-    public function set difference(value:int) : void
-    {
-        var oldValue:int = _internal_difference;
-        if (oldValue !== value)
-        {
-            _internal_difference = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "difference", oldValue, _internal_difference));
-        }
-    }
-
     public function set openIndex(value:String) : void
     {
         var oldValue:String = _internal_openIndex;
@@ -205,13 +195,13 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
         }
     }
 
-    public function set highIndex(value:String) : void
+    public function set threeAverage(value:int) : void
     {
-        var oldValue:String = _internal_highIndex;
+        var oldValue:int = _internal_threeAverage;
         if (oldValue !== value)
         {
-            _internal_highIndex = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "highIndex", oldValue, _internal_highIndex));
+            _internal_threeAverage = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeAverage", oldValue, _internal_threeAverage));
         }
     }
 
@@ -222,6 +212,16 @@ public class _Super_LongTermRevenueWrapper extends flash.events.EventDispatcher 
         {
             _internal_closeIndex = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "closeIndex", oldValue, _internal_closeIndex));
+        }
+    }
+
+    public function set twelveAverage(value:int) : void
+    {
+        var oldValue:int = _internal_twelveAverage;
+        if (oldValue !== value)
+        {
+            _internal_twelveAverage = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "twelveAverage", oldValue, _internal_twelveAverage));
         }
     }
 
