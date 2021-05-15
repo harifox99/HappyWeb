@@ -58,13 +58,13 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
     /**
      * properties
      */
-    private var _internal_incomeBeforeTaxRatio : Number;
-    private var _internal_seasons : String;
-    private var _internal_grossProfitRatio : Number;
     private var _internal_inventoryRevenueRatio : Number;
+    private var _internal_seasons : String;
     private var _internal_year : String;
-    private var _internal_operatingProfitRatio : Number;
     private var _internal_stockID : String;
+    private var _internal_incomeBeforeTaxRatio : Number;
+    private var _internal_grossProfitRatio : Number;
+    private var _internal_operatingProfitRatio : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -91,9 +91,9 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
      */
 
     [Bindable(event="propertyChange")]
-    public function get incomeBeforeTaxRatio() : Number
+    public function get inventoryRevenueRatio() : Number
     {
-        return _internal_incomeBeforeTaxRatio;
+        return _internal_inventoryRevenueRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -103,33 +103,33 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get grossProfitRatio() : Number
-    {
-        return _internal_grossProfitRatio;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get inventoryRevenueRatio() : Number
-    {
-        return _internal_inventoryRevenueRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get year() : String
     {
         return _internal_year;
     }
 
     [Bindable(event="propertyChange")]
-    public function get operatingProfitRatio() : Number
-    {
-        return _internal_operatingProfitRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get incomeBeforeTaxRatio() : Number
+    {
+        return _internal_incomeBeforeTaxRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get grossProfitRatio() : Number
+    {
+        return _internal_grossProfitRatio;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get operatingProfitRatio() : Number
+    {
+        return _internal_operatingProfitRatio;
     }
 
     public function clearAssociations() : void
@@ -140,13 +140,13 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
      * data/source property setters
      */
 
-    public function set incomeBeforeTaxRatio(value:Number) : void
+    public function set inventoryRevenueRatio(value:Number) : void
     {
-        var oldValue:Number = _internal_incomeBeforeTaxRatio;
-        if (isNaN(_internal_incomeBeforeTaxRatio) == true || Math.abs(oldValue - value) > epsilon)
+        var oldValue:Number = _internal_inventoryRevenueRatio;
+        if (isNaN(_internal_inventoryRevenueRatio) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_incomeBeforeTaxRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomeBeforeTaxRatio", oldValue, _internal_incomeBeforeTaxRatio));
+            _internal_inventoryRevenueRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryRevenueRatio", oldValue, _internal_inventoryRevenueRatio));
         }
     }
 
@@ -160,26 +160,6 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set grossProfitRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_grossProfitRatio;
-        if (isNaN(_internal_grossProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_grossProfitRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grossProfitRatio", oldValue, _internal_grossProfitRatio));
-        }
-    }
-
-    public function set inventoryRevenueRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_inventoryRevenueRatio;
-        if (isNaN(_internal_inventoryRevenueRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_inventoryRevenueRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "inventoryRevenueRatio", oldValue, _internal_inventoryRevenueRatio));
-        }
-    }
-
     public function set year(value:String) : void
     {
         var oldValue:String = _internal_year;
@@ -190,16 +170,6 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set operatingProfitRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_operatingProfitRatio;
-        if (isNaN(_internal_operatingProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_operatingProfitRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingProfitRatio", oldValue, _internal_operatingProfitRatio));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -207,6 +177,36 @@ public class _Super_EarningPowerWrapper extends flash.events.EventDispatcher imp
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set incomeBeforeTaxRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_incomeBeforeTaxRatio;
+        if (isNaN(_internal_incomeBeforeTaxRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_incomeBeforeTaxRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "incomeBeforeTaxRatio", oldValue, _internal_incomeBeforeTaxRatio));
+        }
+    }
+
+    public function set grossProfitRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_grossProfitRatio;
+        if (isNaN(_internal_grossProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_grossProfitRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "grossProfitRatio", oldValue, _internal_grossProfitRatio));
+        }
+    }
+
+    public function set operatingProfitRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_operatingProfitRatio;
+        if (isNaN(_internal_operatingProfitRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_operatingProfitRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "operatingProfitRatio", oldValue, _internal_operatingProfitRatio));
         }
     }
 

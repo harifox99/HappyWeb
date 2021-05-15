@@ -58,12 +58,12 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
     /**
      * properties
      */
+    private var _internal_api_key : String;
+    private var _internal_file_type : String;
     private var _internal_limit : String;
+    private var _internal_observation_start : String;
     private var _internal_observation_init : String;
     private var _internal_observation_end : String;
-    private var _internal_api_key : String;
-    private var _internal_observation_start : String;
-    private var _internal_file_type : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -88,9 +88,27 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
      */
 
     [Bindable(event="propertyChange")]
+    public function get api_key() : String
+    {
+        return _internal_api_key;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get file_type() : String
+    {
+        return _internal_file_type;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get limit() : String
     {
         return _internal_limit;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get observation_start() : String
+    {
+        return _internal_observation_start;
     }
 
     [Bindable(event="propertyChange")]
@@ -105,24 +123,6 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
         return _internal_observation_end;
     }
 
-    [Bindable(event="propertyChange")]
-    public function get api_key() : String
-    {
-        return _internal_api_key;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get observation_start() : String
-    {
-        return _internal_observation_start;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get file_type() : String
-    {
-        return _internal_file_type;
-    }
-
     public function clearAssociations() : void
     {
     }
@@ -131,6 +131,26 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
      * data/source property setters
      */
 
+    public function set api_key(value:String) : void
+    {
+        var oldValue:String = _internal_api_key;
+        if (oldValue !== value)
+        {
+            _internal_api_key = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "api_key", oldValue, _internal_api_key));
+        }
+    }
+
+    public function set file_type(value:String) : void
+    {
+        var oldValue:String = _internal_file_type;
+        if (oldValue !== value)
+        {
+            _internal_file_type = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "file_type", oldValue, _internal_file_type));
+        }
+    }
+
     public function set limit(value:String) : void
     {
         var oldValue:String = _internal_limit;
@@ -138,6 +158,16 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
         {
             _internal_limit = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "limit", oldValue, _internal_limit));
+        }
+    }
+
+    public function set observation_start(value:String) : void
+    {
+        var oldValue:String = _internal_observation_start;
+        if (oldValue !== value)
+        {
+            _internal_observation_start = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "observation_start", oldValue, _internal_observation_start));
         }
     }
 
@@ -158,36 +188,6 @@ public class _Super_FredEconomicUrl extends flash.events.EventDispatcher impleme
         {
             _internal_observation_end = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "observation_end", oldValue, _internal_observation_end));
-        }
-    }
-
-    public function set api_key(value:String) : void
-    {
-        var oldValue:String = _internal_api_key;
-        if (oldValue !== value)
-        {
-            _internal_api_key = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "api_key", oldValue, _internal_api_key));
-        }
-    }
-
-    public function set observation_start(value:String) : void
-    {
-        var oldValue:String = _internal_observation_start;
-        if (oldValue !== value)
-        {
-            _internal_observation_start = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "observation_start", oldValue, _internal_observation_start));
-        }
-    }
-
-    public function set file_type(value:String) : void
-    {
-        var oldValue:String = _internal_file_type;
-        if (oldValue !== value)
-        {
-            _internal_file_type = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "file_type", oldValue, _internal_file_type));
         }
     }
 

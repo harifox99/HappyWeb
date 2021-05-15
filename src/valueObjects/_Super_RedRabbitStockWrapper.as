@@ -58,19 +58,19 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     /**
      * properties
      */
-    private var _internal_fourMonthAgo : Number;
-    private var _internal_enabled : int;
     private var _internal_latestMonth : Number;
-    private var _internal_stockName : String;
-    private var _internal_threeMonthAgo : Number;
-    private var _internal_lastMonth : Number;
     private var _internal_capital : Number;
-    private var _internal_pe : Number;
     private var _internal_stockType : int;
-    private var _internal_fiveMonthAgo : Number;
-    private var _internal_beforeLastMonth : Number;
     private var _internal_stockBranch : int;
+    private var _internal_lastMonth : Number;
+    private var _internal_enabled : int;
+    private var _internal_stockName : String;
+    private var _internal_beforeLastMonth : Number;
+    private var _internal_pe : Number;
+    private var _internal_threeMonthAgo : Number;
     private var _internal_stockID : String;
+    private var _internal_fiveMonthAgo : Number;
+    private var _internal_fourMonthAgo : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -97,39 +97,9 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
      */
 
     [Bindable(event="propertyChange")]
-    public function get fourMonthAgo() : Number
-    {
-        return _internal_fourMonthAgo;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get enabled() : int
-    {
-        return _internal_enabled;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get latestMonth() : Number
     {
         return _internal_latestMonth;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockName() : String
-    {
-        return _internal_stockName;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get threeMonthAgo() : Number
-    {
-        return _internal_threeMonthAgo;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get lastMonth() : Number
-    {
-        return _internal_lastMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -139,27 +109,9 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get pe() : Number
-    {
-        return _internal_pe;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockType() : int
     {
         return _internal_stockType;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get fiveMonthAgo() : Number
-    {
-        return _internal_fiveMonthAgo;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get beforeLastMonth() : Number
-    {
-        return _internal_beforeLastMonth;
     }
 
     [Bindable(event="propertyChange")]
@@ -169,9 +121,57 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
+    public function get lastMonth() : Number
+    {
+        return _internal_lastMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get enabled() : int
+    {
+        return _internal_enabled;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockName() : String
+    {
+        return _internal_stockName;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get beforeLastMonth() : Number
+    {
+        return _internal_beforeLastMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get pe() : Number
+    {
+        return _internal_pe;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get threeMonthAgo() : Number
+    {
+        return _internal_threeMonthAgo;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get fiveMonthAgo() : Number
+    {
+        return _internal_fiveMonthAgo;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get fourMonthAgo() : Number
+    {
+        return _internal_fourMonthAgo;
     }
 
     public function clearAssociations() : void
@@ -182,26 +182,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
      * data/source property setters
      */
 
-    public function set fourMonthAgo(value:Number) : void
-    {
-        var oldValue:Number = _internal_fourMonthAgo;
-        if (isNaN(_internal_fourMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_fourMonthAgo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourMonthAgo", oldValue, _internal_fourMonthAgo));
-        }
-    }
-
-    public function set enabled(value:int) : void
-    {
-        var oldValue:int = _internal_enabled;
-        if (oldValue !== value)
-        {
-            _internal_enabled = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "enabled", oldValue, _internal_enabled));
-        }
-    }
-
     public function set latestMonth(value:Number) : void
     {
         var oldValue:Number = _internal_latestMonth;
@@ -209,36 +189,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         {
             _internal_latestMonth = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "latestMonth", oldValue, _internal_latestMonth));
-        }
-    }
-
-    public function set stockName(value:String) : void
-    {
-        var oldValue:String = _internal_stockName;
-        if (oldValue !== value)
-        {
-            _internal_stockName = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
-        }
-    }
-
-    public function set threeMonthAgo(value:Number) : void
-    {
-        var oldValue:Number = _internal_threeMonthAgo;
-        if (isNaN(_internal_threeMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_threeMonthAgo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeMonthAgo", oldValue, _internal_threeMonthAgo));
-        }
-    }
-
-    public function set lastMonth(value:Number) : void
-    {
-        var oldValue:Number = _internal_lastMonth;
-        if (isNaN(_internal_lastMonth) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_lastMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lastMonth", oldValue, _internal_lastMonth));
         }
     }
 
@@ -252,16 +202,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set pe(value:Number) : void
-    {
-        var oldValue:Number = _internal_pe;
-        if (isNaN(_internal_pe) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_pe = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pe", oldValue, _internal_pe));
-        }
-    }
-
     public function set stockType(value:int) : void
     {
         var oldValue:int = _internal_stockType;
@@ -269,26 +209,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         {
             _internal_stockType = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockType", oldValue, _internal_stockType));
-        }
-    }
-
-    public function set fiveMonthAgo(value:Number) : void
-    {
-        var oldValue:Number = _internal_fiveMonthAgo;
-        if (isNaN(_internal_fiveMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_fiveMonthAgo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fiveMonthAgo", oldValue, _internal_fiveMonthAgo));
-        }
-    }
-
-    public function set beforeLastMonth(value:Number) : void
-    {
-        var oldValue:Number = _internal_beforeLastMonth;
-        if (isNaN(_internal_beforeLastMonth) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_beforeLastMonth = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "beforeLastMonth", oldValue, _internal_beforeLastMonth));
         }
     }
 
@@ -302,6 +222,66 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         }
     }
 
+    public function set lastMonth(value:Number) : void
+    {
+        var oldValue:Number = _internal_lastMonth;
+        if (isNaN(_internal_lastMonth) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_lastMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lastMonth", oldValue, _internal_lastMonth));
+        }
+    }
+
+    public function set enabled(value:int) : void
+    {
+        var oldValue:int = _internal_enabled;
+        if (oldValue !== value)
+        {
+            _internal_enabled = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "enabled", oldValue, _internal_enabled));
+        }
+    }
+
+    public function set stockName(value:String) : void
+    {
+        var oldValue:String = _internal_stockName;
+        if (oldValue !== value)
+        {
+            _internal_stockName = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
+        }
+    }
+
+    public function set beforeLastMonth(value:Number) : void
+    {
+        var oldValue:Number = _internal_beforeLastMonth;
+        if (isNaN(_internal_beforeLastMonth) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_beforeLastMonth = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "beforeLastMonth", oldValue, _internal_beforeLastMonth));
+        }
+    }
+
+    public function set pe(value:Number) : void
+    {
+        var oldValue:Number = _internal_pe;
+        if (isNaN(_internal_pe) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_pe = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pe", oldValue, _internal_pe));
+        }
+    }
+
+    public function set threeMonthAgo(value:Number) : void
+    {
+        var oldValue:Number = _internal_threeMonthAgo;
+        if (isNaN(_internal_threeMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_threeMonthAgo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "threeMonthAgo", oldValue, _internal_threeMonthAgo));
+        }
+    }
+
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -309,6 +289,26 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set fiveMonthAgo(value:Number) : void
+    {
+        var oldValue:Number = _internal_fiveMonthAgo;
+        if (isNaN(_internal_fiveMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_fiveMonthAgo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fiveMonthAgo", oldValue, _internal_fiveMonthAgo));
+        }
+    }
+
+    public function set fourMonthAgo(value:Number) : void
+    {
+        var oldValue:Number = _internal_fourMonthAgo;
+        if (isNaN(_internal_fourMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_fourMonthAgo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourMonthAgo", oldValue, _internal_fourMonthAgo));
         }
     }
 

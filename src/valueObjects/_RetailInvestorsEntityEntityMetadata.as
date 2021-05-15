@@ -20,14 +20,14 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("totalMtx", "institutionalMtx", "twseIndex", "axisDate", "retailRate", "exchangeDate");
+    model_internal static var allProperties:Array = new Array("axisDate", "exchangeDate", "twseIndex", "institutionalMtx", "totalMtx", "retailRate");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("totalMtx", "institutionalMtx", "twseIndex", "axisDate", "retailRate", "exchangeDate");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("axisDate", "exchangeDate", "twseIndex", "institutionalMtx", "totalMtx", "retailRate");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("totalMtx", "institutionalMtx", "twseIndex", "axisDate", "retailRate", "exchangeDate");
+    model_internal static var dataProperties:Array = new Array("axisDate", "exchangeDate", "twseIndex", "institutionalMtx", "totalMtx", "retailRate");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("totalMtx", "institutionalMtx", "twseIndex", "axisDate", "retailRate", "exchangeDate");
+    model_internal static var nonDerivedProperties:Array = new Array("axisDate", "exchangeDate", "twseIndex", "institutionalMtx", "totalMtx", "retailRate");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,12 +47,12 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["totalMtx"] = new Array();
-            model_internal::dependentsOnMap["institutionalMtx"] = new Array();
-            model_internal::dependentsOnMap["twseIndex"] = new Array();
             model_internal::dependentsOnMap["axisDate"] = new Array();
-            model_internal::dependentsOnMap["retailRate"] = new Array();
             model_internal::dependentsOnMap["exchangeDate"] = new Array();
+            model_internal::dependentsOnMap["twseIndex"] = new Array();
+            model_internal::dependentsOnMap["institutionalMtx"] = new Array();
+            model_internal::dependentsOnMap["totalMtx"] = new Array();
+            model_internal::dependentsOnMap["retailRate"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -60,12 +60,12 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["totalMtx"] = "int";
-        model_internal::propertyTypeMap["institutionalMtx"] = "int";
-        model_internal::propertyTypeMap["twseIndex"] = "Number";
         model_internal::propertyTypeMap["axisDate"] = "String";
-        model_internal::propertyTypeMap["retailRate"] = "Number";
         model_internal::propertyTypeMap["exchangeDate"] = "Date";
+        model_internal::propertyTypeMap["twseIndex"] = "Number";
+        model_internal::propertyTypeMap["institutionalMtx"] = "int";
+        model_internal::propertyTypeMap["totalMtx"] = "int";
+        model_internal::propertyTypeMap["retailRate"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -295,13 +295,13 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isTotalMtxAvailable():Boolean
+    public function get isAxisDateAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isInstitutionalMtxAvailable():Boolean
+    public function get isExchangeDateAvailable():Boolean
     {
         return true;
     }
@@ -313,19 +313,19 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]
-    public function get isAxisDateAvailable():Boolean
+    public function get isInstitutionalMtxAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isTotalMtxAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
     public function get isRetailRateAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isExchangeDateAvailable():Boolean
     {
         return true;
     }
@@ -341,13 +341,13 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get totalMtxStyle():com.adobe.fiber.styles.Style
+    public function get axisDateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get institutionalMtxStyle():com.adobe.fiber.styles.Style
+    public function get exchangeDateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -359,19 +359,19 @@ internal class _RetailInvestorsEntityEntityMetadata extends com.adobe.fiber.valu
     }
 
     [Bindable(event="propertyChange")]   
-    public function get axisDateStyle():com.adobe.fiber.styles.Style
+    public function get institutionalMtxStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get totalMtxStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
     public function get retailRateStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get exchangeDateStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

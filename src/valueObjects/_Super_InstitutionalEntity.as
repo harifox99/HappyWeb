@@ -63,14 +63,14 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     private var _internal_day_k : String;
     private var _internal_consecutiveDays : String;
     private var _internal_day_d : String;
-    private var _internal_day_kd_20 : String;
     private var _internal_week_k : String;
+    private var _internal_day_kd_20 : String;
     private var _internal_eightHundred : Number;
-    private var _internal_foreignerRatio : Number;
     private var _internal_price : Number;
+    private var _internal_foreignerRatio : Number;
     private var _internal_week_d : String;
-    private var _internal_name : String;
     private var _internal_stockID : String;
+    private var _internal_name : String;
     private var _internal_rank : int;
     private var _internal_comment : String;
     private var _internal_week_kd_20 : String;
@@ -133,15 +133,15 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get day_kd_20() : String
-    {
-        return _internal_day_kd_20;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get week_k() : String
     {
         return _internal_week_k;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get day_kd_20() : String
+    {
+        return _internal_day_kd_20;
     }
 
     [Bindable(event="propertyChange")]
@@ -151,15 +151,15 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get foreignerRatio() : Number
-    {
-        return _internal_foreignerRatio;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get price() : Number
     {
         return _internal_price;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get foreignerRatio() : Number
+    {
+        return _internal_foreignerRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -169,15 +169,15 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get name() : String
-    {
-        return _internal_name;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get name() : String
+    {
+        return _internal_name;
     }
 
     [Bindable(event="propertyChange")]
@@ -274,16 +274,6 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set day_kd_20(value:String) : void
-    {
-        var oldValue:String = _internal_day_kd_20;
-        if (oldValue !== value)
-        {
-            _internal_day_kd_20 = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "day_kd_20", oldValue, _internal_day_kd_20));
-        }
-    }
-
     public function set week_k(value:String) : void
     {
         var oldValue:String = _internal_week_k;
@@ -291,6 +281,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         {
             _internal_week_k = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "week_k", oldValue, _internal_week_k));
+        }
+    }
+
+    public function set day_kd_20(value:String) : void
+    {
+        var oldValue:String = _internal_day_kd_20;
+        if (oldValue !== value)
+        {
+            _internal_day_kd_20 = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "day_kd_20", oldValue, _internal_day_kd_20));
         }
     }
 
@@ -304,16 +304,6 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set foreignerRatio(value:Number) : void
-    {
-        var oldValue:Number = _internal_foreignerRatio;
-        if (isNaN(_internal_foreignerRatio) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_foreignerRatio = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerRatio", oldValue, _internal_foreignerRatio));
-        }
-    }
-
     public function set price(value:Number) : void
     {
         var oldValue:Number = _internal_price;
@@ -321,6 +311,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         {
             _internal_price = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "price", oldValue, _internal_price));
+        }
+    }
+
+    public function set foreignerRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_foreignerRatio;
+        if (isNaN(_internal_foreignerRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_foreignerRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "foreignerRatio", oldValue, _internal_foreignerRatio));
         }
     }
 
@@ -334,16 +334,6 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set name(value:String) : void
-    {
-        var oldValue:String = _internal_name;
-        if (oldValue !== value)
-        {
-            _internal_name = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "name", oldValue, _internal_name));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -351,6 +341,16 @@ public class _Super_InstitutionalEntity extends flash.events.EventDispatcher imp
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set name(value:String) : void
+    {
+        var oldValue:String = _internal_name;
+        if (oldValue !== value)
+        {
+            _internal_name = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "name", oldValue, _internal_name));
         }
     }
 

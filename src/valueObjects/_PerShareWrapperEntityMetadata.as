@@ -20,14 +20,14 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("eps", "incomePerShare", "seasons", "revenuePerShare", "year", "stockID");
+    model_internal static var allProperties:Array = new Array("seasons", "year", "stockID", "eps", "revenuePerShare", "incomePerShare");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("eps", "incomePerShare", "seasons", "revenuePerShare", "year", "stockID");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("seasons", "year", "stockID", "eps", "revenuePerShare", "incomePerShare");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("eps", "incomePerShare", "seasons", "revenuePerShare", "year", "stockID");
+    model_internal static var dataProperties:Array = new Array("seasons", "year", "stockID", "eps", "revenuePerShare", "incomePerShare");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("eps", "incomePerShare", "seasons", "revenuePerShare", "year", "stockID");
+    model_internal static var nonDerivedProperties:Array = new Array("seasons", "year", "stockID", "eps", "revenuePerShare", "incomePerShare");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,12 +47,12 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["eps"] = new Array();
-            model_internal::dependentsOnMap["incomePerShare"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
-            model_internal::dependentsOnMap["revenuePerShare"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
+            model_internal::dependentsOnMap["eps"] = new Array();
+            model_internal::dependentsOnMap["revenuePerShare"] = new Array();
+            model_internal::dependentsOnMap["incomePerShare"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -60,12 +60,12 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["eps"] = "Number";
-        model_internal::propertyTypeMap["incomePerShare"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
-        model_internal::propertyTypeMap["revenuePerShare"] = "Number";
         model_internal::propertyTypeMap["year"] = "String";
         model_internal::propertyTypeMap["stockID"] = "String";
+        model_internal::propertyTypeMap["eps"] = "Number";
+        model_internal::propertyTypeMap["revenuePerShare"] = "Number";
+        model_internal::propertyTypeMap["incomePerShare"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -295,25 +295,7 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
     }
 
     [Bindable(event="propertyChange")]
-    public function get isEpsAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isIncomePerShareAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isSeasonsAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isRevenuePerShareAvailable():Boolean
     {
         return true;
     }
@@ -330,6 +312,24 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
         return true;
     }
 
+    [Bindable(event="propertyChange")]
+    public function get isEpsAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isRevenuePerShareAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isIncomePerShareAvailable():Boolean
+    {
+        return true;
+    }
+
 
     /**
      * derived property recalculation
@@ -341,25 +341,7 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
     }
 
     [Bindable(event="propertyChange")]   
-    public function get epsStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get incomePerShareStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get seasonsStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get revenuePerShareStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -372,6 +354,24 @@ internal class _PerShareWrapperEntityMetadata extends com.adobe.fiber.valueobjec
 
     [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get epsStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get revenuePerShareStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get incomePerShareStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

@@ -20,14 +20,14 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("nonOperatingRevenue", "seasons", "year", "nonOperatingTotal", "stockID", "nonOperatingExpense");
+    model_internal static var allProperties:Array = new Array("seasons", "year", "stockID", "nonOperatingExpense", "nonOperatingTotal", "nonOperatingRevenue");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("nonOperatingRevenue", "seasons", "year", "nonOperatingTotal", "stockID", "nonOperatingExpense");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("seasons", "year", "stockID", "nonOperatingExpense", "nonOperatingTotal", "nonOperatingRevenue");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("nonOperatingRevenue", "seasons", "year", "nonOperatingTotal", "stockID", "nonOperatingExpense");
+    model_internal static var dataProperties:Array = new Array("seasons", "year", "stockID", "nonOperatingExpense", "nonOperatingTotal", "nonOperatingRevenue");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("nonOperatingRevenue", "seasons", "year", "nonOperatingTotal", "stockID", "nonOperatingExpense");
+    model_internal static var nonDerivedProperties:Array = new Array("seasons", "year", "stockID", "nonOperatingExpense", "nonOperatingTotal", "nonOperatingRevenue");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -47,12 +47,12 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
         {
             // dependents map
             model_internal::dependentsOnMap = new Object();
-            model_internal::dependentsOnMap["nonOperatingRevenue"] = new Array();
             model_internal::dependentsOnMap["seasons"] = new Array();
             model_internal::dependentsOnMap["year"] = new Array();
-            model_internal::dependentsOnMap["nonOperatingTotal"] = new Array();
             model_internal::dependentsOnMap["stockID"] = new Array();
             model_internal::dependentsOnMap["nonOperatingExpense"] = new Array();
+            model_internal::dependentsOnMap["nonOperatingTotal"] = new Array();
+            model_internal::dependentsOnMap["nonOperatingRevenue"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -60,12 +60,12 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
 
         // Property type Map
         model_internal::propertyTypeMap = new Object();
-        model_internal::propertyTypeMap["nonOperatingRevenue"] = "Number";
         model_internal::propertyTypeMap["seasons"] = "String";
         model_internal::propertyTypeMap["year"] = "String";
-        model_internal::propertyTypeMap["nonOperatingTotal"] = "Number";
         model_internal::propertyTypeMap["stockID"] = "String";
         model_internal::propertyTypeMap["nonOperatingExpense"] = "Number";
+        model_internal::propertyTypeMap["nonOperatingTotal"] = "Number";
+        model_internal::propertyTypeMap["nonOperatingRevenue"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -295,12 +295,6 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
     }
 
     [Bindable(event="propertyChange")]
-    public function get isNonOperatingRevenueAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get isSeasonsAvailable():Boolean
     {
         return true;
@@ -308,12 +302,6 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
 
     [Bindable(event="propertyChange")]
     public function get isYearAvailable():Boolean
-    {
-        return true;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get isNonOperatingTotalAvailable():Boolean
     {
         return true;
     }
@@ -330,6 +318,18 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
         return true;
     }
 
+    [Bindable(event="propertyChange")]
+    public function get isNonOperatingTotalAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get isNonOperatingRevenueAvailable():Boolean
+    {
+        return true;
+    }
+
 
     /**
      * derived property recalculation
@@ -338,12 +338,6 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
     model_internal function fireChangeEvent(propertyName:String, oldValue:Object, newValue:Object):void
     {
         this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, propertyName, oldValue, newValue));
-    }
-
-    [Bindable(event="propertyChange")]   
-    public function get nonOperatingRevenueStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
@@ -359,12 +353,6 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
     }
 
     [Bindable(event="propertyChange")]   
-    public function get nonOperatingTotalStyle():com.adobe.fiber.styles.Style
-    {
-        return model_internal::_nullStyle;
-    }
-
-    [Bindable(event="propertyChange")]   
     public function get stockIDStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
@@ -372,6 +360,18 @@ internal class _NonOperatingAnalysisWrapperEntityMetadata extends com.adobe.fibe
 
     [Bindable(event="propertyChange")]   
     public function get nonOperatingExpenseStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get nonOperatingTotalStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get nonOperatingRevenueStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

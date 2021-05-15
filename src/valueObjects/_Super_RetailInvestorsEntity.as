@@ -58,12 +58,12 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
     /**
      * properties
      */
-    private var _internal_totalMtx : int;
-    private var _internal_institutionalMtx : int;
-    private var _internal_twseIndex : Number;
     private var _internal_axisDate : String;
-    private var _internal_retailRate : Number;
     private var _internal_exchangeDate : Date;
+    private var _internal_twseIndex : Number;
+    private var _internal_institutionalMtx : int;
+    private var _internal_totalMtx : int;
+    private var _internal_retailRate : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -90,15 +90,15 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
      */
 
     [Bindable(event="propertyChange")]
-    public function get totalMtx() : int
+    public function get axisDate() : String
     {
-        return _internal_totalMtx;
+        return _internal_axisDate;
     }
 
     [Bindable(event="propertyChange")]
-    public function get institutionalMtx() : int
+    public function get exchangeDate() : Date
     {
-        return _internal_institutionalMtx;
+        return _internal_exchangeDate;
     }
 
     [Bindable(event="propertyChange")]
@@ -108,21 +108,21 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get axisDate() : String
+    public function get institutionalMtx() : int
     {
-        return _internal_axisDate;
+        return _internal_institutionalMtx;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get totalMtx() : int
+    {
+        return _internal_totalMtx;
     }
 
     [Bindable(event="propertyChange")]
     public function get retailRate() : Number
     {
         return _internal_retailRate;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get exchangeDate() : Date
-    {
-        return _internal_exchangeDate;
     }
 
     public function clearAssociations() : void
@@ -133,23 +133,23 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
      * data/source property setters
      */
 
-    public function set totalMtx(value:int) : void
+    public function set axisDate(value:String) : void
     {
-        var oldValue:int = _internal_totalMtx;
+        var oldValue:String = _internal_axisDate;
         if (oldValue !== value)
         {
-            _internal_totalMtx = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalMtx", oldValue, _internal_totalMtx));
+            _internal_axisDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "axisDate", oldValue, _internal_axisDate));
         }
     }
 
-    public function set institutionalMtx(value:int) : void
+    public function set exchangeDate(value:Date) : void
     {
-        var oldValue:int = _internal_institutionalMtx;
+        var oldValue:Date = _internal_exchangeDate;
         if (oldValue !== value)
         {
-            _internal_institutionalMtx = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "institutionalMtx", oldValue, _internal_institutionalMtx));
+            _internal_exchangeDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 
@@ -163,13 +163,23 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
         }
     }
 
-    public function set axisDate(value:String) : void
+    public function set institutionalMtx(value:int) : void
     {
-        var oldValue:String = _internal_axisDate;
+        var oldValue:int = _internal_institutionalMtx;
         if (oldValue !== value)
         {
-            _internal_axisDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "axisDate", oldValue, _internal_axisDate));
+            _internal_institutionalMtx = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "institutionalMtx", oldValue, _internal_institutionalMtx));
+        }
+    }
+
+    public function set totalMtx(value:int) : void
+    {
+        var oldValue:int = _internal_totalMtx;
+        if (oldValue !== value)
+        {
+            _internal_totalMtx = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalMtx", oldValue, _internal_totalMtx));
         }
     }
 
@@ -180,16 +190,6 @@ public class _Super_RetailInvestorsEntity extends flash.events.EventDispatcher i
         {
             _internal_retailRate = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "retailRate", oldValue, _internal_retailRate));
-        }
-    }
-
-    public function set exchangeDate(value:Date) : void
-    {
-        var oldValue:Date = _internal_exchangeDate;
-        if (oldValue !== value)
-        {
-            _internal_exchangeDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 

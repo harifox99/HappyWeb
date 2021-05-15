@@ -58,15 +58,15 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     /**
      * properties
      */
-    private var _internal_rank : int;
-    private var _internal_stockName : String;
-    private var _internal_companySize : String;
-    private var _internal_quantity : int;
-    private var _internal_stockBranch : int;
-    private var _internal_capital : Number;
-    private var _internal_exchanger : String;
     private var _internal_exchangeDate : Date;
+    private var _internal_capital : Number;
+    private var _internal_quantity : int;
+    private var _internal_stockName : String;
+    private var _internal_exchanger : String;
     private var _internal_stockID : String;
+    private var _internal_rank : int;
+    private var _internal_stockBranch : int;
+    private var _internal_companySize : String;
 
     private static var emptyArray:Array = new Array();
 
@@ -93,33 +93,9 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
      */
 
     [Bindable(event="propertyChange")]
-    public function get rank() : int
+    public function get exchangeDate() : Date
     {
-        return _internal_rank;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockName() : String
-    {
-        return _internal_stockName;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get companySize() : String
-    {
-        return _internal_companySize;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get quantity() : int
-    {
-        return _internal_quantity;
-    }
-
-    [Bindable(event="propertyChange")]
-    public function get stockBranch() : int
-    {
-        return _internal_stockBranch;
+        return _internal_exchangeDate;
     }
 
     [Bindable(event="propertyChange")]
@@ -129,21 +105,45 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
+    public function get quantity() : int
+    {
+        return _internal_quantity;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockName() : String
+    {
+        return _internal_stockName;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get exchanger() : String
     {
         return _internal_exchanger;
     }
 
     [Bindable(event="propertyChange")]
-    public function get exchangeDate() : Date
-    {
-        return _internal_exchangeDate;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get stockID() : String
     {
         return _internal_stockID;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get rank() : int
+    {
+        return _internal_rank;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockBranch() : int
+    {
+        return _internal_stockBranch;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get companySize() : String
+    {
+        return _internal_companySize;
     }
 
     public function clearAssociations() : void
@@ -154,53 +154,13 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
      * data/source property setters
      */
 
-    public function set rank(value:int) : void
+    public function set exchangeDate(value:Date) : void
     {
-        var oldValue:int = _internal_rank;
+        var oldValue:Date = _internal_exchangeDate;
         if (oldValue !== value)
         {
-            _internal_rank = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "rank", oldValue, _internal_rank));
-        }
-    }
-
-    public function set stockName(value:String) : void
-    {
-        var oldValue:String = _internal_stockName;
-        if (oldValue !== value)
-        {
-            _internal_stockName = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
-        }
-    }
-
-    public function set companySize(value:String) : void
-    {
-        var oldValue:String = _internal_companySize;
-        if (oldValue !== value)
-        {
-            _internal_companySize = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "companySize", oldValue, _internal_companySize));
-        }
-    }
-
-    public function set quantity(value:int) : void
-    {
-        var oldValue:int = _internal_quantity;
-        if (oldValue !== value)
-        {
-            _internal_quantity = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "quantity", oldValue, _internal_quantity));
-        }
-    }
-
-    public function set stockBranch(value:int) : void
-    {
-        var oldValue:int = _internal_stockBranch;
-        if (oldValue !== value)
-        {
-            _internal_stockBranch = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockBranch", oldValue, _internal_stockBranch));
+            _internal_exchangeDate = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
         }
     }
 
@@ -214,6 +174,26 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
+    public function set quantity(value:int) : void
+    {
+        var oldValue:int = _internal_quantity;
+        if (oldValue !== value)
+        {
+            _internal_quantity = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "quantity", oldValue, _internal_quantity));
+        }
+    }
+
+    public function set stockName(value:String) : void
+    {
+        var oldValue:String = _internal_stockName;
+        if (oldValue !== value)
+        {
+            _internal_stockName = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
+        }
+    }
+
     public function set exchanger(value:String) : void
     {
         var oldValue:String = _internal_exchanger;
@@ -224,16 +204,6 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
-    public function set exchangeDate(value:Date) : void
-    {
-        var oldValue:Date = _internal_exchangeDate;
-        if (oldValue !== value)
-        {
-            _internal_exchangeDate = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "exchangeDate", oldValue, _internal_exchangeDate));
-        }
-    }
-
     public function set stockID(value:String) : void
     {
         var oldValue:String = _internal_stockID;
@@ -241,6 +211,36 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         {
             _internal_stockID = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockID", oldValue, _internal_stockID));
+        }
+    }
+
+    public function set rank(value:int) : void
+    {
+        var oldValue:int = _internal_rank;
+        if (oldValue !== value)
+        {
+            _internal_rank = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "rank", oldValue, _internal_rank));
+        }
+    }
+
+    public function set stockBranch(value:int) : void
+    {
+        var oldValue:int = _internal_stockBranch;
+        if (oldValue !== value)
+        {
+            _internal_stockBranch = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockBranch", oldValue, _internal_stockBranch));
+        }
+    }
+
+    public function set companySize(value:String) : void
+    {
+        var oldValue:String = _internal_companySize;
+        if (oldValue !== value)
+        {
+            _internal_companySize = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "companySize", oldValue, _internal_companySize));
         }
     }
 
