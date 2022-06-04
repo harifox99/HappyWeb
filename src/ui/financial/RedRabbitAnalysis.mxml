@@ -11,9 +11,12 @@
 	<fx:Script>
 		<![CDATA[
 			import mx.events.FlexEvent;
+			import mx.events.ListEvent;
 			import mx.rpc.events.ResultEvent;
 			[Bindable]
 			private var listData:ArrayCollection;
+			[Bindable]
+			private var originalData:ArrayCollection = new ArrayCollection();
 			
 			protected function redRabbitAnalysis_activateHandler(event:Event):void
 			{
@@ -26,11 +29,13 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				listData = arrayList;
+				originalData = listData;
 			}
 			
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				// TODO Auto-generated method stub
+				trace("button_clickHandler");
 				var dateString:String = this.peDate.text;
 				var dateArray:Array = dateString.split("/");
 				var year:int = parseInt(dateArray[0]);
@@ -40,7 +45,8 @@
 					revenueCheck.selected, totalMonth.selectedItem.data, selectedMonth.selectedItem.data,
 					retailCheck.selected, totalRetail.selectedItem.data, selectedRetail.selectedItem.data,
 					majorShareholderCheck.selected, totalMajorShareholder.selectedItem.data, 
-					selectedMajorShareholder.selectedItem.data, dateString);
+					selectedMajorShareholder.selectedItem.data, dateString,
+					revenueAdd.selected, this.isSpecificDate.selected, this.specificYear.text, this.specificMonth.text);
 			}
 			
 			protected function creationCompleteHandler(event:FlexEvent):void
@@ -51,6 +57,21 @@
 				//totalMajorShareholder.selectedIndex = 2;
 				selectedMajorShareholder.selectedIndex = 0;
 				textArea.text = "連2個月營收創五年同期新高，散戶賣，大戶買，且最近一季營業利益為正";
+				var now:Date = new Date();
+				specificYear.text = String(now.fullYear);
+				specificMonth.text = String(now.month);
+			}
+			
+			protected function peRatio_changeHandler(event:ListEvent):void
+			{
+				var filterData:ArrayCollection = new ArrayCollection();
+				for (var i:int = 0; i < originalData.length; i++)
+				{
+					var pe:Number = originalData.getItemAt(i).pe;
+					if (pe < this.peRatio.selectedItem.data)
+						filterData.addItem(originalData.getItemAt(i));
+				}
+				this.listData = filterData;
 			}
 			
 		]]>
@@ -136,6 +157,28 @@
 			<mx:Label text="個月以上，大股東買超"/>
 			<mx:Label text="本益比日期"/>
 			<mx:DateField id="peDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYY/MM/DD"/>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:CheckBox id="revenueAdd" selected="true"/>
+			<mx:Label text="營收三增二"/>
+			<mx:Spacer width="20"/>
+			<mx:Label text="篩選本益比"/>
+			<mx:ComboBox id="peRatio" change="peRatio_changeHandler(event)">
+				<mx:ArrayCollection>
+					<fx:Object label="12" data="12"/>
+					<fx:Object label="15" data="15"/>
+					<fx:Object label="16" data="16"/>
+					<fx:Object label="18" data="18"/>
+					<fx:Object label="20" data="10"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
+		</mx:HBox>
+		<mx:HBox>
+			<mx:CheckBox id="isSpecificDate" label="僅篩選符合特殊日期之營收" selected="false"/>
+			<mx:Label text="年分"/>
+			<s:TextInput id="specificYear" maxChars="4" width="50"/>
+			<mx:Label text="月份"/>
+			<s:TextInput id="specificMonth" maxChars="2" width="50"/>				
 		</mx:HBox>
 		<mx:HBox>
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
