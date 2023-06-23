@@ -51,7 +51,7 @@
 					this.freeCashFlow.selected, this.operatingCashFlow.selected, this.nonOperating.selected, 
 					this.comparePrice.selected, parseInt(this.priceRate.text), dateString, compareDate.text, this.mergeChineseMonth.selected,
 					this.isSpecificDate.selected, this.specificYear.text, this.specificMonth.text,
-					this.isSpecificReport.selected, this.reportYear.text, this.reportMonth.text);
+					this.isSpecificReport.selected, this.reportYear.text, this.reportMonth.selectedItem.data);
 			}
 			protected function perfectAnalysis_activateHandler(event:Event):void
 			{
@@ -191,7 +191,14 @@
 				<mx:Label text="年分"/>
 				<s:TextInput id="reportYear" maxChars="4" width="50"/>
 				<mx:Label text="季度"/>
-				<s:TextInput id="reportMonth" maxChars="2" width="50"/>				
+				<mx:ComboBox id="reportMonth">
+					<mx:ArrayCollection>
+						<fx:Object label="01" data="01"/>
+						<fx:Object label="02" data="02"/>
+						<fx:Object label="03" data="03"/>
+						<fx:Object label="04" data="04"/>
+					</mx:ArrayCollection>
+				</mx:ComboBox>
 			</mx:FormItem>
 			<mx:FormItem direction="horizontal" width="100%">
 				<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true"/>
