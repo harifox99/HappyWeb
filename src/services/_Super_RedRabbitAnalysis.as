@@ -86,10 +86,10 @@ internal class _Super_RedRabbitAnalysis extends com.adobe.fiber.services.wrapper
       *
       * @return an mx.rpc.AsyncToken whose result property will be populated with the result of the operation when the server response is received.
       */
-    public function getAdvancedRedRabbit(arg0:Boolean, arg1:int, arg2:int, arg3:Boolean, arg4:int, arg5:int, arg6:Boolean, arg7:int, arg8:int, arg9:String, arg10:Boolean, arg11:Boolean, arg12:String, arg13:String) : mx.rpc.AsyncToken
+    public function getAdvancedRedRabbit(arg0:Boolean, arg1:int, arg2:int, arg3:Boolean, arg4:int, arg5:int, arg6:Boolean, arg7:int, arg8:int, arg9:String, arg10:Boolean, arg11:Boolean, arg12:String, arg13:String, arg14:Boolean, arg15:String, arg16:String) : mx.rpc.AsyncToken
     {
         var _internal_operation:mx.rpc.AbstractOperation = _serviceControl.getOperation("getAdvancedRedRabbit");
-		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11,arg12,arg13) ;
+		var _internal_token:mx.rpc.AsyncToken = _internal_operation.send(arg0,arg1,arg2,arg3,arg4,arg5,arg6,arg7,arg8,arg9,arg10,arg11,arg12,arg13,arg14,arg15,arg16) ;
         return _internal_token;
     }
      

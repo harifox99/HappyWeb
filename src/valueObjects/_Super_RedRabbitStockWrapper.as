@@ -65,12 +65,12 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     private var _internal_stockBranch : int;
     private var _internal_enabled : int;
     private var _internal_stockName : String;
-    private var _internal_pe : Number;
     private var _internal_beforeLastMonth : Number;
+    private var _internal_pe : Number;
     private var _internal_threeMonthAgo : Number;
     private var _internal_stockID : String;
-    private var _internal_fourMonthAgo : Number;
     private var _internal_fiveMonthAgo : Number;
+    private var _internal_fourMonthAgo : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -139,15 +139,15 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get pe() : Number
-    {
-        return _internal_pe;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get beforeLastMonth() : Number
     {
         return _internal_beforeLastMonth;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get pe() : Number
+    {
+        return _internal_pe;
     }
 
     [Bindable(event="propertyChange")]
@@ -163,15 +163,15 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
     }
 
     [Bindable(event="propertyChange")]
-    public function get fourMonthAgo() : Number
-    {
-        return _internal_fourMonthAgo;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get fiveMonthAgo() : Number
     {
         return _internal_fiveMonthAgo;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get fourMonthAgo() : Number
+    {
+        return _internal_fourMonthAgo;
     }
 
     public function clearAssociations() : void
@@ -252,16 +252,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set pe(value:Number) : void
-    {
-        var oldValue:Number = _internal_pe;
-        if (isNaN(_internal_pe) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_pe = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pe", oldValue, _internal_pe));
-        }
-    }
-
     public function set beforeLastMonth(value:Number) : void
     {
         var oldValue:Number = _internal_beforeLastMonth;
@@ -269,6 +259,16 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         {
             _internal_beforeLastMonth = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "beforeLastMonth", oldValue, _internal_beforeLastMonth));
+        }
+    }
+
+    public function set pe(value:Number) : void
+    {
+        var oldValue:Number = _internal_pe;
+        if (isNaN(_internal_pe) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_pe = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "pe", oldValue, _internal_pe));
         }
     }
 
@@ -292,16 +292,6 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         }
     }
 
-    public function set fourMonthAgo(value:Number) : void
-    {
-        var oldValue:Number = _internal_fourMonthAgo;
-        if (isNaN(_internal_fourMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
-        {
-            _internal_fourMonthAgo = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourMonthAgo", oldValue, _internal_fourMonthAgo));
-        }
-    }
-
     public function set fiveMonthAgo(value:Number) : void
     {
         var oldValue:Number = _internal_fiveMonthAgo;
@@ -309,6 +299,16 @@ public class _Super_RedRabbitStockWrapper extends flash.events.EventDispatcher i
         {
             _internal_fiveMonthAgo = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fiveMonthAgo", oldValue, _internal_fiveMonthAgo));
+        }
+    }
+
+    public function set fourMonthAgo(value:Number) : void
+    {
+        var oldValue:Number = _internal_fourMonthAgo;
+        if (isNaN(_internal_fourMonthAgo) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_fourMonthAgo = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "fourMonthAgo", oldValue, _internal_fourMonthAgo));
         }
     }
 

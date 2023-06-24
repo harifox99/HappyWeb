@@ -46,7 +46,8 @@
 					retailCheck.selected, totalRetail.selectedItem.data, selectedRetail.selectedItem.data,
 					majorShareholderCheck.selected, totalMajorShareholder.selectedItem.data, 
 					selectedMajorShareholder.selectedItem.data, dateString,
-					revenueAdd.selected, this.isSpecificDate.selected, this.specificYear.text, this.specificMonth.text);
+					revenueAdd.selected, this.isSpecificDate.selected, this.specificYear.text, this.specificMonth.text,
+					this.isSpecificReport.selected, this.reportYear.text, this.reportMonth.selectedItem.data);
 			}
 			
 			protected function creationCompleteHandler(event:FlexEvent):void
@@ -59,6 +60,7 @@
 				textArea.text = "連2個月營收創五年同期新高，散戶賣，大戶買，且最近一季營業利益為正";
 				var now:Date = new Date();
 				specificYear.text = String(now.fullYear);
+				reportYear.text = String(now.fullYear);
 				specificMonth.text = String(now.month);
 			}
 			
@@ -179,6 +181,20 @@
 			<s:TextInput id="specificYear" maxChars="4" width="50"/>
 			<mx:Label text="月份"/>
 			<s:TextInput id="specificMonth" maxChars="2" width="50"/>				
+		</mx:HBox>
+		<mx:HBox>
+			<mx:CheckBox id="isSpecificReport" label="僅篩選符合特殊日期之財務報表" selected="false"/>
+			<mx:Label text="年分"/>
+			<s:TextInput id="reportYear" maxChars="4" width="50"/>
+			<mx:Label text="季度"/>
+			<mx:ComboBox id="reportMonth">
+				<mx:ArrayCollection>
+					<fx:Object label="01" data="01"/>
+					<fx:Object label="02" data="02"/>
+					<fx:Object label="03" data="03"/>
+					<fx:Object label="04" data="04"/>
+				</mx:ArrayCollection>
+			</mx:ComboBox>
 		</mx:HBox>
 		<mx:HBox>
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
