@@ -171,7 +171,7 @@
 					<fx:Object label="15" data="15"/>
 					<fx:Object label="16" data="16"/>
 					<fx:Object label="18" data="18"/>
-					<fx:Object label="20" data="10"/>
+					<fx:Object label="20" data="20"/>
 				</mx:ArrayCollection>
 			</mx:ComboBox>
 		</mx:HBox>
