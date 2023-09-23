@@ -58,8 +58,8 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     /**
      * properties
      */
-    private var _internal_oneYearHigh : int;
     private var _internal_consecutive3MYoyGrow : int;
+    private var _internal_oneYearHigh : int;
     private var _internal_sixYearHighYoyLastMonth : int;
     private var _internal_consecutive3MRevenueGrow : int;
     private var _internal_monthSize : int;
@@ -96,15 +96,15 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
      */
 
     [Bindable(event="propertyChange")]
-    public function get oneYearHigh() : int
-    {
-        return _internal_oneYearHigh;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get consecutive3MYoyGrow() : int
     {
         return _internal_consecutive3MYoyGrow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get oneYearHigh() : int
+    {
+        return _internal_oneYearHigh;
     }
 
     [Bindable(event="propertyChange")]
@@ -187,16 +187,6 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
      * data/source property setters
      */
 
-    public function set oneYearHigh(value:int) : void
-    {
-        var oldValue:int = _internal_oneYearHigh;
-        if (oldValue !== value)
-        {
-            _internal_oneYearHigh = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "oneYearHigh", oldValue, _internal_oneYearHigh));
-        }
-    }
-
     public function set consecutive3MYoyGrow(value:int) : void
     {
         var oldValue:int = _internal_consecutive3MYoyGrow;
@@ -204,6 +194,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_consecutive3MYoyGrow = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutive3MYoyGrow", oldValue, _internal_consecutive3MYoyGrow));
+        }
+    }
+
+    public function set oneYearHigh(value:int) : void
+    {
+        var oldValue:int = _internal_oneYearHigh;
+        if (oldValue !== value)
+        {
+            _internal_oneYearHigh = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "oneYearHigh", oldValue, _internal_oneYearHigh));
         }
     }
 
