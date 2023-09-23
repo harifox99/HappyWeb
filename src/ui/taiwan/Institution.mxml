@@ -83,6 +83,7 @@
 					var week_k:String = listData.getItemAt(i).week_k;
 					var week_d:String = listData.getItemAt(i).week_d;
 					var week_kd_20:String = listData.getItemAt(i).week_kd_20;
+					var stockTypeName = listData.getItemAt(i).stockTypeName;
 					listOrderData.addItem(stockID);
 					listOrderData.addItem(stockName);
 					//佔股本比
@@ -103,6 +104,7 @@
 					listOrderData.addItem(thousand);
 					listOrderData.addItem(capital);
 					listOrderData.addItem(price);
+					listOrderData.addItem(stockTypeName);
 					//排名
 					listOrderData.addItem(i+1);
 					//量排名
@@ -115,6 +117,7 @@
 					listOrderData.addItem(week_k);
 					listOrderData.addItem(week_d);
 					listOrderData.addItem(week_kd_20);
+					
 					if (i == 0)
 					{
 						this.displayHeader(infoList);
@@ -149,6 +152,8 @@
 					headerK.width = 90;
 					headerL.headerText = "股價";
 					headerL.width = 90;
+					headerM.headerText = "類股";
+					headerM.width = 90;
 					return;
 				}
 				if (infoList.length >= 10)
@@ -172,10 +177,12 @@
 					headerL.width = 90;
 					headerM.headerText = "股價";
 					headerM.width = 90;
-					headerN.headerText = "外資比";
+					headerN.headerText = "類股";
 					headerN.width = 90;
-					headerO.headerText = "投信比";
+					headerO.headerText = "外資比";
 					headerO.width = 90;
+					headerP.headerText = "投信比";
+					headerP.width = 90;
 					return;
 				}
 				if (infoList.length >= 22)
@@ -196,26 +203,28 @@
 					headerN.width = 90;
 					headerO.headerText = "股價";
 					headerO.width = 90;
-					headerP.headerText = "排名";	
+					headerP.headerText = "類股";
 					headerP.width = 90;
-					headerQ.headerText = "量排名";	
+					headerQ.headerText = "排名";	
 					headerQ.width = 90;
-					headerR.headerText = "外資比";
+					headerR.headerText = "量排名";	
 					headerR.width = 90;
-					headerS.headerText = "投信比";
+					headerS.headerText = "外資比";
 					headerS.width = 90;
-					headerT.headerText = "K值(日)";
-					headerT.width = 70;
-					headerU.headerText = "D值(日)";
+					headerT.headerText = "投信比";
+					headerT.width = 90;
+					headerU.headerText = "K值(日)";
 					headerU.width = 70;
-					headerV.headerText = "KD20黃金(日)";
-					headerV.width = 110;
-					headerW.headerText = "K值(週)";
-					headerW.width = 70;
-					headerX.headerText = "D值(週)";
+					headerV.headerText = "D值(日)";
+					headerV.width = 70;
+					headerW.headerText = "KD20黃金(日)";
+					headerW.width = 110;
+					headerX.headerText = "K值(週)";
 					headerX.width = 70;
-					headerY.headerText = "KD20黃金交叉(週)";
-					headerY.width = 90;
+					headerY.headerText = "D值(週)";
+					headerY.width = 70;
+					headerZ.headerText = "KD20黃金交叉(週)";
+					headerZ.width = 90;
 				}
 				else
 				{
@@ -233,26 +242,28 @@
 					headerM.width = 90;
 					headerN.headerText = "股價";
 					headerN.width = 80;
-					headerO.headerText = "排名";
-					headerO.width = 80;
-					headerP.headerText = "量排名";	
+					headerO.headerText = "類股";
+					headerO.width = 90;
+					headerP.headerText = "排名";
 					headerP.width = 80;
-					headerQ.headerText = "外資比";
-					headerQ.width = 90;
-					headerR.headerText = "投信比";
+					headerQ.headerText = "量排名";	
+					headerQ.width = 80;
+					headerR.headerText = "外資比";
 					headerR.width = 90;
-					headerS.headerText = "K值(日)";
-					headerS.width = 80;
-					headerT.headerText = "D值(日)";
+					headerS.headerText = "投信比";
+					headerS.width = 90;
+					headerT.headerText = "K值(日)";
 					headerT.width = 80;
-					headerU.headerText = "KD20黃金交叉(日)";
-					headerU.width = 90;
-					headerV.headerText = "K值(週)";
-					headerV.width = 80;
-					headerW.headerText = "D值(週)";
+					headerU.headerText = "D值(日)";
+					headerU.width = 80;
+					headerV.headerText = "KD20黃金交叉(日)";
+					headerV.width = 90;
+					headerW.headerText = "K值(週)";
 					headerW.width = 80;
-					headerX.headerText = "KD20黃金交叉(週)";
-					headerX.width = 90;
+					headerX.headerText = "D值(週)";
+					headerX.width = 80;
+					headerY.headerText = "KD20黃金交叉(週)";
+					headerY.width = 90;
 					return;
 				}
 			}
@@ -351,6 +362,7 @@
 			<mx:DataGridColumn dataField="w" id="headerW" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="x" id="headerX" headerText="" width="80"/>
 			<mx:DataGridColumn dataField="y" id="headerY" headerText="" width="80"/>
+			<mx:DataGridColumn dataField="z" id="headerZ" headerText="" width="80"/>
 		</mx:columns>   
 	</mx:DataGrid>
 </mx:VBox>
