@@ -280,6 +280,9 @@
 					now.seconds, 
 					now.milliseconds);				
 				compareDate.selectedDate = daysAgo;
+				if (institution == 0)
+					isSmallCapital.selected = false;
+					
 			}
 			
 			private function doDownloadFile():void
@@ -327,7 +330,7 @@
 		<mx:DateField id="priceDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYYMMDD"/>
 		<mx:Label text="股價比較日期"/>
 		<mx:DateField id="compareDate" yearNavigationEnabled="true" formatString="YYYYMMDD"/>
-		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true" mouseEnabled="false"/>
+		<mx:CheckBox id="comparePrice" label="過濾近期漲幅已達(%)" selected="true"/>
 		<s:TextInput id="priceRate" maxChars="2" width="65" text="20"/>	
 		<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
 		<mx:Spacer width="10"/>
