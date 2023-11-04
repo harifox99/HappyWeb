@@ -2,7 +2,7 @@
 <mx:Module xmlns:fx="http://ns.adobe.com/mxml/2009" 
 		   xmlns:s="library://ns.adobe.com/flex/spark" 
 		   xmlns:mx="library://ns.adobe.com/flex/mx" layout="absolute" width="100%" height="100%" 
-		   xmlns:services="services.*" creationComplete="getRedRabbit()">
+		   xmlns:services="services.*" creationComplete="creationCompleteHandler(event)">
 	<fx:Script>
 		<![CDATA[
 			import mx.collections.*;
@@ -10,7 +10,6 @@
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
 			import mx.utils.*;
-			
 			import spark.events.IndexChangeEvent;
 			[Bindable]
 			private var displayData:ArrayCollection;
@@ -20,8 +19,8 @@
 			private var filterString:Array = new Array("0", "0", "0", "0", "0", "0", "0", "0", "0", "0");
 			protected function getRedRabbit():void
 			{
-				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit();
-			}	
+				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit(year.text, month.text);
+			}
 			protected function getRedRabbitResult_resultHandler(event:ResultEvent):void
 			{
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
@@ -118,6 +117,14 @@
 				}
 				return container;
 			}
+			public function creationCompleteHandler(event:FlexEvent):void
+			{			
+				var now:Date = new Date();
+				year.text = String(now.fullYear);
+				month.text = String(now.month);
+				if (month.text.length == 1)
+					month.text = "0" + month.text;
+			}
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -129,6 +136,10 @@
 		<mx:HBox>
 			<mx:Button label="先Refresh" click="clickHandler(event)"/>
 			<mx:Button label="選定條件後再Filter" click="filterClickHandler(event)"/>
+			<mx:Label text="年分"/>
+			<s:TextInput id="year" maxChars="4" width="50"/>
+			<mx:Label text="月份"/>
+			<s:TextInput id="month" maxChars="2" width="50"/>		
 		</mx:HBox>		
 		<mx:HBox>
 			<mx:VBox>
