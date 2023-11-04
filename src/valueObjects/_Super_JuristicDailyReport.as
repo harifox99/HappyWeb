@@ -59,8 +59,8 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
      * properties
      */
     private var _internal_exchangeDate : Date;
-    private var _internal_amount : Number;
     private var _internal_totalSmallLot : int;
+    private var _internal_amount : Number;
     private var _internal_change : Number;
     private var _internal_dealerPut : int;
     private var _internal_volumn : int;
@@ -77,8 +77,8 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     private var _internal_stockLending : int;
     private var _internal_t50r : int;
     private var _internal_topTenLotBuyMonth : int;
-    private var _internal_topTenLotSellTotal : int;
     private var _internal_totalLot : int;
+    private var _internal_topTenLotSellTotal : int;
     private var _internal_foreignerCall : int;
 
     private static var emptyArray:Array = new Array();
@@ -112,15 +112,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get amount() : Number
-    {
-        return _internal_amount;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get totalSmallLot() : int
     {
         return _internal_totalSmallLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get amount() : Number
+    {
+        return _internal_amount;
     }
 
     [Bindable(event="propertyChange")]
@@ -220,15 +220,15 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get topTenLotSellTotal() : int
-    {
-        return _internal_topTenLotSellTotal;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get totalLot() : int
     {
         return _internal_totalLot;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get topTenLotSellTotal() : int
+    {
+        return _internal_topTenLotSellTotal;
     }
 
     [Bindable(event="propertyChange")]
@@ -255,16 +255,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set amount(value:Number) : void
-    {
-        var oldValue:Number = _internal_amount;
-        if (oldValue !== value)
-        {
-            _internal_amount = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
-        }
-    }
-
     public function set totalSmallLot(value:int) : void
     {
         var oldValue:int = _internal_totalSmallLot;
@@ -272,6 +262,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_totalSmallLot = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalSmallLot", oldValue, _internal_totalSmallLot));
+        }
+    }
+
+    public function set amount(value:Number) : void
+    {
+        var oldValue:Number = _internal_amount;
+        if (oldValue !== value)
+        {
+            _internal_amount = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "amount", oldValue, _internal_amount));
         }
     }
 
@@ -435,16 +435,6 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set topTenLotSellTotal(value:int) : void
-    {
-        var oldValue:int = _internal_topTenLotSellTotal;
-        if (oldValue !== value)
-        {
-            _internal_topTenLotSellTotal = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotSellTotal", oldValue, _internal_topTenLotSellTotal));
-        }
-    }
-
     public function set totalLot(value:int) : void
     {
         var oldValue:int = _internal_totalLot;
@@ -452,6 +442,16 @@ public class _Super_JuristicDailyReport extends flash.events.EventDispatcher imp
         {
             _internal_totalLot = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "totalLot", oldValue, _internal_totalLot));
+        }
+    }
+
+    public function set topTenLotSellTotal(value:int) : void
+    {
+        var oldValue:int = _internal_topTenLotSellTotal;
+        if (oldValue !== value)
+        {
+            _internal_topTenLotSellTotal = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "topTenLotSellTotal", oldValue, _internal_topTenLotSellTotal));
         }
     }
 

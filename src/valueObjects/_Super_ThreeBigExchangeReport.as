@@ -60,8 +60,8 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
      */
     private var _internal_exchangeDate : Date;
     private var _internal_capital : Number;
-    private var _internal_stockName : String;
     private var _internal_quantity : int;
+    private var _internal_stockName : String;
     private var _internal_exchanger : String;
     private var _internal_stockID : String;
     private var _internal_rank : int;
@@ -105,15 +105,15 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
     }
 
     [Bindable(event="propertyChange")]
-    public function get stockName() : String
-    {
-        return _internal_stockName;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get quantity() : int
     {
         return _internal_quantity;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockName() : String
+    {
+        return _internal_stockName;
     }
 
     [Bindable(event="propertyChange")]
@@ -174,16 +174,6 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         }
     }
 
-    public function set stockName(value:String) : void
-    {
-        var oldValue:String = _internal_stockName;
-        if (oldValue !== value)
-        {
-            _internal_stockName = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
-        }
-    }
-
     public function set quantity(value:int) : void
     {
         var oldValue:int = _internal_quantity;
@@ -191,6 +181,16 @@ public class _Super_ThreeBigExchangeReport extends flash.events.EventDispatcher 
         {
             _internal_quantity = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "quantity", oldValue, _internal_quantity));
+        }
+    }
+
+    public function set stockName(value:String) : void
+    {
+        var oldValue:String = _internal_stockName;
+        if (oldValue !== value)
+        {
+            _internal_stockName = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
         }
     }
 
