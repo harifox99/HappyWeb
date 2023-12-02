@@ -25,6 +25,7 @@
 				// TODO Auto-generated method stub
 				var arrayList:ArrayCollection = event.result as ArrayCollection;
 				listData = arrayList;
+				this.stockName.text = listData.getItemAt(0).stockName;
 			}
 			
 			protected function button_clickHandler(event:MouseEvent):void
@@ -62,6 +63,7 @@
 	<mx:Panel title="籌碼分析/集保股權分配">
 		<mx:FormItem label="請輸入股票代碼" direction="horizontal" width="100%">
 			<s:TextInput id="stockID" maxChars="4" width="65" text="4702"/>
+			<s:TextInput id="stockName" maxChars="8" width="65" text=""/>
 			<mx:Label text="總月份（最多過去12個月）"/>
 			<s:TextInput id="duration" maxChars="2" width="65" text="10"/>
 			<mx:Button id="button" click="button_clickHandler(event)" label="送出"/>
