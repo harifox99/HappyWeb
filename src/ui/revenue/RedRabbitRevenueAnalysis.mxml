@@ -5,12 +5,16 @@
 		   xmlns:services="services.*" creationComplete="creationCompleteHandler(event)">
 	<fx:Script>
 		<![CDATA[
-			import mx.collections.*;
+			import mx.collections.ArrayCollection;
 			import mx.controls.Alert;
 			import mx.events.FlexEvent;
 			import mx.rpc.events.ResultEvent;
-			import mx.utils.*;
+			import mx.utils.ObjectUtil;
+			
 			import spark.events.IndexChangeEvent;
+			
+			import org.bear.constant.ConstVar;
+			import org.bear.util.Util;
 			[Bindable]
 			private var displayData:ArrayCollection;
 			[Bindable]
@@ -125,6 +129,13 @@
 				if (month.text.length == 1)
 					month.text = "0" + month.text;
 			}
+			private function doDownloadFile():void
+			{
+				var serverUrl:String = ConstVar.serverUrl;
+				var url:String = serverUrl + "/download/excelExport.jsp";
+				var util:Util = new Util();
+				util.loadDGInExcel(this.table, url);			
+			}
 		]]>
 	</fx:Script>
 	<fx:Declarations>
@@ -139,7 +150,10 @@
 			<mx:Label text="年分"/>
 			<s:TextInput id="year" maxChars="4" width="50"/>
 			<mx:Label text="月份"/>
-			<s:TextInput id="month" maxChars="2" width="50"/>		
+			<s:TextInput id="month" maxChars="2" width="50"/>
+			<mx:Button label="下載"
+					   icon="@Embed('/style/icon/icon_excel24.png')"
+					   click="doDownloadFile()"/>
 		</mx:HBox>		
 		<mx:HBox>
 			<mx:VBox>
