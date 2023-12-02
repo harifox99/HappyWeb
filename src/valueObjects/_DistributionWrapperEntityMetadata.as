@@ -20,14 +20,14 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
 {
     private static var emptyArray:Array = new Array();
 
-    model_internal static var allProperties:Array = new Array("majorInvestor", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "majorShareholders", "supervisors");
+    model_internal static var allProperties:Array = new Array("majorInvestor", "stockName", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "supervisors", "majorShareholders");
     model_internal static var allAssociationProperties:Array = new Array();
     model_internal static var allRequiredProperties:Array = new Array();
-    model_internal static var allAlwaysAvailableProperties:Array = new Array("majorInvestor", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "majorShareholders", "supervisors");
+    model_internal static var allAlwaysAvailableProperties:Array = new Array("majorInvestor", "stockName", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "supervisors", "majorShareholders");
     model_internal static var guardedProperties:Array = new Array();
-    model_internal static var dataProperties:Array = new Array("majorInvestor", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "majorShareholders", "supervisors");
+    model_internal static var dataProperties:Array = new Array("majorInvestor", "stockName", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "supervisors", "majorShareholders");
     model_internal static var sourceProperties:Array = emptyArray
-    model_internal static var nonDerivedProperties:Array = new Array("majorInvestor", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "majorShareholders", "supervisors");
+    model_internal static var nonDerivedProperties:Array = new Array("majorInvestor", "stockName", "manager", "retailInvestor", "threeBig", "yearMonth", "mediumInvestor", "strongStockHolder", "supervisors", "majorShareholders");
     model_internal static var derivedProperties:Array = new Array();
     model_internal static var collectionProperties:Array = new Array();
     model_internal static var collectionBaseMap:Object;
@@ -48,14 +48,15 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
             // dependents map
             model_internal::dependentsOnMap = new Object();
             model_internal::dependentsOnMap["majorInvestor"] = new Array();
+            model_internal::dependentsOnMap["stockName"] = new Array();
             model_internal::dependentsOnMap["manager"] = new Array();
             model_internal::dependentsOnMap["retailInvestor"] = new Array();
             model_internal::dependentsOnMap["threeBig"] = new Array();
             model_internal::dependentsOnMap["yearMonth"] = new Array();
             model_internal::dependentsOnMap["mediumInvestor"] = new Array();
             model_internal::dependentsOnMap["strongStockHolder"] = new Array();
-            model_internal::dependentsOnMap["majorShareholders"] = new Array();
             model_internal::dependentsOnMap["supervisors"] = new Array();
+            model_internal::dependentsOnMap["majorShareholders"] = new Array();
 
             // collection base map
             model_internal::collectionBaseMap = new Object();
@@ -64,14 +65,15 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
         // Property type Map
         model_internal::propertyTypeMap = new Object();
         model_internal::propertyTypeMap["majorInvestor"] = "Number";
+        model_internal::propertyTypeMap["stockName"] = "String";
         model_internal::propertyTypeMap["manager"] = "Number";
         model_internal::propertyTypeMap["retailInvestor"] = "Number";
         model_internal::propertyTypeMap["threeBig"] = "Number";
         model_internal::propertyTypeMap["yearMonth"] = "String";
         model_internal::propertyTypeMap["mediumInvestor"] = "Number";
         model_internal::propertyTypeMap["strongStockHolder"] = "Number";
-        model_internal::propertyTypeMap["majorShareholders"] = "Number";
         model_internal::propertyTypeMap["supervisors"] = "Number";
+        model_internal::propertyTypeMap["majorShareholders"] = "Number";
 
         model_internal::_instance = value;
     }
@@ -307,6 +309,12 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
+    public function get isStockNameAvailable():Boolean
+    {
+        return true;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get isManagerAvailable():Boolean
     {
         return true;
@@ -343,13 +351,13 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]
-    public function get isMajorShareholdersAvailable():Boolean
+    public function get isSupervisorsAvailable():Boolean
     {
         return true;
     }
 
     [Bindable(event="propertyChange")]
-    public function get isSupervisorsAvailable():Boolean
+    public function get isMajorShareholdersAvailable():Boolean
     {
         return true;
     }
@@ -366,6 +374,12 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
 
     [Bindable(event="propertyChange")]   
     public function get majorInvestorStyle():com.adobe.fiber.styles.Style
+    {
+        return model_internal::_nullStyle;
+    }
+
+    [Bindable(event="propertyChange")]   
+    public function get stockNameStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
@@ -407,13 +421,13 @@ internal class _DistributionWrapperEntityMetadata extends com.adobe.fiber.valueo
     }
 
     [Bindable(event="propertyChange")]   
-    public function get majorShareholdersStyle():com.adobe.fiber.styles.Style
+    public function get supervisorsStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }
 
     [Bindable(event="propertyChange")]   
-    public function get supervisorsStyle():com.adobe.fiber.styles.Style
+    public function get majorShareholdersStyle():com.adobe.fiber.styles.Style
     {
         return model_internal::_nullStyle;
     }

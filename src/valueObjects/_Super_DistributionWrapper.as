@@ -59,14 +59,15 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
      * properties
      */
     private var _internal_majorInvestor : Number;
+    private var _internal_stockName : String;
     private var _internal_manager : Number;
     private var _internal_retailInvestor : Number;
     private var _internal_threeBig : Number;
     private var _internal_yearMonth : String;
     private var _internal_mediumInvestor : Number;
     private var _internal_strongStockHolder : Number;
-    private var _internal_majorShareholders : Number;
     private var _internal_supervisors : Number;
+    private var _internal_majorShareholders : Number;
 
     private static var emptyArray:Array = new Array();
 
@@ -94,6 +95,12 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
     public function get majorInvestor() : Number
     {
         return _internal_majorInvestor;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get stockName() : String
+    {
+        return _internal_stockName;
     }
 
     [Bindable(event="propertyChange")]
@@ -133,15 +140,15 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
     }
 
     [Bindable(event="propertyChange")]
-    public function get majorShareholders() : Number
-    {
-        return _internal_majorShareholders;
-    }
-
-    [Bindable(event="propertyChange")]
     public function get supervisors() : Number
     {
         return _internal_supervisors;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get majorShareholders() : Number
+    {
+        return _internal_majorShareholders;
     }
 
     public function clearAssociations() : void
@@ -159,6 +166,16 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         {
             _internal_majorInvestor = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "majorInvestor", oldValue, _internal_majorInvestor));
+        }
+    }
+
+    public function set stockName(value:String) : void
+    {
+        var oldValue:String = _internal_stockName;
+        if (oldValue !== value)
+        {
+            _internal_stockName = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "stockName", oldValue, _internal_stockName));
         }
     }
 
@@ -222,16 +239,6 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         }
     }
 
-    public function set majorShareholders(value:Number) : void
-    {
-        var oldValue:Number = _internal_majorShareholders;
-        if (oldValue !== value)
-        {
-            _internal_majorShareholders = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "majorShareholders", oldValue, _internal_majorShareholders));
-        }
-    }
-
     public function set supervisors(value:Number) : void
     {
         var oldValue:Number = _internal_supervisors;
@@ -239,6 +246,16 @@ public class _Super_DistributionWrapper extends flash.events.EventDispatcher imp
         {
             _internal_supervisors = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "supervisors", oldValue, _internal_supervisors));
+        }
+    }
+
+    public function set majorShareholders(value:Number) : void
+    {
+        var oldValue:Number = _internal_majorShareholders;
+        if (oldValue !== value)
+        {
+            _internal_majorShareholders = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "majorShareholders", oldValue, _internal_majorShareholders));
         }
     }
 
