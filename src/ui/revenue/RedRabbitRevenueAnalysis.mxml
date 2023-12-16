@@ -23,7 +23,7 @@
 			private var filterString:Array = new Array("0", "0", "0", "0", "0", "0", "0", "0", "0", "0");
 			protected function getRedRabbit():void
 			{
-				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit(year.text, month.text);
+				getRedRabbitResult.token = redRabbitAnalysis.getRedRabbit(year.text, month.text, peDate.text);
 			}
 			protected function getRedRabbitResult_resultHandler(event:ResultEvent):void
 			{
@@ -151,6 +151,8 @@
 			<s:TextInput id="year" maxChars="4" width="50"/>
 			<mx:Label text="月份"/>
 			<s:TextInput id="month" maxChars="2" width="50"/>
+			<mx:Label text="本益比日期"/>
+			<mx:DateField id="peDate" yearNavigationEnabled="true" selectedDate="{new Date()}" formatString="YYYY/MM/DD"/>
 			<mx:Button label="下載"
 					   icon="@Embed('/style/icon/icon_excel24.png')"
 					   click="doDownloadFile()"/>
@@ -158,7 +160,7 @@
 		<mx:HBox>
 			<mx:VBox>
 				<mx:Label text="創六年以來新高"/>
-				<s:ComboBox id="sixYearHighCombo" change="changeHandler(event, '0')" width="200">
+				<s:ComboBox id="sixYearHighCombo" change="changeHandler(event, '0')" width="200" selectedIndex="2" enabled="false">
 					<mx:ArrayCollection>
 						<fx:Object label="-1" data="-1"/>
 						<fx:Object label="0" data="0"/>
@@ -168,7 +170,7 @@
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="創一年以來新高"/>
-				<s:ComboBox id="oneYearHighCombo" change="changeHandler(event, '1')" width="200">
+				<s:ComboBox id="oneYearHighCombo" change="changeHandler(event, '1')" width="200" selectedIndex="2" enabled="false">
 					<mx:ArrayCollection>
 						<fx:Object label="-1" data="-1"/>
 						<fx:Object label="0" data="0"/>
@@ -178,7 +180,7 @@
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="創六年同期新高(2)與次高(1)"/>
-				<s:ComboBox id="sixYearHighYoyCombo" change="changeHandler(event, '2')" width="200">
+				<s:ComboBox id="sixYearHighYoyCombo" change="changeHandler(event, '2')" width="200" selectedIndex="4" enabled="false">
 					<mx:ArrayCollection>
 						<fx:Object label="-2" data="-2"/>
 						<fx:Object label="-1" data="-1"/>
@@ -190,7 +192,7 @@
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="上個月創六年同期新高(2)與次高(1)"/>
-				<s:ComboBox id="sixYearHighYoyLastMonthCombo" change="changeHandler(event, '3')" width="200">
+				<s:ComboBox id="sixYearHighYoyLastMonthCombo" change="changeHandler(event, '3')" width="200" selectedIndex="4" enabled="false">
 					<mx:ArrayCollection>
 						<fx:Object label="-2" data="-2"/>
 						<fx:Object label="-1" data="-1"/>
@@ -202,7 +204,7 @@
 			</mx:VBox>
 			<mx:VBox>
 				<mx:Label text="過去一年累計營收創下六年新高"/>
-				<s:ComboBox id="sixYearAccumulationHighCombo" change="changeHandler(event, '4')" width="200">
+				<s:ComboBox id="sixYearAccumulationHighCombo" change="changeHandler(event, '4')" width="200" selectedIndex="2" enabled="false">
 					<mx:ArrayCollection>
 						<fx:Object label="-1" data="-1"/>
 						<fx:Object label="0" data="0"/>
@@ -278,6 +280,11 @@
 				<mx:DataGridColumn dataField="consecutive3MYoyGrow" headerText="連三月單月YoY成長"/>
 				<mx:DataGridColumn dataField="consecutive3MAccumuYoyGrow" headerText="連三月累計YoY成長"/>
 				<mx:DataGridColumn dataField="monthSize" headerText="計算總月份"/>
+				<mx:DataGridColumn dataField="lastThreeSeason" headerText="上3季EPS"/>
+				<mx:DataGridColumn dataField="lastHalfEps" headerText="上上季EPS"/>
+				<mx:DataGridColumn dataField="lastEps" headerText="上一季EPS"/>
+				<mx:DataGridColumn dataField="latestEps" headerText="最新一季EPS"/>
+				<mx:DataGridColumn dataField="peRatio" headerText="本益比"/>
 			</mx:columns>
 		</mx:DataGrid>
 	</mx:Panel>	
