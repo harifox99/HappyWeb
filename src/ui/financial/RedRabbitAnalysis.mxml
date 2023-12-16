@@ -37,10 +37,6 @@
 				// TODO Auto-generated method stub
 				trace("button_clickHandler");
 				var dateString:String = this.peDate.text;
-				var dateArray:Array = dateString.split("/");
-				var year:int = parseInt(dateArray[0]);
-				year = year - 1911;
-				dateString = year + "/" + dateArray[1] + "/" + dateArray[2];
 				response.token = redRabbitAnalysis.getAdvancedRedRabbit(
 					revenueCheck.selected, totalMonth.selectedItem.data, selectedMonth.selectedItem.data,
 					retailCheck.selected, totalRetail.selectedItem.data, selectedRetail.selectedItem.data,

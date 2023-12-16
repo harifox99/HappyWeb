@@ -40,10 +40,6 @@
 			protected function button_clickHandler(event:MouseEvent):void
 			{
 				var dateString:String = this.peDate.text;
-				var dateArray:Array = dateString.split("/");
-				var year:int = parseInt(dateArray[0]);
-				year = year - 1911;
-				dateString = year + "/" + dateArray[1] + "/" + dateArray[2];
 				response.token = this.perfectAnalysis.analysis(totalYoy.selectedItem.data, demandYoy.selectedItem.data, demandOperatingProfit.selectedItem.data,
 					demandGrossProfit.selectedItem.data, demandOperatingProfitRatio.selectedItem.data, demandEps.selectedItem.data,
 					parseInt(expectedGrossProfitRatio.text), parseInt(operatingProfitRatio.text), parseInt(expectedPe.text), 
