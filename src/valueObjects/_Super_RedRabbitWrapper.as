@@ -58,15 +58,20 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     /**
      * properties
      */
-    private var _internal_consecutive3MYoyGrow : int;
     private var _internal_oneYearHigh : int;
+    private var _internal_consecutive3MYoyGrow : int;
+    private var _internal_lastHalfEps : Number;
+    private var _internal_lastEps : Number;
     private var _internal_sixYearHighYoyLastMonth : int;
     private var _internal_consecutive3MRevenueGrow : int;
+    private var _internal_latestEps : Number;
     private var _internal_monthSize : int;
     private var _internal_sixYearAccumulationYoyHigh : int;
     private var _internal_sixYearAccumulationHigh : int;
     private var _internal_momGrow : int;
+    private var _internal_lastThreeSeason : Number;
     private var _internal_consecutive3MAccumuYoyGrow : int;
+    private var _internal_peRatio : Number;
     private var _internal_stockName : String;
     private var _internal_stockID : String;
     private var _internal_sixYearHighYoy : int;
@@ -75,6 +80,8 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
 
     private static var emptyArray:Array = new Array();
 
+    // Change this value according to your application's floating-point precision
+    private static var epsilon:Number = 0.0001;
 
     /**
      * derived property cache initialization
@@ -96,15 +103,27 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
      */
 
     [Bindable(event="propertyChange")]
+    public function get oneYearHigh() : int
+    {
+        return _internal_oneYearHigh;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get consecutive3MYoyGrow() : int
     {
         return _internal_consecutive3MYoyGrow;
     }
 
     [Bindable(event="propertyChange")]
-    public function get oneYearHigh() : int
+    public function get lastHalfEps() : Number
     {
-        return _internal_oneYearHigh;
+        return _internal_lastHalfEps;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get lastEps() : Number
+    {
+        return _internal_lastEps;
     }
 
     [Bindable(event="propertyChange")]
@@ -117,6 +136,12 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     public function get consecutive3MRevenueGrow() : int
     {
         return _internal_consecutive3MRevenueGrow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get latestEps() : Number
+    {
+        return _internal_latestEps;
     }
 
     [Bindable(event="propertyChange")]
@@ -144,9 +169,21 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
     }
 
     [Bindable(event="propertyChange")]
+    public function get lastThreeSeason() : Number
+    {
+        return _internal_lastThreeSeason;
+    }
+
+    [Bindable(event="propertyChange")]
     public function get consecutive3MAccumuYoyGrow() : int
     {
         return _internal_consecutive3MAccumuYoyGrow;
+    }
+
+    [Bindable(event="propertyChange")]
+    public function get peRatio() : Number
+    {
+        return _internal_peRatio;
     }
 
     [Bindable(event="propertyChange")]
@@ -187,6 +224,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
      * data/source property setters
      */
 
+    public function set oneYearHigh(value:int) : void
+    {
+        var oldValue:int = _internal_oneYearHigh;
+        if (oldValue !== value)
+        {
+            _internal_oneYearHigh = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "oneYearHigh", oldValue, _internal_oneYearHigh));
+        }
+    }
+
     public function set consecutive3MYoyGrow(value:int) : void
     {
         var oldValue:int = _internal_consecutive3MYoyGrow;
@@ -197,13 +244,23 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
-    public function set oneYearHigh(value:int) : void
+    public function set lastHalfEps(value:Number) : void
     {
-        var oldValue:int = _internal_oneYearHigh;
-        if (oldValue !== value)
+        var oldValue:Number = _internal_lastHalfEps;
+        if (isNaN(_internal_lastHalfEps) == true || Math.abs(oldValue - value) > epsilon)
         {
-            _internal_oneYearHigh = value;
-            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "oneYearHigh", oldValue, _internal_oneYearHigh));
+            _internal_lastHalfEps = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lastHalfEps", oldValue, _internal_lastHalfEps));
+        }
+    }
+
+    public function set lastEps(value:Number) : void
+    {
+        var oldValue:Number = _internal_lastEps;
+        if (isNaN(_internal_lastEps) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_lastEps = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lastEps", oldValue, _internal_lastEps));
         }
     }
 
@@ -224,6 +281,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_consecutive3MRevenueGrow = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutive3MRevenueGrow", oldValue, _internal_consecutive3MRevenueGrow));
+        }
+    }
+
+    public function set latestEps(value:Number) : void
+    {
+        var oldValue:Number = _internal_latestEps;
+        if (isNaN(_internal_latestEps) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_latestEps = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "latestEps", oldValue, _internal_latestEps));
         }
     }
 
@@ -267,6 +334,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         }
     }
 
+    public function set lastThreeSeason(value:Number) : void
+    {
+        var oldValue:Number = _internal_lastThreeSeason;
+        if (isNaN(_internal_lastThreeSeason) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_lastThreeSeason = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "lastThreeSeason", oldValue, _internal_lastThreeSeason));
+        }
+    }
+
     public function set consecutive3MAccumuYoyGrow(value:int) : void
     {
         var oldValue:int = _internal_consecutive3MAccumuYoyGrow;
@@ -274,6 +351,16 @@ public class _Super_RedRabbitWrapper extends flash.events.EventDispatcher implem
         {
             _internal_consecutive3MAccumuYoyGrow = value;
             this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "consecutive3MAccumuYoyGrow", oldValue, _internal_consecutive3MAccumuYoyGrow));
+        }
+    }
+
+    public function set peRatio(value:Number) : void
+    {
+        var oldValue:Number = _internal_peRatio;
+        if (isNaN(_internal_peRatio) == true || Math.abs(oldValue - value) > epsilon)
+        {
+            _internal_peRatio = value;
+            this.dispatchEvent(mx.events.PropertyChangeEvent.createUpdateEvent(this, "peRatio", oldValue, _internal_peRatio));
         }
     }
 
