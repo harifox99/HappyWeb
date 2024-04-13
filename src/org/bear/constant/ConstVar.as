@@ -6,7 +6,7 @@ package org.bear.constant
 		public static const stockID:String = "3213";
 		public static const season:String = "01";
 		public static const REAL_INTEREST_BASE:Number = 1.4;
-		//public static const serverUrl:String = "http://35.206.245.27:800/FinanceService";
-		public static const serverUrl:String = "http://122.116.20.179:800/FinanceService";
+		public static const serverUrl:String = "http://114.35.37.71:800/FinanceService";
+		//public static const serverUrl:String = "http://122.116.20.179:800/FinanceService";
 	}
 }
